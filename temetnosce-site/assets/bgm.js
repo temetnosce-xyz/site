@@ -1,6 +1,6 @@
 // Background music: off until the visitor turns it on; remembered for the next visit.
 (function () {
-  var SRC = '/assets/bgm.mp3', LOOP_START = 1.0, LOOP_END = 1.0 + 5442716 / 44100, VOL = 0.38, KEY = 'temet_bgm';
+  var SRC = '/assets/bgm.mp3', LOOP_START = 0.5, LOOP_END = 0.5 + 5442716 / 44100, VOL = 0.38, KEY = 'temet_bgm';
   var btn = document.getElementById('bgm-btn'); if (!btn) return;
   var ac, gain, buf, src, on = false, loading = false;
   function remember(v) { try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch (e) {} }
@@ -20,7 +20,7 @@
     if (ac.state === 'suspended') ac.resume();
     load().then(function (b) {
       if (!on) return;
-      if (!src) { src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = LOOP_START; src.loopEnd = LOOP_END; src.connect(gain); src.start(0, LOOP_START); }
+      if (!src) { src = ac.createBufferSource(); src.buffer = b; src.loop = true; src.loopStart = LOOP_START; src.loopEnd = LOOP_END; src.connect(gain); src.start(0, 0); }
       var t = ac.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(VOL, t + 2.0);
     }).catch(function () { on = false; paint(); btn.classList.remove('loading'); });
   }
