@@ -159,7 +159,8 @@ button:active,a:active{transform:scale(.97)}
 <header id="top" style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 32px; border-bottom: 1px solid #B79CFF1f; background: #100C24cc; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px)">
 <a href="#top" aria-label="Temet Nosce home" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/assets/temet_earth_v2.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></a>
 <nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 2px; margin-left: 12px"><a href="#how" style="padding: 8px 10px; border-radius: 8px; color: #D4CCEE; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">How it works</a><a href="/tokenomics" style="padding: 8px 10px; border-radius: 8px; color: #D4CCEE; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">Tokenomics</a><a href="/roadmap" style="padding: 8px 10px; border-radius: 8px; color: #D4CCEE; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">Roadmap</a><a href="/docs" style="padding: 8px 10px; border-radius: 8px; color: #D4CCEE; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">Docs</a><a href="#github" style="padding: 8px 10px; border-radius: 8px; color: #D4CCEE; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase">GitHub</a></nav>
-<a href="#dapp" style="margin-left: auto; display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 12px; background: linear-gradient(180deg, #FFFFFF26, #FFFFFF00 52%, #00000014), linear-gradient(100deg, #E54BD3 0%, #DA4ED6 50%, #B85CE8 100%); color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; box-shadow: 0 8px 24px #E54BD340, inset 0 1px 0 #FFFFFF59; min-height: 40px; padding: 0 18px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">Open dApp</a>
+<button id="bgm-btn" type="button" aria-pressed="false" aria-label="Turn music on" title="Music: Memoria · The Legend of Heroes IV — Copyright © Nihon Falcom Corporation"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MUSIC</span></button>
+<a href="#dapp" style="margin-left: 12px; display: inline-flex; align-items: center; min-height: 50px; padding: 0 26px; border-radius: 12px; background: linear-gradient(180deg, #FFFFFF26, #FFFFFF00 52%, #00000014), linear-gradient(100deg, #E54BD3 0%, #DA4ED6 50%, #B85CE8 100%); color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 15.5px; box-shadow: 0 8px 24px #E54BD340, inset 0 1px 0 #FFFFFF59; min-height: 40px; padding: 0 18px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase">Open dApp</a>
 </header>
 
 <main style="flex: 1; display: flex; flex-direction: column; gap: 64px; padding: 52px 32px 48px; max-width: 1240px; width: 100%; box-sizing: border-box; margin: 0 auto">
@@ -363,19 +364,18 @@ button:active,a:active{transform:scale(.97)}
 </footer>
 </div>
 <style>
-#bgm-btn{position:fixed;right:22px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 14px;border-radius:999px;border:1px solid #E54BD366;background:#140F2Ee6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#D4CCEE;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 24px #0008;transition:border-color .25s,box-shadow .25s,color .25s}
+#bgm-btn{margin-left:auto;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 15px 0 13px;flex:none;border-radius:999px;border:1px solid #E54BD366;background:#140F2Ee6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#D4CCEE;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .25s,box-shadow .25s,color .25s}
 #bgm-btn:hover{border-color:#E54BD3;color:#F7F3FF}
-#bgm-btn.on{border-color:#E54BD3;color:#F4B5EE;box-shadow:0 0 18px #E54BD355,0 6px 24px #0008}
+#bgm-btn.on{border-color:#E54BD3;color:#F4B5EE;box-shadow:0 0 16px #E54BD355}
 #bgm-btn .bars{display:flex;align-items:flex-end;gap:2px;height:14px}
 #bgm-btn .bars i{display:block;width:3px;height:4px;border-radius:2px;background:currentColor;opacity:.7}
 #bgm-btn.on .bars i{animation:bgmBar 1s ease-in-out infinite}
 #bgm-btn.on .bars i:nth-child(2){animation-delay:.2s}#bgm-btn.on .bars i:nth-child(3){animation-delay:.45s}#bgm-btn.on .bars i:nth-child(4){animation-delay:.1s}
 #bgm-btn.loading .bars i{animation:bgmBar .6s ease-in-out infinite;opacity:.4}
-#bgm-btn.armed{border-color:#E54BD3aa}
-footer{padding-bottom:84px!important}
+#bgm-btn.armed{border-color:#E54BD3aa;animation:bgmArm 1.8s ease-in-out infinite}
+@keyframes bgmArm{0%,100%{box-shadow:0 0 0 #E54BD300}50%{box-shadow:0 0 16px #E54BD388}}
 @keyframes bgmBar{0%,100%{height:3px}50%{height:14px}}
 @media (prefers-reduced-motion: reduce){#bgm-btn .bars i{animation:none!important}}
 </style>
-<button id="bgm-btn" type="button" aria-pressed="false" aria-label="Turn music on" title="Music: Memoria · The Legend of Heroes IV — Copyright © Nihon Falcom Corporation"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MUSIC</span></button>
 <script src="/assets/bgm.js" defer></script>
 </body></html>
