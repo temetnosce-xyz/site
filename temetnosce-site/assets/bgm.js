@@ -32,7 +32,7 @@
     b.title = 'Music: Memoria · The Legend of Heroes IV — Copyright © Nihon Falcom Corporation';
     b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MUSIC</span>';
     var dapp = header.querySelector('a[href="#dapp"]');
-    if (dapp) { dapp.style.marginLeft = '12px'; header.insertBefore(b, dapp); } else header.appendChild(b);
+    if (dapp) { dapp.style.marginLeft = '-14px'; header.insertBefore(b, dapp); } else header.appendChild(b);
     paint();
   }
 
@@ -115,14 +115,21 @@
       document.body.innerHTML = doc.body.innerHTML;
       if (push) history.pushState({ temet: 1 }, '', u.pathname + u.search + u.hash);
       ensureButton();
-      var target = u.hash && document.getElementById(decodeURIComponent(u.hash.slice(1)));
-      if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+      var target = u.hash && u.hash !== '#top' && document.getElementById(decodeURIComponent(u.hash.slice(1)));
+      if (target) target.scrollIntoView(); else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }).catch(function () { location.href = u.href; });
   }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
     var u = new URL(a.getAttribute('href'), location.href);
+    var toTop = (u.origin === location.origin && u.hash === '#top') || (isSitePage(u) && pathOf(u) === pathOf(location) && !u.hash);
+    if (toTop && pathOf(u) === pathOf(location)) {   // logo, Back to top: back to the first screen of this page, clean address
+      e.preventDefault();
+      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+      if (location.hash) history.replaceState({ temet: 1 }, '', location.pathname + location.search);
+      return;
+    }
     if (!isSitePage(u)) return;
     if (pathOf(u) === pathOf(location) && u.search === location.search) return;   // same page: let anchors scroll as usual
     e.preventDefault();
