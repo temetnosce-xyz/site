@@ -77,7 +77,8 @@
     if (on && ac && ac.state !== 'running') { resume(); return; }   // still waiting for permission: this click gives it
     if (on) stop(); else { remember(true); start(); }
   });
-  document.addEventListener('visibilitychange', function () { if (!ac || !on) return; if (document.hidden) ac.suspend().then(paint); else resume(); });
+  // keeps playing in a background tab; only makes sure it is running again when the visitor comes back
+  document.addEventListener('visibilitychange', function () { if (ac && on && !document.hidden && ac.state !== 'running') resume(); });
   ['pointerdown', 'keydown', 'touchend'].forEach(function (n) {
     document.addEventListener(n, function (e) {
       if (e.target && e.target.closest && e.target.closest('#bgm-btn')) return;
