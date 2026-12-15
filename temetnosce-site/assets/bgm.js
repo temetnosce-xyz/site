@@ -10,18 +10,18 @@
   var AC = window.AudioContext || window.webkitAudioContext;
 
   // ---- the button, in every page's header, left of Open dApp
-  var CSS = '#bgm-btn{margin-left:auto;display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 15px 0 13px;flex:none;border-radius:999px;border:1px solid #E54BD366;background:#140F2Ee6;color:#D4CCEE;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .25s,box-shadow .25s,color .25s}' +
+  var CSS = '#bgm-btn{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:116px;height:40px;box-sizing:border-box;padding:0 12px;flex:none;border-radius:12px;border:1px solid #E54BD366;background:#140F2Ee6;color:#D4CCEE;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:border-color .25s,box-shadow .25s,color .25s}' +
     '#bgm-btn:hover{border-color:#E54BD3;color:#F7F3FF}' +
     '#bgm-btn.on{border-color:#E54BD3;color:#F4B5EE;box-shadow:0 0 16px #E54BD355}' +
-    '#bgm-btn .bars{display:flex;align-items:flex-end;gap:2px;height:14px}' +
+    '#bgm-btn .bars{flex:none;display:flex;align-items:flex-end;gap:2px;height:14px}' +
     '#bgm-btn .bars i{display:block;width:3px;height:4px;border-radius:2px;background:currentColor;opacity:.7}' +
     '#bgm-btn.on .bars i{animation:bgmBar 1s ease-in-out infinite}' +
     '#bgm-btn.on .bars i:nth-child(2){animation-delay:.2s}#bgm-btn.on .bars i:nth-child(3){animation-delay:.45s}#bgm-btn.on .bars i:nth-child(4){animation-delay:.1s}' +
     '#bgm-btn.armed{border-color:#E54BD3aa;animation:bgmArm 1.8s ease-in-out infinite}' +
     '@keyframes bgmArm{0%,100%{box-shadow:0 0 0 #E54BD300}50%{box-shadow:0 0 16px #E54BD388}}' +
     '@keyframes bgmBar{0%,100%{height:3px}50%{height:14px}}' +
-    '#bgm-btn .tick{position:relative;width:170px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
-    '#bgm-btn .tick span{display:inline-block;padding-right:28px;font-weight:500;letter-spacing:.02em}' +
+    '#bgm-btn .tick{position:relative;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 88%,transparent)}' +
+    '#bgm-btn .tick span{display:inline-block;padding:0 22px 0 3px;font-weight:500;letter-spacing:.02em}' +
     '#bgm-btn .tick b{display:inline-block;font-weight:inherit;animation:bgmTick 16s linear infinite}' +
     '#bgm-btn:not(.on) .tick b{animation-play-state:paused}' +
     '@keyframes bgmTick{from{transform:translateX(-50%)}to{transform:translateX(0)}}' +
