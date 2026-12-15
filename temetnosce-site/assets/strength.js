@@ -7,9 +7,15 @@
   function fit() {
     document.querySelectorAll('.tnS-fit').forEach(function (box) {
       var inner = box.querySelector('.tnS'); if (!inner) return;
-      var k = Math.min(1, box.clientWidth / W);
-      inner.style.transform = k < 1 ? 'scale(' + k + ')' : '';
-      box.style.height = Math.ceil(inner.offsetHeight * k) + 'px';
+      if (box.clientWidth < 700) {            // phone: fixed readable size, swipe sideways
+        inner.style.transform = ''; inner.style.zoom = 0.62;
+        box.style.height = '';
+      } else {                                 // wider: scale to fit the column
+        inner.style.zoom = '';
+        var k = Math.min(1, box.clientWidth / W);
+        inner.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+        box.style.height = Math.ceil(inner.offsetHeight * k) + 'px';
+      }
     });
   }
   document.addEventListener('click', function (e) {
