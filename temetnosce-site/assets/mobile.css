@@ -1,0 +1,79 @@
+/* Temet Nosce: phone layout. The pages are written with inline styles, so these rules
+   match the layout patterns by their style text and override them on narrow screens only. */
+@media (max-width: 760px) {
+  html, body { overflow-x: hidden; }
+
+  /* header: logo + music + Open dApp on one row, the links scroll underneath */
+  header#top { padding: 10px 16px !important; gap: 8px 10px !important; }
+  header#top > a:first-child span[style*="EB Garamond"] { font-size: 15px !important; letter-spacing: .14em !important; }
+  header#top nav { order: 3; width: 100%; margin-left: 0 !important; flex-wrap: nowrap !important; overflow-x: auto; gap: 0 !important; scrollbar-width: none; }
+  header#top nav::-webkit-scrollbar { display: none; }
+  header#top nav a { white-space: nowrap; padding: 6px 10px !important; font-size: 11px !important; }
+  header#top a[href="#dapp"] { margin-left: 0 !important; padding: 0 12px !important; }
+  #bgm-btn { width: 104px !important; }
+
+  /* page frame and type */
+  main { padding: 26px 16px 40px !important; gap: 52px !important; }
+  h1 { font-size: 31px !important; white-space: normal !important; line-height: 1.12 !important; }
+  h2 { font-size: 25px !important; }
+  h3 { font-size: 20px !important; }
+
+  /* multi-column grids become one column */
+  [style*="grid-template-columns: repeat(2, minmax(0, 1fr))"],
+  [style*="grid-template-columns: repeat(3, minmax(0, 1fr))"],
+  [style*="grid-template-columns: 1fr 1fr 1.25fr"],
+  [style*="grid-template-columns: minmax(0, 4fr) minmax(0, 7fr)"],
+  [style*="grid-template-columns: minmax(0, 5fr) minmax(0, 7fr)"],
+  [style*="grid-template-columns: 290px minmax(0, 1fr)"] { grid-template-columns: minmax(0, 1fr) !important; }
+
+  /* footer: brand on top, link groups in two columns */
+  footer { padding: 28px 16px 24px !important; }
+  footer [style*="grid-template-columns: 1.4fr 1fr 1fr 1fr"] { grid-template-columns: 1fr 1fr !important; }
+  footer [style*="grid-template-columns: 1.4fr 1fr 1fr 1fr"] > :first-child { grid-column: 1 / -1; }
+
+  /* hero character card: fit the phone */
+  [style*="width: 390px; height: 566px"] { width: 338px !important; height: 490px !important; margin: 0 auto; }
+  [style*="transform: scale(1.3); transform-origin: 0 0"] { transform: scale(1.126) !important; }
+  [style*="margin-left: auto; animation: rise .9s ease .2s both"] { margin: 0 auto !important; }
+
+  /* sign-in steps: the arrows between cards only make sense side by side */
+  [style*="left: calc((100% - 28px)"] { display: none !important; }
+
+  /* stone grades: a strip you can swipe */
+  #stones [style="display: flex; align-items: center; gap: 10px"] { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+  #stones [style="display: flex; align-items: center; gap: 10px"] > div { flex: 0 0 132px !important; scroll-snap-align: start; }
+
+  /* FAQ answers: less indent */
+  .faqI > div { padding: 0 6px 20px 16px !important; }
+  .faqI summary { grid-template-columns: 34px 1fr 30px !important; }
+
+  /* header row: icon-only music button so logo, music and Open dApp share one row */
+  #bgm-btn { width: 44px !important; padding: 0 !important; }
+  #bgm-btn .tick { display: none !important; }
+  header#top a[href="#dapp"] { font-size: 11px !important; }
+
+  /* final call to action: the duel art on top, the words underneath */
+  section[aria-label="Begin"] > div { aspect-ratio: auto !important; }
+  section[aria-label="Begin"] > div > img { position: relative !important; display: block; height: auto !important; aspect-ratio: 2 / 1; }
+  section[aria-label="Begin"] > div > span[aria-hidden="true"] { display: none !important; }
+  section[aria-label="Begin"] [style*="top: 10%; z-index: 10; transform: translateX(-50%); width: 40%"] { position: relative !important; left: auto !important; top: auto !important; transform: none !important; width: auto !important; padding: 22px 16px 10px; gap: 12px !important; }
+  section[aria-label="Begin"] [style*="font-size: 2.05cqw"] { font-size: 19px !important; white-space: normal !important; }
+  section[aria-label="Begin"] [style*="bottom: 5%; z-index: 10"] { position: relative !important; bottom: auto !important; justify-content: center !important; padding: 6px 16px 24px !important; }
+  section[aria-label="Begin"] [style*="bottom: 5%; z-index: 10"] > span:first-child,
+  section[aria-label="Begin"] [style*="bottom: 5%; z-index: 10"] > span:last-child:not(:nth-child(2)) { display: none !important; }
+  section[aria-label="Begin"] [style*="bottom: 5%; z-index: 10"] span { text-align: center; }
+
+  /* strength duel: readable size, swipe sideways */
+  .tnS-fit { overflow-x: auto !important; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; width: auto !important; }
+  .tnS-fit::-webkit-scrollbar { display: none; }
+  #strength::after { content: '← swipe to see the whole duel →'; display: block; margin-top: -6px; text-align: center; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #A097C4; }
+
+  /* Docs: the chapter list becomes a row of chips, figures shrink to fit, wide tables scroll */
+  aside[style*="position: sticky; top: 96px"] { position: static !important; padding-top: 0 !important; gap: 12px !important; }
+  aside[style*="position: sticky; top: 96px"] > :last-child { display: none !important; }
+  aside nav[style*="flex-direction: column; gap: 4px; border-left"] { flex-direction: row !important; overflow-x: auto; border-left: 0 !important; gap: 6px !important; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; }
+  aside nav[style*="flex-direction: column; gap: 4px; border-left"]::-webkit-scrollbar { display: none; }
+  aside nav[style*="flex-direction: column; gap: 4px; border-left"] a { flex: none; white-space: nowrap; border: 1px solid #B79CFF29 !important; border-radius: 999px !important; padding: 8px 12px !important; gap: 8px !important; }
+  figure > div:first-child { zoom: .45; }
+  div:has(> table) { overflow-x: auto !important; }
+}
