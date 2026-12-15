@@ -1,0 +1,34 @@
+// Temet Nosce: "Your nature becomes your strength" section on the home page.
+// Scales the 1200px stage to the page width, and lets the element buttons jump to a scene.
+// Works after the site swaps pages in place, because it listens on the document and re-fits on changes.
+(function () {
+  if (window.__temetStrength) return; window.__temetStrength = true;
+  var W = 1200, STEP = 7, N = 5;
+  function fit() {
+    document.querySelectorAll('.tnS-fit').forEach(function (box) {
+      var inner = box.querySelector('.tnS'); if (!inner) return;
+      var k = Math.min(1, box.clientWidth / W);
+      inner.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+      box.style.height = Math.ceil(inner.offsetHeight * k) + 'px';
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-str-go]'); if (!b) return;
+    var root = b.closest('.tnS'); if (!root) return;
+    var s = +b.getAttribute('data-str-go');
+    root.querySelectorAll('[data-i]').forEach(function (el) {
+      var i = +el.getAttribute('data-i');
+      el.style.setProperty('--dl', ((((i - s) % N) + N) % N * STEP - N * STEP) + 's');
+    });
+    // swap the class so every animation starts again from the chosen scene
+    var a = root.classList.contains('rA');
+    root.classList.toggle('rA', !a); root.classList.toggle('rB', a);
+  });
+  var t;
+  function soon() { clearTimeout(t); t = setTimeout(fit, 30); }
+  window.addEventListener('resize', soon);
+  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: false });
+  function watchBody() { if (document.body) new MutationObserver(soon).observe(document.body, { childList: true }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watchBody(); fit(); }); else { watchBody(); fit(); }
+  window.addEventListener('load', fit);
+})();
