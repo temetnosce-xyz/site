@@ -20,7 +20,12 @@
     '#bgm-btn.armed{border-color:#E54BD3aa;animation:bgmArm 1.8s ease-in-out infinite}' +
     '@keyframes bgmArm{0%,100%{box-shadow:0 0 0 #E54BD300}50%{box-shadow:0 0 16px #E54BD388}}' +
     '@keyframes bgmBar{0%,100%{height:3px}50%{height:14px}}' +
-    '@media (prefers-reduced-motion: reduce){#bgm-btn .bars i,#bgm-btn.armed{animation:none!important}}';
+    '#bgm-btn .tick{position:relative;width:170px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}' +
+    '#bgm-btn .tick span{display:inline-block;padding-right:28px;font-weight:500;letter-spacing:.02em}' +
+    '#bgm-btn .tick b{display:inline-block;font-weight:inherit;animation:bgmTick 16s linear infinite}' +
+    '#bgm-btn:not(.on) .tick b{animation-play-state:paused}' +
+    '@keyframes bgmTick{from{transform:translateX(-50%)}to{transform:translateX(0)}}' +
+    '@media (prefers-reduced-motion: reduce){#bgm-btn .bars i,#bgm-btn.armed,#bgm-btn .tick b{animation:none!important}}';
   function ensureStyle() { if (!document.getElementById('bgm-style')) { var st = document.createElement('style'); st.id = 'bgm-style'; st.textContent = CSS; document.head.appendChild(st); } }
   function ensureButton() {
     if (!AC) return;
@@ -30,7 +35,8 @@
     var b = document.createElement('button');
     b.id = 'bgm-btn'; b.type = 'button';
     b.title = 'Music: Memoria · The Legend of Heroes IV — Copyright © Nihon Falcom Corporation';
-    b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>MUSIC</span>';
+    var TT = 'Memoria · The Legend of Heroes IV: A Tear of Vermillion';
+    b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tick" aria-hidden="true"><b><span>' + TT + '</span><span>' + TT + '</span></b></span>';
     var dapp = header.querySelector('a[href="#dapp"]');
     if (dapp) { dapp.style.marginLeft = '-14px'; header.insertBefore(b, dapp); } else header.appendChild(b);
     paint();
