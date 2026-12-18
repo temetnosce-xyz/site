@@ -1,3 +1,6 @@
+/* the home duel pauses while it is off screen (set by strength.js) */
+.tnS-off, .tnS-off * { animation-play-state: paused !important; }
+
 /* Temet Nosce: phone layout. The pages are written with inline styles, so these rules
    match the layout patterns by their style text and override them on narrow screens only. */
 @media (max-width: 760px) {
