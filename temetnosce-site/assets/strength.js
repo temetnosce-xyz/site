@@ -30,11 +30,16 @@
     var a = root.classList.contains('rA');
     root.classList.toggle('rA', !a); root.classList.toggle('rB', a);
   });
+  // pause the duel while it is off screen, so the rest of the page stays smooth
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('tnS-off', !e.isIntersecting); });
+  }, { rootMargin: '200px 0px' }) : null;
+  function watch() { if (io) document.querySelectorAll('.tnS-fit').forEach(function (b) { if (!b.__io) { b.__io = 1; io.observe(b); } }); }
   var t;
-  function soon() { clearTimeout(t); t = setTimeout(fit, 30); }
+  function soon() { clearTimeout(t); t = setTimeout(function () { fit(); watch(); }, 30); }
   window.addEventListener('resize', soon);
   new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: false });
   function watchBody() { if (document.body) new MutationObserver(soon).observe(document.body, { childList: true }); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watchBody(); fit(); }); else { watchBody(); fit(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watchBody(); fit(); watch(); }); else { watchBody(); fit(); watch(); }
   window.addEventListener('load', fit);
 })();
