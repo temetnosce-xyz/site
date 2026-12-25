@@ -219,28 +219,34 @@
   function get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   window.tnName = function () { return get() || 'Earth89'; };
-  // Letters and numbers in any language (Korean, Japanese, Chinese, Thai, Cyrillic, Vietnamese…), 3–12 characters,
+  // Letters and numbers in any language (Korean, Japanese, Chinese, Thai, Cyrillic, Vietnamese…), no spaces or symbols,
   // one writing system per name so look-alike letters from two scripts cannot copy someone else's name.
   var SCRIPTS = [/\p{Script=Latin}/u, /\p{Script=Hangul}/u, /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,
     /\p{Script=Cyrillic}/u, /\p{Script=Thai}/u, /\p{Script=Greek}/u, /\p{Script=Arabic}/u];
   var seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
   function chars(v) { return seg ? Array.from(seg.segment(v), function (x) { return x.segment; }) : Array.from(v); }
+  // width units: Korean, Chinese and Japanese characters count as 2, everything else as 1; at most 12 units
+  // (12 Latin letters or 6 Hangul / kanji), at least 2 characters
+  var WIDE = /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+  function units(c) { return WIDE.test(c) ? 2 : 1; }
   function clean(v) {
     v = (v || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu, '');
-    return chars(v).slice(0, 12).join('');
+    var out = '', n = 0;
+    chars(v).some(function (c) { var u = units(c); if (n + u > 12) return true; n += u; out += c; return false; });
+    return out;
   }
   function oneScript(v) {
     var used = SCRIPTS.filter(function (re) { return re.test(v); }).length;
     var other = /\p{L}/u.test(v.replace(/[\p{Script=Latin}\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Cyrillic}\p{Script=Thai}\p{Script=Greek}\p{Script=Arabic}]/gu, '')) ? 1 : 0;
     return used + other <= 1;
   }
-  window.tnNameCheck = function (v) { var c = clean(v); return { value: c, ok: chars(c).length >= 3 && oneScript(c) }; };
+  window.tnNameCheck = function (v) { var c = clean(v); return { value: c, ok: chars(c).length >= 2 && oneScript(c) }; };
   function apply(t) {
     var r = window.tnNameCheck(t.value);
     if (r.value !== t.value) t.value = r.value;
     if (r.ok) set(r.value);
     t.style.borderBottomColor = r.ok ? '#FFC93C99' : '#FF3B3B';
-    t.title = r.ok ? '' : (oneScript(r.value) ? '3–12 letters or numbers' : 'Use one alphabet per name');
+    t.title = r.ok ? '' : (oneScript(r.value) ? 'At least 2 letters or numbers' : 'Use one alphabet per name');
   }
   document.addEventListener('input', function (e) {
     var t = e.target; if (!t || !t.classList || !t.classList.contains('k-nameIn')) return;
