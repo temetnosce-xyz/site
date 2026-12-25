@@ -176,7 +176,7 @@
     body.querySelector('[data-a=sign]').onclick = verify;
   }
   function verify() {
-    var steps = ['Signature checked by the sign-in canister', 'Your ID on the Internet Computer is ready', 'Your character is saved in the game canister'];
+    var nm = (window.tnName ? window.tnName() : 'Earth89'); var steps = ['Signature checked by the sign-in canister', 'Your ID on the Internet Computer is ready', '“' + nm + '” is free, and your character is saved'];
     body.innerHTML = '<span class="k">SIGN IN · STEP 3 OF 3</span><h3>Getting your ID</h3><p>The same wallet always gets the same ID.</p><div class="st">' +
       steps.map(function (t) { return '<span class="s"><i></i>' + t + '</span>'; }).join('') + '</div><div class="pid" style="display:none"><b></b>' + SHORT + '</div>' +
       '<div class="row" style="display:none"><button class="b p" type="button" data-a="go">Go to the map →</button></div>';
@@ -211,4 +211,34 @@
     for (var n = e.target; n && n !== document.body; n = n.parentElement) { if (/x4ok3-ftbwh/.test(n.textContent || '') && (n.textContent || '').length < 40) { hit = n; } else break; }
     if (hit) { e.preventDefault(); e.stopImmediatePropagation(); open(localStorage.getItem('tn_wallet') ? 'manage' : 'connect'); }
   }, true);
+})();
+
+// ---- Character name: chosen on the card at birth, shown on every screen
+(function () {
+  var KEY = 'tn_name', SAMPLE = 'Juno89';
+  function get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  window.tnName = function () { return get() || 'Earth89'; };
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || !t.classList || !t.classList.contains('k-nameIn')) return;
+    var v = t.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
+    if (v !== t.value) t.value = v;
+    if (v.length >= 3) set(v);
+    t.style.borderBottomColor = v.length >= 3 ? '#FFC93C99' : '#FF3B3B';
+  }, true);
+  // other screens: the sample name becomes the visitor's
+  function swap(root) {
+    var n = get(); if (!n || n === SAMPLE) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), x, list = [];
+    while ((x = w.nextNode())) if (x.nodeValue.indexOf(SAMPLE) >= 0) list.push(x);
+    list.forEach(function (t) { t.nodeValue = t.nodeValue.split(SAMPLE).join(n); });
+  }
+  function start() {
+    var r = document.getElementById('dc-root') || document.body;
+    var inp = document.querySelector('.k-nameIn');
+    if (inp && get()) inp.value = get();
+    swap(r);
+    new MutationObserver(function () { swap(r); }).observe(r, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 80); }); else setTimeout(start, 80);
 })();
