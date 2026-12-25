@@ -3,9 +3,10 @@
 // (Vercel's country header), or from the browser when the country gives none. The visitor's choice is remembered.
 (function () {
   if (window.__tnI18n) return; window.__tnI18n = true;
+  // menu order: Latin and Cyrillic scripts first, then Asian scripts; no language is put first
   var LANGS = {
-    ko: '한국어', ja: '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', vi: 'Tiếng Việt',
-    es: 'Español', id: 'Bahasa Indonesia', th: 'ไทย', tr: 'Türkçe', ru: 'Русский'
+    es: 'Español', id: 'Bahasa Indonesia', tr: 'Türkçe', vi: 'Tiếng Việt', ru: 'Русский',
+    th: 'ไทย', ja: '日本語', 'zh-Hans': '简体中文', 'zh-Hant': '繁體中文', ko: '한국어'
   };
   var SHORT = { ko: '한국어', ja: '日本語', 'zh-Hans': '简体', 'zh-Hant': '繁體', vi: 'Tiếng Việt', es: 'Español', id: 'Indonesia', th: 'ไทย', tr: 'Türkçe', ru: 'Русский' };
   var BY_COUNTRY = {
@@ -15,7 +16,11 @@
     HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', GQ: 'es'
   };
   var KEY = 'tn_lang', LOCAL = 'tn_lang_local', dicts = {}, lang = 'en', local = null, busy = false;
-  var CSS = '#tn-lang{display:inline-flex;align-items:center;flex:none;height:40px;padding:3px;box-sizing:border-box;border-radius:12px;border:1px solid #B79CFF3d;background:#140F2Ee6;margin-right:10px}' +
+  var CSS = '#tn-lang{position:relative;display:inline-flex;align-items:center;flex:none;height:40px;padding:3px;box-sizing:border-box;border-radius:12px;border:1px solid #B79CFF3d;background:#140F2Ee6;margin-left:auto;margin-right:10px}' +
+    '#tn-lang .cr{margin-left:5px;font-size:9px;opacity:.8}' +
+    '#tn-lang .mn{position:absolute;right:0;top:46px;z-index:60;min-width:190px;padding:6px;border-radius:12px;border:1px solid #B79CFF3d;background:#120D2Af7;box-shadow:0 16px 40px #000a;display:none}' +
+    '#tn-lang.open .mn{display:block}#tn-lang .mn button{display:flex;width:100%;height:34px;align-items:center;justify-content:space-between;padding:0 10px;border-radius:8px;color:#D4CCEE;font-weight:500;letter-spacing:0}' +
+    '#tn-lang .mn button:hover{background:#E54BD31f;color:#F7F3FF}#tn-lang .mn button.cur{color:#F4B5EE;background:#E54BD32e}#tn-lang .mn button.cur:after{content:"✓"}' +
     '#tn-lang button{height:32px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#A097C4;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}' +
     '#tn-lang button.on{background:#E54BD3;color:#fff;box-shadow:0 0 12px #E54BD355}#tn-lang button:not(.on):hover{color:#F7F3FF}' +
     '@media (max-width:760px){#tn-lang{height:34px;margin-right:6px}#tn-lang button{height:26px;padding:0 8px;font-size:11px}}';
@@ -76,13 +81,27 @@
     if (!local) { if (box) box.remove(); return; }   // no language of their own: English only, no switch
     if (!box) {
       box = document.createElement('div'); box.id = 'tn-lang'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Language');
-      box.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.getAttribute('data-l'), true); });
-      var dapp = header.querySelector('a[href="/app/Birthday"]');
-      if (dapp) header.insertBefore(box, dapp); else header.appendChild(box);
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.classList.contains('lc')) { box.classList.toggle('open'); return; }
+        box.classList.remove('open'); set(b.getAttribute('data-l'), true);
+      });
+      document.addEventListener('click', function (e) { if (!box.contains(e.target)) box.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
     }
-    var want = '<button type="button" data-l="en" title="English">EN</button><button type="button" data-l="' + local + '" title="' + LANGS[local] + '">' + SHORT[local] + '</button>';
-    if (box.getAttribute('data-for') !== local) { box.innerHTML = want; box.setAttribute('data-for', local); }
-    box.querySelectorAll('button').forEach(function (x) { var on = x.getAttribute('data-l') === lang; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    // left of the music button (which then drops its own auto margin), else left of Open dApp
+    var bgm = document.getElementById('bgm-btn'), dapp = header.querySelector('a[href="/app/Birthday"]');
+    var anchor = bgm && bgm.parentNode === header ? bgm : dapp;
+    if (anchor && box.nextElementSibling !== anchor) header.insertBefore(box, anchor); else if (!anchor && box.parentNode !== header) header.appendChild(box);
+    if (bgm) bgm.style.marginLeft = '0';
+    var sig = local + '|' + lang;
+    if (box.getAttribute('data-for') !== sig) {
+      var menu = '<div class="mn" role="menu"><button type="button" role="menuitem" data-l="en"' + (lang === 'en' ? ' class="cur"' : '') + '>English</button>';
+      Object.keys(LANGS).forEach(function (k) { menu += '<button type="button" role="menuitem" data-l="' + k + '"' + (lang === k ? ' class="cur"' : '') + '>' + LANGS[k] + '</button>'; });
+      box.innerHTML = '<button type="button" data-l="en" title="English">EN</button><button type="button" class="lc" data-l="' + local + '" aria-haspopup="menu" title="' + LANGS[local] + '">' + SHORT[local] + '<span class="cr">▾</span></button>' + menu + '</div>';
+      box.setAttribute('data-for', sig);
+    }
+    box.querySelectorAll(':scope > button').forEach(function (x) { var on = x.classList.contains('lc') ? lang !== 'en' : lang === 'en'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
   function start() {
     var chosen = get(KEY);
