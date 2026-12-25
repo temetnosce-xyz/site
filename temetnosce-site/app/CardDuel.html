@@ -1,0 +1,336 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temet · Duel · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100C24}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes odo{from{transform:translateY(0)}to{transform:translateY(var(--y))}}
+@keyframes coin{0%{opacity:0;transform:translateY(-46px) rotateY(0) scale(.7)}15%{opacity:1}70%{opacity:1;transform:translateY(0) rotateY(540deg) scale(1)}80%,100%{opacity:0;transform:translateY(4px) rotateY(720deg) scale(.4)}}
+@keyframes winBump{0%,60%,100%{transform:none;text-shadow:0 0 10px #2FE6FF66}70%{transform:scale(1.18);text-shadow:0 0 22px #2FE6FF}}
+@keyframes knob{0%,100%{box-shadow:0 0 12px #2FE6FF88}50%{box-shadow:0 0 22px #2FE6FF,0 0 36px #2FE6FF66}}
+@keyframes rowIn{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+.odo{display:inline-flex;align-items:flex-end}
+.dg{display:inline-flex;height:1.25em;line-height:1.25em;overflow:hidden}
+.dg>span>span{height:1.25em;display:block}
+@keyframes rain{0%{background-position:0% 0}100%{background-position:200% 0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes spinA{to{--a:360deg}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.9}}
+@keyframes sweep{0%,70%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(320%) skewX(-20deg)}}
+
+/* one 3.2s hit cycle, everything synced */
+@keyframes hpMain{0%,8%{width:var(--from)}14%,100%{width:var(--to)}}
+@keyframes hpGhost{0%,30%{width:var(--from)}62%,100%{width:var(--to)}}
+@keyframes hpNum{0%,10%{--n:var(--nf)}40%,100%{--n:var(--nt)}}
+@keyframes hpFlash{0%,8%{filter:none}11%{filter:brightness(2.2) saturate(1.6)}20%,100%{filter:none}}
+@keyframes shake{0%,8%{transform:none}10%{transform:translate(-7px,2px) rotate(-1.5deg)}12%{transform:translate(6px,-2px) rotate(1.2deg)}14%{transform:translate(-4px,1px)}16%{transform:translate(2px,0)}18%,100%{transform:none}}
+@keyframes redFlash{0%,8%{opacity:0}11%{opacity:.85}30%,100%{opacity:0}}
+@keyframes dmgPop{0%,8%{opacity:0;transform:translate(-50%,10px) scale(.5)}12%{opacity:1;transform:translate(-50%,-6px) scale(1.35)}18%{transform:translate(-50%,-10px) scale(1)}55%{opacity:1;transform:translate(-50%,-26px) scale(1)}70%,100%{opacity:0;transform:translate(-50%,-40px) scale(.95)}}
+@keyframes spark{0%,8%{opacity:0;transform:translate(0,0) scale(.4)}11%{opacity:1}35%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1)}}
+@keyframes ring{0%,8%{opacity:0;transform:scale(.3)}11%{opacity:.9}32%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes lunge{0%,4%{transform:scaleX(-1) translateX(0)}9%{transform:scaleX(-1) translateX(26px) scale(1.06)}16%,100%{transform:scaleX(-1) translateX(0)}}
+@keyframes beam{0%,6%{opacity:0;transform:scaleX(0)}9%{opacity:1;transform:scaleX(1)}16%,100%{opacity:0;transform:scaleX(1)}}
+@keyframes hoverY{0%,100%{transform:translateY(0)}50%{transform:translateY(-4%)}}
+@keyframes padGlow{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes padRise{0%,100%{opacity:.35;transform:scaleY(.9)}50%{opacity:.6;transform:scaleY(1.05)}}
+@keyframes lowPulse{0%,100%{box-shadow:inset 0 0 0 1px #FF3B3B55,0 0 0 #FF3B3B00}50%{box-shadow:inset 0 0 0 1px #FF3B3B,0 0 18px #FF3B3B66}}
+
+.hpbar{position:relative;height:14px;border-radius:4px;background:#2BF5A633;overflow:hidden;box-shadow:inset 0 1px 0 #00000088}
+.hpbar .ghost,.hpbar .main{position:absolute;top:0;bottom:0;left:0;border-radius:4px}
+.hpbar.rtl .ghost,.hpbar.rtl .main{left:auto;right:0}
+.hpbar .ghost{background:linear-gradient(180deg,#FFFFFF,#FFB3C8);opacity:.9}
+.hpbar .main{background:linear-gradient(180deg,var(--c1),var(--c2));box-shadow:0 0 12px var(--c2)}
+.hpbar .main::after{content:'';position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,#FFFFFF66,#FFFFFF00)}
+.hpbar .seg{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 2px),#0F0B18 calc(5% - 2px) 5%);pointer-events:none}
+.hit .ghost{animation:hpGhost 3.2s cubic-bezier(.4,0,.2,1) infinite}
+.hit .main{animation:hpMain 3.2s cubic-bezier(.2,.9,.3,1) infinite,hpFlash 3.2s infinite}
+.hpn{counter-reset:n var(--n)}
+.hpn::after{content:counter(n)}
+.hpn.hit{animation:hpNum 3.2s cubic-bezier(.2,.8,.3,1) infinite}
+
+.gem{position:relative;width:22px;height:22px;transform:rotate(45deg);border-radius:5px;
+ background:conic-gradient(from 45deg,var(--g) 0 25%,color-mix(in srgb,var(--g) 55%,#000) 0 50%,color-mix(in srgb,var(--g) 75%,#fff) 0 75%,color-mix(in srgb,var(--g) 70%,#000) 0);
+ box-shadow:0 0 10px var(--g),inset 0 0 0 1px #FFFFFF55}
+.gem::before{content:'';position:absolute;inset:5px;border-radius:2px;background:linear-gradient(135deg,#FFFFFFEE,color-mix(in srgb,var(--g) 60%,#fff) 40%,var(--g));opacity:.9}
+.gem::after{content:'';position:absolute;left:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#fff;filter:blur(1px)}
+.sock{position:relative;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sock.act::before{content:'';position:absolute;inset:-2px;background:conic-gradient(from var(--a),transparent 0 60%,var(--g) 80%,#fff 88%,transparent 92%);animation:spinA 1.6s linear infinite}
+.sock.act::after{content:'';position:absolute;inset:1.5px;border-radius:9px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--g) 30%,#0D0A1F),#0D0A1F 70%)}
+.sock .gem,.sock .num,.sock .gm{position:relative;z-index:1}
+.gm{position:relative;display:inline-block;width:var(--s,26px);height:var(--s,26px);filter:drop-shadow(0 0 calc(var(--s,26px)*.28) color-mix(in srgb,var(--g) 80%,transparent)) drop-shadow(0 calc(var(--s,26px)*.06) calc(var(--s,26px)*.1) #0008)}.gm .gsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.gm .gshade{position:absolute;inset:0;clip-path:polygon(50% 3%,97% 50%,50% 97%,3% 50%);background:radial-gradient(circle at 32% 28%,#FFFFFF66,transparent 42%),radial-gradient(circle at 70% 76%,#00000066,transparent 48%);mix-blend-mode:overlay;pointer-events:none}.gm .glint{position:absolute;inset:0;clip-path:polygon(50% 3%,97% 50%,50% 97%,3% 50%);overflow:hidden;pointer-events:none}.gm .glint::before{content:"";position:absolute;top:-20%;bottom:-20%;width:28%;left:-40%;background:linear-gradient(90deg,transparent,#FFFFFFcc,transparent);transform:skewX(-20deg);animation:gSweep 3.6s ease-in-out infinite;animation-delay:var(--gd,0s)}.gm .gstar{position:absolute;left:24%;top:20%;width:30%;height:30%;margin:-15% 0 0 -15%;pointer-events:none;background:radial-gradient(circle,#FFFFFF 0 12%,transparent 13%),linear-gradient(0deg,transparent 46%,#FFFFFF 50%,transparent 54%),linear-gradient(90deg,transparent 46%,#FFFFFF 50%,transparent 54%);filter:drop-shadow(0 0 2px #fff);animation:gTwinkle 2.4s ease-in-out infinite;animation-delay:var(--gd,0s)}@keyframes gSweep{0%,62%{left:-40%}100%{left:130%}}@keyframes gTwinkle{0%,100%{opacity:.15;transform:scale(.4) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:.6;transform:scale(.7) rotate(60deg)}}
+
+.holo{position:relative;border-radius:18px;padding:1.5px;background:conic-gradient(from var(--a),#E54BD3,#FFC93C,#2BF5A6,#3D8BFF,#8B5CFF,#E54BD3);animation:spinA 6s linear infinite}
+.shine{position:absolute;top:0;bottom:0;width:30%;background:linear-gradient(90deg,transparent,#FFFFFF1F,transparent);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes wipe{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.wipe{position:absolute;inset:0;z-index:60;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#E54BD330 44%,#FFFFFF30 50%,#2FE6FF30 56%,transparent 70%);animation:wipe 1.2s cubic-bezier(.6,0,.2,1) both}
+button,a{transition:transform .12s ease,box-shadow .25s ease,filter .25s ease}
+button:hover,a:hover{filter:brightness(1.2)}
+button:active,a:active{transform:scale(.96)}
+</style>
+</head><body><template id="dc-tpl">
+
+<div style="position: relative; overflow: hidden; min-height: 1200px; background: linear-gradient(180deg, #100C24b8, #100C24e6 45%, #100C24f7 80%), url(/app/blob/f73a53269facba6d255d5d1af5996d42.jpg) center top / 100% auto no-repeat, #100C24; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px; display: flex">
+<span class="wipe" aria-hidden="true"></span>
+
+<nav aria-label="Main" style="flex: none; width: 72px; box-sizing: border-box; border-right: 1px solid #B79CFF1f; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
+<a href="#" data-go="{{r.go}}" aria-label="{{r.label}}" title="{{r.label}}" style="{{r.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></a>
+</sc-for>
+</nav>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></span>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A097C4"><span style="color: #D4CCEE">Stadium</span><span>/</span><span style="font-family: 'JetBrains Mono', monospace; color: #F7F3FF">Duel #48213</span></span>
+<span style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 13px">1,240 <span style="color: #A097C4">AETHER</span></span>
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-size: 13px">Juno89 <span style="font-family: 'JetBrains Mono', monospace; color: #A097C4">Lv 15</span></span>
+</span>
+</header>
+
+<main style="display: flex; flex-direction: column; gap: 20px; padding: 24px; max-width: 1368px; box-sizing: border-box; width: 100%">
+
+<div class="holo">
+<section aria-label="Arena" style="position: relative; border-radius: 17px; aspect-ratio: 2 / 1; overflow: hidden; background: #0D0916; container-type: inline-size">
+<img src="/app/blob/0b38768f8841432ae5074cde2b38b85f.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+
+<!-- each platform takes its fighter's element colour -->
+<sc-for list="{{pads}}" as="pd" hint-placeholder-count="2"><span style="{{pd.tint}}" aria-hidden="true"></span><span style="{{pd.glow}}" aria-hidden="true"></span><span style="{{pd.column}}" aria-hidden="true"></span></sc-for>
+
+<!-- top bar -->
+<div style="position: absolute; left: 0; right: 0; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 22px 26px; background: linear-gradient(180deg, #07040Ecc, transparent)">
+<span style="display: flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 8px; border: 1px solid #E54BD377; background: #E54BD314; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; color: #F4B5EE"><span style="width: 7px; height: 7px; border-radius: 50%; background: #E54BD3; box-shadow: 0 0 8px #E54BD3; animation: blink 1.2s infinite" aria-hidden="true"></span>LIVE</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 11px; letter-spacing: 0.08em; color: #D4CCEE">TURN</span><span style="display: grid; grid-template-columns: repeat(8, 22px); gap: 3px"><sc-for list="{{turns}}" as="t" hint-placeholder-count="8"><span style="{{t}}"></span></sc-for></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #F7F3FF">3 / 8</span></span>
+<span style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{speed}}" as="s" hint-placeholder-count="3"><button type="button" style="{{s.style}}">{{s.label}}</button></sc-for></span>
+</div>
+
+<!-- the strike: light runs along the constellation from Mira8779 to you -->
+<span style="position: absolute; left: 25%; right: 25%; top: 29%; z-index: 6; height: 0.5cqw; border-radius: 999px; background: linear-gradient(270deg, #3D8BFF, #FFFFFF 60%, #E54BD3); box-shadow: 0 0 16px #3D8BFF, 0 0 30px #E54BD3; transform-origin: right center; animation: beam 3.2s ease-out infinite" aria-hidden="true"></span>
+
+<!-- Juno89 on the left platform: takes the hit -->
+<div style="position: absolute; left: 22.2%; top: 13%; width: 14%; aspect-ratio: 1; margin-left: -7%; z-index: 8">
+<span style="position: absolute; inset: -10%; border-radius: 50%; background: radial-gradient(circle, #E54BD3AA, #FF2B6B44 40%, transparent 70%); animation: redFlash 3.2s infinite; pointer-events: none" aria-hidden="true"></span>
+<span style="position: absolute; inset: 5%; border-radius: 50%; border: 2px solid #EE86E2; box-shadow: 0 0 24px #E54BD3; animation: ring 3.2s ease-out infinite" aria-hidden="true"></span>
+<div style="position: absolute; inset: 0; animation: hoverY 3.4s ease-in-out infinite"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="Juno89’s character" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: brightness(1.1) drop-shadow(0 0 10px #A47CFF) drop-shadow(0 0 3px #D8C4FFaa); animation: shake 3.2s infinite"></div>
+<sc-for list="{{sparks}}" as="sp" hint-placeholder-count="10"><span style="{{sp}}" aria-hidden="true"></span></sc-for>
+<span style="position: absolute; left: 50%; top: -14%; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 3.2cqw; color: #FFFFFF; color: #F7F3FF; -webkit-text-stroke: 1px #6E5F8F; text-shadow: 0 0 12px #FFFFFF88, 0 4px 0 #3A2F55; animation: dmgPop 3.2s cubic-bezier(.2,.9,.3,1.2) infinite">−25</span>
+</div>
+
+<!-- Mira8779 on the right platform: attacks -->
+<div style="position: absolute; left: 77.2%; top: 13%; width: 14%; aspect-ratio: 1; margin-left: -7%; z-index: 8">
+<div style="position: absolute; inset: 0; animation: hoverY 3.8s ease-in-out .6s infinite"><img src="/app/blob/45b3af33bdf0d34e23e30f76852149ad.png" alt="Mira8779’s character" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: brightness(1.05) drop-shadow(0 0 10px #A47CFF) drop-shadow(0 0 3px #D8C4FFaa); animation: lunge 3.2s cubic-bezier(.3,1.4,.5,1) infinite"></div>
+</div>
+
+<!-- turn and VS, over the gap -->
+<div style="position: absolute; left: 50%; top: 11%; z-index: 9; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.6cqw; pointer-events: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; letter-spacing: 0.24em; color: #E4DCF7; text-shadow: 0 1px 6px #000">TURN</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 5cqw; line-height: 1; background: linear-gradient(180deg, #FFFFFF, #F4B5EE); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 14px #E54BD3)">03</span>
+<span style="width: 4.4cqw; height: 4.4cqw; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2cqw; letter-spacing: 0.06em; background: linear-gradient(135deg, #E54BD3, #8B5CFF); box-shadow: 0 0 0 4px #0D0916aa, 0 0 0 5.5px #E54BD3, 0 0 30px #E54BD3">VS</span>
+</div>
+
+<!-- HUD: you -->
+<div style="position: absolute; left: 2%; bottom: 3%; width: 33%; z-index: 12; border-radius: 16px; border: 1px solid #FFC93C; background: linear-gradient(180deg, #160F20d9, #0D0A1Ff0); box-shadow: 0 0 22px #FFC93C33, 0 12px 30px #0008; backdrop-filter: blur(8px); overflow: hidden">
+<span class="shine" aria-hidden="true"></span>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px 8px"><span style="font-weight: 700; font-size: 19px; color: #FFC93C">Juno89</span><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">Lv 15</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 14px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #2BF5A6">HEALTH</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #2BF5A6; text-shadow: 0 0 12px #2BF5A666"><span class="hpn hit" style="--nf: 88; --nt: 63"></span> <span style="font-size: 12px; font-weight: 500; color: #2BF5A6a6; text-shadow: none">/ 137</span></span></span>
+<div class="hpbar hit" style="--from: 64%; --to: 46%; --c1: #9BFFD6; --c2: #14C98A"><span class="ghost"></span><span class="main"></span><span class="seg"></span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 10px 14px 0; border-radius: 10px; overflow: hidden; background: #B79CFF29">
+<sc-for list="{{lStats}}" as="st" hint-placeholder-count="4"><span style="background: #0B0819cc; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 9.5px; letter-spacing: 0.08em; color: {{st.kc}}">{{st.k}}</span><span style="{{st.vStyle}}">{{st.v}}</span></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; padding: 10px 14px 14px">
+<sc-for list="{{lSocks}}" as="k" hint-placeholder-count="8"><span class="{{k.cls}}" style="{{k.box}}"><sc-if value="{{k.has}}" hint-placeholder-val="{{ true }}"><img src="{{k.src}}" alt="{{k.label}}" style="{{k.imgStyle}}"></sc-if><sc-if value="{{k.empty}}" hint-placeholder-val="{{ false }}"><span style="position: relative; z-index: 1; width: 10px; height: 2px; background: #5A5470"></span></sc-if><span class="num" style="{{k.num}}">{{k.n}}</span></span></sc-for>
+</div>
+</div>
+
+<!-- HUD: centre -->
+<div style="position: absolute; left: 50%; bottom: 3%; width: 25%; z-index: 12; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; text-align: center">
+<div style="border-radius: 12px; border: 1px solid #3D8BFF66; background: linear-gradient(180deg, #0E1A2Ad9, #0B0819f0); backdrop-filter: blur(8px); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 10px; letter-spacing: 0.08em; color: #A097C4">NOW</span>
+<span style="font-size: 13px; line-height: 1.45"><span style="color: #3D8BFF; font-weight: 600">Mira8779</span> strikes first with socket 3</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: #C7B8D9">−25</span>
+</div>
+<span style="position: relative; display: block"><button type="button" onClick="{{muToggle}}" title="Who beats whom" style="width: 100%; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 8px; border: 1px solid #FFC93C77; background: linear-gradient(90deg, #2A1F0Cd9, #0E1A2Ad9); backdrop-filter: blur(8px); font-family: inherit; font-size: 11.5px; color: #FFE6A3"><span>EARTH</span><span style="font-family: 'JetBrains Mono', monospace">▲ holds</span><span style="color: #9FE9FF">WATER</span><span style="{{muCaret}}">▾</span></button><span style="{{muPop}}"><span style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px"><span style="font-size: 10px; letter-spacing: .12em; color: #A097C4">WHO BEATS WHOM</span><span style="font-size: 10px; color: #6E6590">→ beats</span></span><svg width="230" height="214" viewBox="0 0 230 214" role="img" aria-label="Wood beats Earth, Earth beats Water, Water beats Fire, Fire beats Metal, Metal beats Wood"><sc-for list="{{muArrows}}" as="a" hint-placeholder-count="5"><path d="{{a.d}}" fill="none" stroke="{{a.c}}" stroke-width="{{a.w}}" stroke-linecap="round" stroke-linejoin="round" opacity="{{a.o}}"></path></sc-for><sc-for list="{{muNodes}}" as="n" hint-placeholder-count="5"><g><circle cx="{{n.x}}" cy="{{n.y}}" r="19" fill="{{n.fill}}" stroke="{{n.c}}" stroke-width="{{n.sw}}"></circle><text x="{{n.x}}" y="{{n.ty}}" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" letter-spacing=".5" fill="{{n.c}}">{{n.label}}</text></g></sc-for></svg></span></span>
+<span style="font-size: 11.5px; color: #D8D0EE; text-shadow: 0 1px 4px #000">your element is strong here</span>
+</div>
+
+<!-- HUD: Mira8779 -->
+<div style="position: absolute; right: 2%; bottom: 3%; width: 33%; z-index: 12; border-radius: 16px; border: 1px solid #3D8BFF; background: linear-gradient(180deg, #160F20d9, #0D0A1Ff0); box-shadow: 0 0 22px #3D8BFF33, 0 12px 30px #0008; backdrop-filter: blur(8px); overflow: hidden">
+<span class="shine" style="animation-delay: 2.5s" aria-hidden="true"></span>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">Lv 16</span><span style="font-weight: 700; font-size: 19px; color: #3D8BFF">Mira8779</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 14px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #2BF5A6; text-shadow: 0 0 12px #2BF5A666">54 <span style="font-size: 12px; font-weight: 500; color: #2BF5A6a6; text-shadow: none">/ 123</span></span><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #2BF5A6">HEALTH</span></span>
+<div class="hpbar rtl" style="--c1: #9BFFD6; --c2: #14C98A"><span class="main" style="width: 44%"></span><span class="seg"></span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 10px 14px 0; border-radius: 10px; overflow: hidden; background: #B79CFF29">
+<sc-for list="{{rStats}}" as="st" hint-placeholder-count="4"><span style="background: #0B0819cc; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 9.5px; letter-spacing: 0.08em; color: {{st.kc}}">{{st.k}}</span><span style="{{st.vStyle}}">{{st.v}}</span></span></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; padding: 10px 14px 14px">
+<sc-for list="{{rSocks}}" as="k" hint-placeholder-count="8"><span class="{{k.cls}}" style="{{k.box}}"><sc-if value="{{k.has}}" hint-placeholder-val="{{ true }}"><img src="{{k.src}}" alt="{{k.label}}" style="{{k.imgStyle}}"></sc-if><sc-if value="{{k.empty}}" hint-placeholder-val="{{ false }}"><span style="position: relative; z-index: 1; width: 10px; height: 2px; background: #5A5470"></span></sc-if><span class="num" style="{{k.num}}">{{k.n}}</span></span></sc-for>
+</div>
+</div>
+</section>
+</div>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start">
+
+<section aria-label="Turn log" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Turn log</span><span style="font-size: 12.5px; color: #A097C4">8 sockets each · an empty socket is a plain attack</span></div>
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
+<thead><tr style="color: #A097C4; font-size: 10.5px; letter-spacing: 0.08em; text-align: left"><th style="padding: 9px 20px; font-weight: 500">TURN</th><th style="padding: 9px 8px; font-weight: 500">WHO</th><th style="padding: 9px 8px; font-weight: 500">SOCKET</th><th style="padding: 9px 8px; font-weight: 500">NOTE</th><th style="padding: 9px 8px; font-weight: 500; text-align: right">HP LEFT</th><th style="padding: 9px 20px; font-weight: 500; text-align: right">DAMAGE</th></tr></thead>
+<tbody>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="5"><tr style="{{l.row}}"><td style="padding: 10px 20px; font-family: 'JetBrains Mono', monospace; color: #A097C4">{{l.t}}</td><td style="padding: 10px 8px; font-family: 'JetBrains Mono', monospace">{{l.who}}</td><td style="padding: 10px 8px"><span style="{{l.cStyle}}">{{l.card}}</span></td><td style="padding: 10px 8px"><span style="{{l.nStyle}}">{{l.note}}</span></td><td style="padding: 10px 8px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #A097C4">{{l.left}}</td><td style="{{l.dStyle}}">{{l.d}}</td></tr></sc-for>
+</tbody>
+</table>
+</section>
+
+<aside style="display: flex; flex-direction: column; gap: 16px">
+<section aria-label="On the line" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden">
+<div style="display: flex; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">On the line</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">stake 100</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #B79CFF29">
+<span style="background: linear-gradient(180deg, #2FE6FF14, #15102F); padding: 14px 18px; display: flex; flex-direction: column; gap: 5px"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #A097C4">IF YOU WIN</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 24px; color: #2FE6FF; text-shadow: 0 0 14px #2FE6FF88">+200</span></span>
+<span style="background: linear-gradient(180deg, #E54BD314, #15102F); padding: 14px 18px; display: flex; flex-direction: column; gap: 5px"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #A097C4">IF YOU LOSE</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 24px; color: #C7B8D9">−100</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; border-top: 1px solid #B79CFF29">
+<span style="display: flex; justify-content: space-between; font-size: 12px; color: #A097C4"><span>Win chance now</span><span style="font-family: 'JetBrains Mono', monospace; color: #2FE6FF">64%</span></span>
+<span style="position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #E54BD3, #E54BD388); overflow: hidden; display: flex"><span style="width: 64%; background: linear-gradient(90deg, #2FE6FF88, #2FE6FF); box-shadow: 0 0 12px #2FE6FF"></span><span style="position: absolute; left: calc(64% - 1px); top: -2px; bottom: -2px; width: 2px; background: #FFFFFF; box-shadow: 0 0 8px #FFFFFF"></span></span>
+</div>
+</section>
+<section aria-label="Damage so far" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 14px 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 600; font-size: 15px">Damage so far</span>
+<sc-for list="{{dmg}}" as="d" hint-placeholder-count="2"><span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; font-size: 12.5px"><span style="font-family: 'JetBrains Mono', monospace">{{d.nick}}</span><span style="{{d.vStyle}}">{{d.v}}</span></span><span style="height: 6px; border-radius: 3px; background: #B79CFF17; display: flex"><span style="{{d.bar}}"></span></span></span></sc-for>
+</section>
+<a href="#" style="display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 999px; border: 1px solid #B79CFF3d; color: #D4CCEE; text-decoration: none; font-size: 14px">Skip to result</a>
+</aside>
+
+</div>
+
+<section aria-label="This season" style="border-radius: 16px; border: 1.5px solid #8B5CFF; box-shadow: 0 0 20px #8B5CFF33; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #B9A2FF">THE STADIUM · THIS SEASON</span><span style="font-size: 11px; letter-spacing: 0.08em; color: #A097C4">SEASON 3 · ENDS IN 12 DAYS</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{season}}" as="s" hint-placeholder-count="4"><div style="border-radius: 12px; background: radial-gradient(circle at 20% 0%, #8B5CFF1c, #0D0A1F 60%); border: 1px solid #B79CFF29; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #A097C4">{{s.k}}</span><span style="{{s.vStyle}}"><span class="odo"><sc-for list="{{s.v}}" as="d" hint-placeholder-count="6"><span class="dg"><span style="{{d.s}}"><sc-for list="{{d.st}}" as="c" hint-placeholder-count="20"><span>{{c}}</span></sc-for></span></span></sc-for></span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A097C4">{{s.sub}}</span></div></sc-for>
+</div>
+</section>
+
+<section aria-label="Your stake" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Your stake</span><span style="font-size: 12.5px; color: #A097C4">the lower of the two stakes is used · winner takes it all</span></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 1px; background: #B79CFF29">
+<div style="background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12.5px; color: #A097C4">per duel</span>
+<div style="display: flex; align-items: center; gap: 10px"><button type="button" aria-label="Lower stake" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #B79CFF3d; background: transparent; color: #F7F3FF; font-size: 18px; cursor: pointer">−</button><span style="flex: 1; text-align: center; padding: 8px 0; border-radius: 10px; border: 1px solid #B79CFF3d; background: #0D0A1Fcc; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 26px">100</span><button type="button" aria-label="Raise stake" style="width: 40px; height: 40px; border-radius: 10px; border: 1px solid #B79CFF3d; background: transparent; color: #F7F3FF; font-size: 18px; cursor: pointer">+</button></div>
+<span style="display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A097C4"><span>10</span><span>AETHER</span><span>500</span></span>
+</div>
+<div style="background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<span style="position: relative; display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12.5px; color: #A097C4">if you win</span><span style="display: inline-block; font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 20px; color: #2FE6FF; animation: winBump 2.4s ease-out infinite">+200</span><sc-for list="{{coins}}" as="cn" hint-placeholder-count="6"><span style="{{cn}}" aria-hidden="true"></span></sc-for></span>
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12.5px; color: #A097C4">if you lose</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; color: #C7B8D9">−100</span></span>
+</div>
+<div style="background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-weight: 600">Auto duels</span><button type="button" role="switch" aria-checked="true" aria-label="Auto duels" style="position: relative; width: 46px; height: 26px; border-radius: 999px; border: 0; background: linear-gradient(90deg, #8BF3FF, #2FE6FF); animation: knob 2s ease-in-out infinite; cursor: pointer"><span style="position: absolute; right: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #100C24"></span></button></span>
+<span style="font-size: 12.5px; line-height: 1.55; color: #D4CCEE">While you are offline your card takes up to 10 duels a day at this stake. You never lose more than your stake.</span>
+</div>
+</div>
+</section>
+
+
+<section aria-label="Duel history" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Duel history</span><span style="display: flex; gap: 6px"><button type="button" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #8B5CFF; background: #8B5CFF22; color: #E3D7FF; font-size: 12px; cursor: pointer">All</button><button type="button" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #B79CFF3d; background: transparent; color: #D4CCEE; font-size: 12px; cursor: pointer">Auto</button><button type="button" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #B79CFF3d; background: transparent; color: #D4CCEE; font-size: 12px; cursor: pointer">Manual</button></span></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 700px">
+<thead><tr style="color: #A097C4; font-size: 10.5px; letter-spacing: 0.08em; text-align: left"><th style="padding: 10px 20px; font-weight: 500">#</th><th style="padding: 10px 8px; font-weight: 500">OPPONENT</th><th style="padding: 10px 8px; font-weight: 500">MAIN</th><th style="padding: 10px 8px; font-weight: 500; text-align: right">TURNS</th><th style="padding: 10px 8px; font-weight: 500; text-align: right">STAKE</th><th style="padding: 10px 8px; font-weight: 500; text-align: right">WHEN</th><th style="padding: 10px 20px; font-weight: 500; text-align: right">RESULT</th></tr></thead>
+<tbody>
+<sc-for list="{{duels}}" as="d" hint-placeholder-count="6">
+<tr style="{{d.row}}"><td style="padding: 10px 20px; font-family: 'JetBrains Mono', monospace; color: #A097C4">{{d.i}}</td><td style="padding: 10px 8px; font-family: 'JetBrains Mono', monospace">{{d.nick}} <span style="color: #A097C4">Lv {{d.lv}}</span></td><td style="padding: 10px 8px"><span style="{{d.elStyle}}">{{d.el}}</span></td><td style="padding: 10px 8px; text-align: right; font-family: 'JetBrains Mono', monospace">{{d.t}}</td><td style="padding: 10px 8px; text-align: right; font-family: 'JetBrains Mono', monospace">{{d.stake}}</td><td style="padding: 10px 8px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #A097C4">{{d.when}}</td><td style="{{d.rStyle}}">{{d.r}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</div>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const odo = (str, base) => String(str).split('').map((ch, i) => /\d/.test(ch) ? { st: '01234567890123456789'.split(''), s: 'display: flex; flex-direction: column; --y: calc(-1.25em * ' + (+ch + 10) + '); animation: odo 1.9s cubic-bezier(.15,.85,.25,1) ' + (base + i * 0.06).toFixed(2) + 's both;' } : { st: [ch === ' ' ? ' ' : ch], s: 'display: flex; flex-direction: column;' });
+    const DUEL = [['1', 'Mira8779', 16, 'WATER', 4, '100', '2m', 'WIN +100'], ['2', 'Kael3301', 15, 'WOOD', 5, '100', '18m', 'LOSS −100'], ['3', 'Sora512', 14, 'METAL', 6, '100', '1h', 'WIN +100'], ['4', 'Rin2207', 15, 'FIRE', 5, '50', '3h', 'WIN +50'], ['5', 'Tae9031', 17, 'WOOD', 7, '100', '5h', 'LOSS −100'], ['6', 'Hana118', 15, 'WATER', 4, '100', '8h', 'WIN +100']];
+    const ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', theatre: 'M4 10a8 8 0 0 1 16 0v4H4z M8 18h8 M12 14v4', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
+    const R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+    const C = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+    const stats = a => a.map(([k, v, e]) => ({ k, kc: C[e], v, vStyle: 'font-family: JetBrains Mono, monospace; font-weight: 700; font-size: 15px; color: ' + C[e] + '; text-shadow: 0 0 10px ' + C[e] + '66;' }));
+const GEM = { EARTH: ['/app/blob/e4a06cd56a26870f02cefccf41513aff.webp', '/app/blob/1e0ff1921b0a2ea66b2203362e4a6087.webp', '/app/blob/b5586e22001ebd67575c72436fff2689.webp', '/app/blob/6b542cfb0b06bb3788ab2027a61a0fa6.webp', '/app/blob/296d53facdae6809edc47a048b8c0066.webp'], FIRE: ['/app/blob/040f6f3d084bbbe8c52acdff89393425.webp', '/app/blob/017c7d363b9d295f1921722443b2bcd8.webp', '/app/blob/4678a7ab4fca32b090cefb39857f750d.webp', '/app/blob/923eacf92712357cd35f7916a9cac1ed.webp', '/app/blob/9b8029e629ef3356400a068131ec79bf.webp'], METAL: ['/app/blob/1f91fad5c1a48b47ae9043e5a37338ef.webp', '/app/blob/5b6a6b798bdb45550d657f96b77b9639.webp', '/app/blob/abd93cc82efc8b0a086f8d00dc1161fb.webp', '/app/blob/9059f03e3e4b7727123bc46fc282ea4f.webp', '/app/blob/774b2946c71b4802d8ac0bc4a97df6f4.webp'], WATER: ['/app/blob/6ba1e7551efafc330e2ccd723c25d18e.webp', '/app/blob/c4368c02c8483d64ccc10ed08e639351.webp', '/app/blob/8db013e2c394f8b3d3f5341839d6e3c5.webp', '/app/blob/99f09b876d6b331983d2737de2327abe.webp', '/app/blob/c33211db3bdfd2968dff249b5b4cfeaf.webp'], WOOD: ['/app/blob/0bf835a6fe4711e84744c6dff30ad445.webp', '/app/blob/7bd2b5a199435d95f625cfdc8549a551.webp', '/app/blob/a8813aa9e0f640d1b35bc918934e06dd.webp', '/app/blob/23c5baee3a174cd17d964a988ae955b2.webp', '/app/blob/b40193171ed523b045b1e3a23e838352.webp'] };
+    const GR = ['', 'Chipped', 'Flawed', 'Normal', 'Flawless', 'Perfect'];
+    const socks = (list, grades, used, active) => list.map((s, i) => {
+      const c = s ? C[s] : '#5A5470', act = i === active, done = i < used && !act;
+      return {
+        n: String(i + 1),
+        cls: 'sock' + (act ? ' act' : ''),
+        box: '--g: ' + c + '; background: ' + (s ? 'radial-gradient(circle at 50% 45%, ' + c + '22, #0D0A1F 70%)' : '#0D0A1F') + '; border: 1px ' + (s ? 'solid ' + c + (act ? '' : '44') : 'dashed #B79CFF52') + ';' + (done ? ' opacity: 0.35; filter: grayscale(.6);' : ''),
+        gemCls: s ? 'gem' : '',
+        has: !!s, empty: !s,
+        src: s ? GEM[s][grades[i] - 1] : '', label: s ? GR[grades[i]] + ' ' + s.toLowerCase() + ' stone' : '',
+        imgStyle: 'position: relative; z-index: 1; width: ' + (s ? [0, 43, 34, 25, 25, 29][grades[i]] : 30) + 'px; height: ' + (s ? [0, 43, 34, 25, 25, 29][grades[i]] : 30) + 'px; object-fit: contain; margin: ' + (s && grades[i] === 1 ? -4 : 0) + 'px; filter: drop-shadow(0 2px 4px #0009);',
+        gemStyle: '--g: ' + c + '; --s: 30px; --gd: ' + (i * 0.37).toFixed(2) + 's;',
+        gem: s ? '--g: ' + c + ';' : 'width: 10px; height: 2px; background: #5A5470;',
+        num: 'position: absolute; left: 4px; bottom: 2px; font-family: JetBrains Mono, monospace; font-size: 9px; color: ' + (act ? '#FFFFFF' : '#A097C4') + ';'
+      };
+    });
+    let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const SPARK = ['#E54BD3', '#FFC93C', '#FFFFFF', '#EE86E2', '#3D8BFF'];
+    const LOG = [['3', 'Mira8779', 'WATER', 'faster, strikes first', '63 / 137', '−25', 'o', true, ''], ['2', 'Mira8779', 'METAL', 'LUCKY ×2', '88 / 137', '−24', 'o', false, 'lucky'], ['2', 'Juno89', 'FIRE', '', '54 / 123', '−23', 'p', false, ''], ['1', 'Juno89', 'EARTH', 'MATCHUP ▲', '77 / 123', '−29', 'p', false, 'match'], ['1', 'Mira8779', 'WATER', 'blocked by defense', '112 / 137', '−25', 'o', false, '']];
+    const STADIUM = {
+      season: [['RECORD', '41 W · 33 L', '55% win rate', '#F7F3FF'], ['NET', '+1,860', 'AETHER this season', '#2FE6FF'], ['DUELS TODAY', '7 / 10', 'auto + manual', '#F7F3FF'], ['HOUSE OF EARTH', '#2', '14 wins from you', '#FFC93C']].map(([k, v, sub, c], i) => ({ k, v: odo(v, 0.3 + i * 0.15), sub, vStyle: 'font-family: JetBrains Mono, monospace; font-weight: 700; font-size: 22px; color: ' + c + ';' + (c !== '#F7F3FF' ? ' text-shadow: 0 0 14px ' + c + '88;' : '') })),
+      coins: Array.from({ length: 6 }, (_, i) => 'position: absolute; right: ' + (6 + (i * 13) % 52) + 'px; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6C9, #FFC93C 45%, #B8860B); border: 1px solid #FFE38A; box-shadow: 0 0 8px #FFC93C; animation: coin 2.4s cubic-bezier(.5,0,.6,1) ' + (i * 0.38).toFixed(2) + 's infinite; pointer-events: none;'),
+      duels: DUEL.map(([i, nick, lv, el, t, stake, when, r], n) => ({ i, nick, lv: String(lv), el, t: String(t), stake, when, r,
+        row: 'border-top: 1px solid #B79CFF17; animation: rowIn .5s cubic-bezier(.2,.8,.2,1) ' + (0.5 + n * 0.08).toFixed(2) + 's both;' + (r.indexOf('WIN') === 0 ? ' background: linear-gradient(90deg, transparent 60%, #2FE6FF0d);' : ' background: linear-gradient(90deg, transparent 60%, #C7B8D90a);'),
+        elStyle: 'padding: 2px 7px; border-radius: 5px; border: 1px solid ' + C[el] + '66; background: ' + C[el] + '14; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; color: ' + C[el] + ';',
+        rStyle: 'padding: 10px 20px; text-align: right; font-family: JetBrains Mono, monospace; font-weight: 700; color: ' + (r.indexOf('WIN') === 0 ? '#2FE6FF; text-shadow: 0 0 10px #2FE6FF88' : '#C7B8D9') + ';' }))
+    };
+    const muOpen = !!(this.state || {}).mu;
+    const MUC = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+    const MUO = ['WOOD', 'FIRE', 'EARTH', 'METAL', 'WATER'];
+    const MUP = {}; MUO.forEach((k, n) => { const a = (-90 + n * 72) * Math.PI / 180; MUP[k] = [115 + Math.cos(a) * 80, 112 + Math.sin(a) * 80]; });
+    const MUB = [['WOOD', 'EARTH'], ['EARTH', 'WATER'], ['WATER', 'FIRE'], ['FIRE', 'METAL'], ['METAL', 'WOOD']];
+    const muArrows = MUB.map(([f, t]) => {
+      const [x1, y1] = MUP[f], [x2, y2] = MUP[t], dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const sx = x1 + ux * 23, sy = y1 + uy * 23, ex = x2 - ux * 24, ey = y2 - uy * 24;
+      const hx = ex - ux * 8, hy = ey - uy * 8, px = -uy * 5, py = ux * 5;
+      const now = f === 'EARTH' && t === 'WATER';
+      return { d: 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' M' + (hx + px).toFixed(1) + ' ' + (hy + py).toFixed(1) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' L' + (hx - px).toFixed(1) + ' ' + (hy - py).toFixed(1), c: MUC[f], w: now ? 3 : 1.6, o: now ? 1 : 0.55 };
+    });
+    const muNodes = MUO.map(k => ({ x: MUP[k][0].toFixed(1), y: MUP[k][1].toFixed(1), ty: (MUP[k][1] + 3).toFixed(1), label: k, c: MUC[k], fill: (k === 'EARTH' || k === 'WATER') ? MUC[k] + '2e' : '#0D0A1F', sw: (k === 'EARTH' || k === 'WATER') ? 2 : 1 }));
+    const MU = { muArrows, muNodes, muToggle: () => this.setState({ mu: !muOpen }),
+      muCaret: 'margin-left: 6px; color: #A097C4; display: inline-block; transform: rotate(' + (muOpen ? 180 : 0) + 'deg);',
+      muPop: muOpen ? 'position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 30; width: 250px; box-sizing: border-box; white-space: nowrap; display: flex; flex-direction: column; gap: 4px; padding: 10px 8px 6px; border-radius: 14px; border: 1px solid #B79CFF55; background: #0D0A1Ff2; box-shadow: 0 12px 30px #000c, 0 0 20px #8B5CFF33; backdrop-filter: blur(10px);' : 'display: none;' };
+    return Object.assign(STADIUM, MU, {
+      rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === 2 ? '#EE86E2' : '#A097C4') + '; background: ' + (i === 2 ? '#E54BD31a' : 'transparent') + ';' + (i === 2 ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
+      // the two platforms in the picture (centre x, y, half-width, half-height in % of the arena) take each fighter's element colour
+      pads: [[22.0, 42.3, 10.8, 6.8, 'EARTH'], [77.2, 41.9, 9.8, 6.3, 'WATER']].map(([x, y, rx, ry, el]) => ({
+        tint: 'position: absolute; left: ' + (x - rx) + '%; top: ' + (y - ry) + '%; width: ' + (rx * 2) + '%; height: ' + (ry * 2) + '%; z-index: 2; border-radius: 50%; background: radial-gradient(ellipse closest-side, ' + C[el] + ' 0%, ' + C[el] + ' 55%, transparent 100%); mix-blend-mode: color; pointer-events: none;',
+        glow: 'position: absolute; left: ' + (x - rx * 1.2) + '%; top: ' + (y - ry * 1.6) + '%; width: ' + (rx * 2.4) + '%; height: ' + (ry * 3.2) + '%; z-index: 3; border-radius: 50%; background: radial-gradient(ellipse closest-side, ' + C[el] + '88, ' + C[el] + '33 50%, transparent); mix-blend-mode: screen; animation: padGlow 2.6s ease-in-out infinite; pointer-events: none;',
+        column: 'position: absolute; left: ' + (x - rx * 0.7) + '%; top: ' + (y - 30) + '%; width: ' + (rx * 1.4) + '%; height: 30%; z-index: 3; transform-origin: 50% 100%; background: linear-gradient(0deg, ' + C[el] + '55, transparent); clip-path: polygon(8% 100%, 92% 100%, 70% 0, 30% 0); filter: blur(6px); mix-blend-mode: screen; animation: padRise 3s ease-in-out infinite; pointer-events: none;'
+      })),
+      stars: Array.from({ length: 24 }, () => 'left: ' + (rnd() * 100).toFixed(1) + '%; top: ' + (rnd() * 70).toFixed(1) + '%; animation-delay: ' + (rnd() * 3).toFixed(2) + 's; opacity: .4;'),
+      sparks: Array.from({ length: 10 }, (_, i) => { const a = i / 10 * Math.PI * 2 + rnd() * .4, d = 60 + rnd() * 50, c = SPARK[i % 5]; return 'position: absolute; left: 50%; top: 50%; width: ' + (i % 3 ? 5 : 8) + 'px; height: ' + (i % 3 ? 5 : 8) + 'px; border-radius: ' + (i % 2 ? '50%' : '1px') + '; background: ' + c + '; box-shadow: 0 0 8px ' + c + '; --dx: ' + Math.round(Math.cos(a) * d) + 'px; --dy: ' + Math.round(Math.sin(a) * d) + 'px; animation: spark 3.2s ease-out infinite; pointer-events: none;'; }),
+      turns: Array.from({ length: 8 }, (_, i) => 'height: 6px; border-radius: 2px; background: ' + (i < 2 ? 'linear-gradient(90deg, #E54BD3, #8B5CFF)' : i === 2 ? '#FFFFFF' : '#B79CFF3d') + ';' + (i <= 2 ? ' box-shadow: 0 0 8px ' + (i === 2 ? '#FFFFFF' : '#E54BD3') + ';' : '')),
+      speed: [['1×', true], ['2×', false], ['4×', false]].map(([label, on]) => ({ label, style: 'min-height: 30px; min-width: 40px; padding: 0 10px; border-radius: 8px; font-family: JetBrains Mono, monospace; font-size: 12px; cursor: pointer; border: 1px solid ' + (on ? '#E54BD3' : '#B79CFF3d') + '; background: ' + (on ? '#E54BD31f' : 'transparent') + '; color: ' + (on ? '#F4B5EE' : '#D4CCEE') + ';' })),
+      lStats: stats([['ATK', '40', 'FIRE'], ['DEF', '16', 'EARTH'], ['SPD', '6', 'WATER'], ['LUCK', '5%', 'METAL']]),
+      rStats: stats([['ATK', '38', 'FIRE'], ['DEF', '12', 'EARTH'], ['SPD', '9', 'WATER'], ['LUCK', '8%', 'METAL']]),
+      lSocks: socks(['EARTH', 'FIRE', 'EARTH', 'FIRE', 'FIRE', 'WOOD', '', ''], [1, 2, 3, 4, 5, 4, 0, 0], 0, -1),
+      rSocks: socks(['WATER', 'WATER', 'METAL', 'WOOD', 'WATER', 'METAL', 'FIRE', ''], [3, 2, 5, 4, 3, 1, 2, 0], 2, 2),
+      log: LOG.map(([t, who, el, note, left, d, s, now, kind]) => ({ t, who, card: el, note, left, d,
+        row: 'border-top: 1px solid #B79CFF17;' + (now ? ' background: linear-gradient(90deg, #E54BD31c, transparent 60%); box-shadow: inset 3px 0 0 #E54BD3;' : ''),
+        cStyle: 'padding: 2px 7px; border-radius: 5px; border: 1px solid ' + C[el] + '66; background: ' + C[el] + '14; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; color: ' + C[el] + ';',
+        nStyle: kind === 'lucky' ? 'padding: 2px 7px; border-radius: 5px; background: linear-gradient(90deg, #FFC93C, #FF8A3C); color: #1A1100; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 800; box-shadow: 0 0 10px #FFC93C66;' : kind === 'match' ? 'padding: 2px 7px; border-radius: 5px; border: 1px solid #2FE6FF; color: #2FE6FF; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 700;' : 'color: #D4CCEE;',
+        dStyle: 'padding: 10px 20px; text-align: right; font-family: JetBrains Mono, monospace; font-weight: 700; color: ' + (s === 'p' ? '#2FE6FF' : '#C7B8D9') + ';' })),
+      dmg: [['Juno89', '52', '#2FE6FF', 43], ['Mira8779', '74', '#C7B8D9', 61]].map(([nick, v, c, w]) => ({ nick, v, vStyle: 'font-family: JetBrains Mono, monospace; font-weight: 700; color: ' + c + ';', bar: 'width: ' + w + '%; border-radius: 3px; background: linear-gradient(90deg, ' + c + '66, ' + c + '); box-shadow: 0 0 8px ' + c + '88;' }))
+    });
+  }
+}
+
+window.__dcStart(Component);
+</script></body></html>

@@ -1,0 +1,412 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temet · Today's oracle · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0812}
+@property --p{syntax:'<percentage>';initial-value:0%;inherits:false}
+@keyframes wipe{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@keyframes flame{0%,100%{transform:scaleY(1) scaleX(1);opacity:.92}25%{transform:scaleY(1.14) scaleX(.93);opacity:1}50%{transform:scaleY(.94) scaleX(1.05);opacity:.86}75%{transform:scaleY(1.08) scaleX(.97);opacity:1}}
+@keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+@keyframes sway{0%,100%{transform:translateZ(-300px) rotateX(-26deg) rotateY(-14deg)}50%{transform:translateZ(-300px) rotateX(-22deg) rotateY(14deg)}}
+@keyframes ringSpin{to{transform:rotateY(360deg)}}
+@keyframes ringCounter{to{transform:rotateY(-360deg)}}
+@keyframes beam{0%,100%{opacity:.55}50%{opacity:.9}}
+@keyframes pray{0%,100%{transform:translateY(0) rotate(0)}40%,60%{transform:translateY(6px) rotate(var(--r))}}
+@keyframes wish{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--wx),-160px) scale(1.1)}}
+@keyframes mote{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.9;transform:translateY(-40px)}}
+@keyframes hover{0%,100%{transform:translateY(-18%)}50%{transform:translateY(-28%)}}
+@keyframes hoverShadow{0%,100%{opacity:.7;transform:scaleX(1)}50%{opacity:.35;transform:scaleX(.75)}}
+@keyframes offer{0%{opacity:0;transform:translate(0,0) scale(.3)}12%{opacity:1;transform:translate(0,-1.2cqw) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(var(--wx),var(--wy)) scale(.25)}}
+@keyframes waddle{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-6%)}}
+@keyframes toastIn{0%{opacity:0;transform:translate(-50%,10px)}12%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+@keyframes godPulse{0%{opacity:0;transform:scale(.6)}30%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+@keyframes beamShot{0%{opacity:0;transform:rotate(var(--ang)) scaleX(0)}22%{opacity:1;transform:rotate(var(--ang)) scaleX(1)}70%{opacity:1;transform:rotate(var(--ang)) scaleX(1) scaleY(1)}100%{opacity:0;transform:rotate(var(--ang)) scaleX(1) scaleY(.2)}}
+@keyframes ringOut{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(2.4)}}
+@keyframes blessed{0%,100%{transform:translateY(0) scale(1)}18%{transform:translateY(4%) scale(1.12,.86)}45%{transform:translateY(-34%) scale(.94,1.1)}70%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes giftUp{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,-20%) scale(1.05)}25%{transform:translate(-50%,-30%) scale(1)}80%{opacity:1;transform:translate(-50%,-120%)}100%{opacity:0;transform:translate(-50%,-150%)}}
+@keyframes godHop{0%,100%{transform:scale(1)}30%{transform:scale(1.08)}60%{transform:scale(.97)}}
+@keyframes cue{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes godFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes aura{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes shower{0%{opacity:0;transform:translateY(-40px)}20%{opacity:1}100%{opacity:0;transform:translateY(300px)}}
+@keyframes plaque{0%,100%{box-shadow:0 0 12px #FFC93C66}50%{box-shadow:0 0 26px #FFC93C}}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes candle{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes ring{from{--p:0%}to{--p:var(--to)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes dotIn{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
+.wipe{position:absolute;inset:0;z-index:60;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#FFC93C1c 46%,#FFFFFF18 50%,#E54BD31c 54%,transparent 70%);animation:wipe 1.4s cubic-bezier(.6,0,.2,1) both}
+button,a{transition:transform .12s ease,box-shadow .3s ease,filter .3s ease}
+button:hover,a:hover{filter:brightness(1.18)}
+button:active,a:active{transform:scale(.96)}
+.b3{position:absolute;left:50%;top:50%;transform-style:preserve-3d;backface-visibility:visible}
+.tm{object-fit:contain;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
+.tile{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--c),0 12px 30px color-mix(in srgb,var(--c) 30%,transparent)}
+</style>
+</head><body><template id="dc-tpl">
+
+<div style="position: relative; overflow: hidden; min-height: 1500px; background: linear-gradient(180deg, #100C24b8, #100C24e6 45%, #100C24f7 80%), url(/app/blob/f73a53269facba6d255d5d1af5996d42.jpg) center top / 100% auto no-repeat, #100C24; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px; display: flex">
+<span class="wipe" aria-hidden="true"></span>
+
+<nav aria-label="Main" style="flex: none; width: 72px; box-sizing: border-box; border-right: 1px solid #B79CFF1f; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
+<a href="#" data-go="{{r.go}}" aria-label="{{r.label}}" title="{{r.label}}" style="{{r.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></a>
+</sc-for>
+</nav>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></span>
+<span style="font-weight: 600; font-size: 16px">Reading</span>
+<span style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 13px">1,240 <span style="color: #A097C4">AETHER</span></span>
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-size: 13px">Juno89 <span style="font-family: 'JetBrains Mono', monospace; color: #A097C4">Lv 15</span></span>
+</span>
+</header>
+
+<nav aria-label="Reading" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" style="{{t.style}}">{{t.label}}</button></sc-for>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">Thu 19 Nov 2026</span>
+</nav>
+
+<main style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px 24px 56px; box-sizing: border-box; width: 100%">
+
+<!-- the holy place, wide 3D -->
+<section aria-label="Inside the temple. Click the floor or use the arrow keys to walk." ref="{{stageRef}}" onClick="{{walkTo}}" style="cursor: pointer; user-select: none; position: relative; width: 100%; max-width: 1240px; aspect-ratio: 2 / 1; border-radius: 20px; overflow: hidden; border: 1px solid #FFC93C33; background: #0B0819; box-shadow: 0 0 50px #FFC93C14; container-type: inline-size">
+<img src="/app/blob/a8898ae891edd9c8c8f3a77be572b569.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-for list="{{motes}}" as="m" hint-placeholder-count="34"><span style="{{m}}" aria-hidden="true"></span></sc-for>
+
+<!-- light pooled on the dais -->
+<span style="position: absolute; left: 50%; top: 61%; width: 22%; height: 14%; margin-left: -11%; z-index: 1; border-radius: 50%; background: radial-gradient(ellipse closest-side, #FFE7C388, #FFB46A33 55%, transparent); mix-blend-mode: screen; animation: glow 4s ease-in-out infinite; pointer-events: none" aria-hidden="true"></span>
+
+<!-- the congregation, gathered round like a campfire -->
+<sc-for list="{{crowd}}" as="p" hint-placeholder-count="40">
+<div style="{{p.style}}">
+<span style="{{p.shadow}}" aria-hidden="true"></span>
+<div style="{{p.float}}"><div style="{{p.body}}"><img src="{{p.src}}" alt="" style="{{p.img}}"><span style="{{p.wish}}" aria-hidden="true"><i style="{{p.gem}}"></i></span></div></div>
+</div>
+</sc-for>
+
+<!-- the one who knows, floating in the beam over the altar -->
+<div role="button" aria-label="Tap the Oracle to receive today’s blessing" onClick="{{tapGod}}" style="position: absolute; left: 50%; top: 31%; width: 22%; aspect-ratio: 1; margin-left: -11%; z-index: 712; cursor: pointer">
+<sc-for list="{{godCue}}" as="g" hint-placeholder-count="0"><span style="{{g}}" aria-hidden="true"></span></sc-for>
+<div style="position: absolute; inset: 0; animation: godFloat 6s ease-in-out infinite"><div style="{{godHop}}">
+<span style="position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; border-radius: 50%; background: radial-gradient(circle, #FFF3CF66 0%, #FFC93C2a 32%, transparent 60%); filter: blur(10px); animation: aura 4s ease-in-out infinite" aria-hidden="true"></span>
+<img src="/app/blob/351a75a7fa46694bee758ada517da293.png" alt="" aria-hidden="true" style="position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; object-fit: contain; z-index: 2">
+<img src="/app/blob/66fb81ad327318383171b31612cf67de.png" alt="The Oracle, robed, arms open wide, floating in the light over the altar" style="position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; z-index: 3; object-fit: contain">
+<sc-for list="{{shower}}" as="s" hint-placeholder-count="14"><span style="{{s}}" aria-hidden="true"></span></sc-for>
+<sc-for list="{{godPulse}}" as="g" hint-placeholder-count="0"><span style="{{g}}" aria-hidden="true"></span></sc-for>
+</div></div>
+<sc-if value="{{bubble.on}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; top: -6%; transform: translateX(-50%); white-space: nowrap; padding: 6px 12px; border-radius: 12px; background: #1A1206e6; border: 1px solid #FFC93C; box-shadow: 0 0 18px #FFC93C66; color: #FFF3CF; font-size: 12.5px; font-weight: 600; animation: bob 2s ease-in-out infinite; pointer-events: none">{{bubble.text}}</span></sc-if>
+</div>
+
+<!-- the blessing: light from the window at ten o’clock falls on you -->
+<sc-for list="{{beams}}" as="b" hint-placeholder-count="0"><span style="{{b}}" aria-hidden="true"></span></sc-for>
+
+<!-- you: walk anywhere on the floor -->
+<div style="{{you.wrap}}">
+<span style="position: absolute; left: 24%; right: 24%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, #FFC93Caa, transparent 70%); filter: blur(4px); animation: hoverShadow 3.4s ease-in-out infinite" aria-hidden="true"></span>
+<div style="position: absolute; inset: 0; animation: hover 3.4s ease-in-out infinite"><div style="{{you.body}}"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="Your character" style="{{you.img}}"></div></div>
+<sc-for list="{{you.burst}}" as="b" hint-placeholder-count="0"><span style="{{b.wish}}" aria-hidden="true"><i style="{{b.gem}}"></i></span></sc-for>
+<sc-for list="{{you.rings}}" as="r" hint-placeholder-count="0"><span style="{{r}}" aria-hidden="true"></span></sc-for>
+<sc-for list="{{you.sparks}}" as="b" hint-placeholder-count="0"><span style="{{b.wish}}" aria-hidden="true"><i style="{{b.gem}}"></i></span></sc-for>
+<sc-if value="{{you.gift}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; bottom: 105%; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 14px; border-radius: 14px; border: 1px solid #FFC93C; background: linear-gradient(180deg, #3A2C10f2, #1A1206f2); box-shadow: 0 0 26px #FFC93C88; white-space: nowrap; animation: giftUp 2.6s ease-out 1.7s both"><span style="display: flex; align-items: center; gap: 7px; color: #FFF3CF; font-size: 13px; font-weight: 700"><i style="width: 22px; height: 22px; background: url(/app/blob/e4a06cd56a26870f02cefccf41513aff.webp) center / contain no-repeat"></i>Blessing received</span><span style="font-size: 11.5px; color: #E8DDB8">today’s gift is in your bag</span></div></sc-if>
+<span style="position: absolute; left: 50%; top: 100%; margin-top: 4px; transform: translateX(-50%); white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #FFF3CF; padding: 1px 9px; border-radius: 999px; background: #1A1206cc; border: 1px solid #FFC93C99; box-shadow: 0 0 12px #FFC93C55">you</span>
+</div>
+
+<span style="position: absolute; inset: 0; z-index: 2100; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 60%, #0B081999 100%), linear-gradient(180deg, #0B081966, transparent 14%)" aria-hidden="true"></span>
+<div style="position: absolute; left: 22px; top: 18px; z-index: 2200; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #FFE7A3; text-shadow: 0 0 10px #FFC93C88">THE ORACLE · THE ONE WHO KNOWS</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #D4CCEE; text-shadow: 0 1px 4px #000"><span style="color: #FFC93C">4,812</span> came to pray today</span>
+</div>
+<span style="position: absolute; left: 22px; bottom: 16px; z-index: 2200; display: flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #0E0A16bb; border: 1px solid #FFFFFF1f; font-size: 12px; color: #D4CCEE; pointer-events: none"><span style="font-family: 'JetBrains Mono', monospace; color: #FFE7A3">← ↑ → ↓</span>or click the floor to walk</span>
+
+<div style="position: absolute; right: 22px; top: 18px; z-index: 2200; display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 8px 0 14px; border-radius: 999px; border: 1px solid #FFC93C99; background: linear-gradient(180deg, #2A1F0Cdd, #140E05dd); color: #FFF3CF; font-size: 13px; box-shadow: 0 0 18px #FFC93C33">
+<sc-if value="{{ready}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 8px; padding-right: 6px; font-weight: 600; animation: cue 2.4s ease-in-out infinite"><i style="width: 18px; height: 18px; background: url(/app/blob/e4a06cd56a26870f02cefccf41513aff.webp) center / contain no-repeat"></i>Blessing ready · tap the Oracle</span></sc-if>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}"><span style="{{ringStyle}}" aria-hidden="true"></span><span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #C9B98A">NEXT BLESSING IN</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px; color: #FFE7A3">{{left}}</span></span><button type="button" onClick="{{resetDemo}}" title="Demo only: make the blessing ready again" style="margin-left: 4px; min-height: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid #FFFFFF2a; background: transparent; color: #A097C4; font-family: 'Inter', sans-serif; font-size: 11px; cursor: pointer">reset demo</button></sc-if>
+</div>
+</section>
+
+<!-- 1 · today at a glance -->
+<section aria-label="Today at a glance" style="width: 100%; max-width: 1240px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: center; padding: 26px 30px; border-radius: 18px; border: 1px solid #FFC93C55; background: radial-gradient(ellipse at 0% 50%, #FFC93C1c, transparent 45%), linear-gradient(180deg, #14101C, #0D0A14); box-shadow: 0 0 30px #FFC93C14; animation: rise .8s ease-out .3s both">
+<div style="position: relative; width: 190px; height: 190px; display: flex; align-items: center; justify-content: center">
+<span style="position: absolute; inset: 0; border-radius: 50%; --to: 82%; background: conic-gradient(from -90deg, #FFC93C 0, #FF8A3C var(--p), #B79CFF29 var(--p)); -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%); mask: radial-gradient(circle, transparent 66%, #000 67%); animation: ring 1.6s cubic-bezier(.2,.8,.2,1) .5s both; filter: drop-shadow(0 0 10px #FFC93C88)" aria-hidden="true"></span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 56px; line-height: 1; color: #FFE7A3; text-shadow: 0 0 20px #FFC93C88">82</span><span style="font-size: 12px; color: #A8A2B4">today's luck</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="padding: 4px 10px; border-radius: 6px; border: 1px solid #FFC93C88; color: #FFE7A3; font-size: 11px; font-weight: 700; letter-spacing: 0.08em">EARTH</span><span style="padding: 4px 10px; border-radius: 6px; background: #FFC93C; color: #1A1206; font-size: 11px; font-weight: 800; letter-spacing: 0.08em">A STRONG DAY</span><span style="padding: 4px 10px; border-radius: 6px; border: 1px solid #FF3B3B88; color: #FF8AB8; font-size: 11px; font-weight: 700; letter-spacing: 0.08em">FIRE DAY</span><span style="font-size: 13px; color: #A8A2B4">Fire feeds your Earth, so today pushes you, not against you.</span></span>
+<p style="margin: 0; font-weight: 600; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em">Finish one thing today.<br><span style="color: #FFE7A3">Say it plainly, then stop.</span></p>
+<span style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{keys}}" as="k" hint-placeholder-count="3"><span style="{{k.style}}">{{k.t}}</span></sc-for></span>
+</div>
+</section>
+
+<!-- 2 · five areas -->
+<section aria-label="By area" style="width: 100%; max-width: 1240px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="5">
+<div class="tile" style="{{a.style}}">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 15px">{{a.k}}</span><span style="{{a.numStyle}}">{{a.v}}</span></span>
+<span style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px"><sc-for list="{{a.dots}}" as="d" hint-placeholder-count="5"><span style="{{d}}"></span></sc-for></span>
+<span style="font-size: 13px; line-height: 1.5; color: #D4CCEE">{{a.line}}</span>
+</div>
+</sc-for>
+</section>
+
+<!-- 3 · fun -->
+<section aria-label="For fun" style="width: 100%; max-width: 1240px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; animation: rise .8s ease-out .9s both">
+
+<div style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 15px">Lucky today</span><span style="font-size: 12px; color: #A097C4">tap to keep</span></span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{lucky}}" as="l" hint-placeholder-count="6"><span style="{{l.style}}"><span style="{{l.sw}}"></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #A097C4">{{l.k}}</span><span style="font-weight: 600; font-size: 14px">{{l.v}}</span></span></span></sc-for>
+</div>
+</div>
+
+<div style="border-radius: 16px; border: 1px solid #E54BD344; background: radial-gradient(circle at 100% 0%, #E54BD31a, #15102F 55%); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 15px">In the Stadium today</span><span style="font-size: 12px; color: #A097C4">forecast</span></span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: #2FE6FF10; border: 1px solid #2FE6FF55"><span style="font-size: 13px; color: #D4CCEE">Pick a fight with</span><span style="font-weight: 700; font-size: 14px; color: #3D8BFF">WATER ▲</span></span>
+<span style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: #E54BD310; border: 1px solid #E54BD355"><span style="font-size: 13px; color: #D4CCEE">Stay away from</span><span style="font-weight: 700; font-size: 14px; color: #FF8AB8">WOOD ▼</span></span>
+<span style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: #0D0A1Fcc; border: 1px solid #B79CFF29"><span style="font-size: 13px; color: #D4CCEE">Best hour to duel</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #FFE7A3">11:00–13:00</span></span>
+</div>
+<a href="CardDuel.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 999px; background: linear-gradient(135deg, #E54BD3, #8B5CFF); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 0 16px #E54BD355">Find a Water opponent →</a>
+</div>
+
+<div style="position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #FFC93C55; background: radial-gradient(circle at 0% 0%, #FFC93C1c, #15102F 55%); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600; font-size: 15px">Today's quest</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFC93C">+20 AETHER</span></span>
+<span style="font-weight: 600; font-size: 20px; line-height: 1.3">Close one thing you left open.</span>
+<span style="font-size: 13px; line-height: 1.55; color: #D4CCEE">Reply to it, send it, or decide it. Then come back and mark it done before midnight.</span>
+<button type="button" style="margin-top: auto; min-height: 42px; border-radius: 999px; border: 0; background: linear-gradient(110deg, #FFC93C 30%, #FFF3CF 45%, #FF8A3C 70%, #FFC93C 90%); background-size: 250% 100%; animation: shimmer 3s linear infinite; color: #1A1206; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 0 18px #FFC93C66">I did it ✓</button>
+</div>
+
+</section>
+
+<!-- 4 · one question -->
+<section aria-label="A question to carry" style="width: 100%; max-width: 1240px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 18px 24px; border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); animation: rise .8s ease-out 1.1s both">
+<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #B9A2FF">ASK YOURSELF</span>
+<span style="flex: 1 1 400px; font-size: 18px; font-weight: 500">What have you been keeping warm that should have been spent?</span>
+<button type="button" style="min-height: 38px; padding: 0 18px; border-radius: 999px; border: 1px solid #B79CFF3d; background: transparent; color: #D4CCEE; font-size: 13.5px; cursor: pointer">Keep this reading</button>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px; color: #B9AEDB">γνῶθι σεαυτόν</span>
+</section>
+
+</main>
+</div>
+</div>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  // the floor you can walk on: an ellipse round the dais, minus the dais itself (% of the stage)
+  clampFloor(x, y) {
+    let ex = (x - 50) / 40, ey = (y - 71) / 24, r = Math.hypot(ex, ey);
+    if (r > 1) { ex /= r; ey /= r; }
+    let px = ex * 40, py = ey * 24;
+    const ix = px / 10, iy = py / 6, ri = Math.hypot(ix, iy);
+    if (ri < 1) { const f = ri ? 1 / ri : 1; px = (ri ? ix : 0) * f * 10; py = (ri ? iy : 1) * f * 6; }
+    return [50 + px, Math.max(52, Math.min(95, 71 + py))];
+  }
+  componentDidMount() {
+    this.keys = {};
+    // demo mode: the 24h lock is off so the blessing can be watched again (set COOLDOWN = true to turn it back on)
+    this.COOLDOWN = false;
+    try { if (!this.COOLDOWN) localStorage.removeItem('temet.blessing'); else { const v = +localStorage.getItem('temet.blessing'); if (v && Date.now() - v < 864e5) this.setState({ claimedAt: v, now: Date.now() }); } } catch (err) {}
+    const MAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'n', s: 'n', S: 'n' };
+    this.onKey = (e) => {
+      const k = MAP[e.key], t = e.target || {};
+      if (!k || t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable) return;
+      if (e.type === 'keydown') { this.keys[k] = true; this.target = null; if (e.key.startsWith('Arrow')) e.preventDefault(); } else this.keys[k] = false;
+    };
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('keyup', this.onKey);
+    let last = performance.now();
+    const tick = (now) => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      const st = this.state || {};
+      const sec = Math.floor(Date.now() / 1000);
+      if (st.claimedAt && sec !== this.sec) { this.sec = sec; this.setState({ now: Date.now() }); }
+      if (st.fx) { this.raf = requestAnimationFrame(tick); return; }
+      let mx = st.mx ?? 50, my = st.my ?? 93, ux = 0, uy = 0;
+      if (this.keys.l) ux -= 1; if (this.keys.r) ux += 1; if (this.keys.u) uy -= 1; if (this.keys.n) uy += 1;
+      if (!ux && !uy && this.target) {
+        const dx = this.target[0] - mx, dy = (this.target[1] - my) * 0.5, dd = Math.hypot(dx, dy);
+        if (dd < 0.4) this.target = null; else { ux = dx; uy = dy * 2; }
+      }
+      if (ux || uy) {
+        const n = Math.hypot(ux, uy * 0.5) || 1;
+        [mx, my] = this.clampFloor(mx + (ux / n) * 20 * dt, my + (uy / n) * 20 * dt);
+        this.setState({ mx, my, moving: true, face: ux ? (ux > 0 ? 1 : -1) : st.face });
+      } else if (st.moving) this.setState({ moving: false });
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('keyup', this.onKey);
+    clearTimeout(this.fxT);
+    clearTimeout(this.bT);
+  }
+  renderVals() {
+    const ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', theatre: 'M4 10a8 8 0 0 1 16 0v4H4z M8 18h8 M12 14v4', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
+    const R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+    const C = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+    const ELS = ['WOOD', 'FIRE', 'EARTH', 'METAL', 'WATER'];
+    let seed = 21; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const FLOOR = 180, ALTAR_Z = -520;
+    const box = (w, h, t) => 'width: ' + w + 'px; height: ' + h + 'px; margin: ' + (-h / 2) + 'px 0 0 ' + (-w / 2) + 'px; transform: ' + t + ';';
+    // two rings of pilgrims in front of the altar
+    const NAMES = ['Kael3301', 'Rin2207', 'Mira8779', 'Hana118', 'Sora512', 'Tae9031', 'Lumi207', 'Ori4410', 'Nox771', 'Vela32', 'Iris905', 'Bo1180', 'Yuki44', 'Dax618', 'Pell09', 'Amo552'];
+    const P = [[0, ALTAR_Z + 330, 160, 'EARTH', 'Juno89']];
+    [[300, [30, 55, 125, 150]], [440, [18, 40, 62, 90, 118, 140, 162]], [580, [28, 52, 128, 152]]].forEach(([r, angs]) => angs.forEach(a => {
+      const t = a * Math.PI / 180, x = Math.round(r * Math.cos(t)), z = Math.round(ALTAR_Z + r * Math.sin(t));
+      P.push([x, z, r === 300 ? 128 : r === 440 ? 122 : 112, ELS[(P.length * 2) % 5], NAMES[P.length - 1]]);
+    }));
+    // the crowd, drawn flat: three rings round the god, smaller and dimmer at the back
+    // the crowd: three rings round the altar, in % of the stage (it is 2:1), smaller and dimmer at the back
+    // you: where you stand (feet, % of the stage) — the crowd steps back from you
+    const st = this.state || {}, MX = st.mx ?? 50, MY = st.my ?? 93;
+    const GEMC = {WOOD: '/app/blob/0bf835a6fe4711e84744c6dff30ad445.webp', FIRE: '/app/blob/040f6f3d084bbbe8c52acdff89393425.webp', EARTH: '/app/blob/e4a06cd56a26870f02cefccf41513aff.webp', METAL: '/app/blob/1f91fad5c1a48b47ae9043e5a37338ef.webp', WATER: '/app/blob/6ba1e7551efafc330e2ccd723c25d18e.webp'};
+    const gemOf = (el) => 'position: absolute; inset: -20%; background: url(' + GEMC[el] + ') center / contain no-repeat;';
+    const flyTo = (cx, cy) => '--wx: ' + (50 - cx).toFixed(1) + 'cqw; --wy: ' + ((44 - cy) * 0.5).toFixed(1) + 'cqw;';
+    const VARS = {'EARTH': '/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png', 'FIRE': '/app/blob/78d3bbec8c2f43e2712980db240bd785.png', 'WOOD': '/app/blob/ac1dd2f79d097ebbf1f4265a1c2d4b3c.png', 'METAL': '/app/blob/3ce7fc61278962daa9cbccaf5a406383.png', 'WATER': '/app/blob/45b3af33bdf0d34e23e30f76852149ad.png'};
+    const CY = 71, CROWD = [];
+    [[16.5, 8.5, 10, 4.2], [25, 12.8, 14, 4.6], [33.5, 17.5, 20, 5.0]].forEach(([rx, ryH, n, base], ri) => { for (let k = 0; k < n; k++) {
+      const th = ((k + ri * 0.5) / n) * Math.PI * 2, sn = Math.sin(th);
+      const x = Math.cos(th) * rx, y = CY + sn * ryH;
+      if (sn > 0.55 && Math.abs(x) < 8) continue;
+      const d = (sn + 1) / 2, s = base * (0.72 + 0.4 * d), el = ELS[(k + ri * 2) % 5];
+      // step back when you come close: push along the floor, lean away
+      const dx = 50 + x - MX, dyf = (y - MY) / 0.52, dist = Math.hypot(dx, dyf), R = 8.5;
+      let sx = 0, sy = 0, lean = 0;
+      if (dist < R) { const kk = (R - dist) / R, ux = dist ? dx / dist : 1, uy = dist ? dyf / dist : 0; sx = ux * kk * 5.5; sy = uy * kk * 5.5 * 0.52; lean = ux * kk * 16; }
+      const cx = 50 + x + sx, cy = y + sy, dur = (3.4 + rnd() * 1.8).toFixed(1), del = (rnd() * 4).toFixed(1);
+      CROWD.push({
+        style: 'position: absolute; left: ' + (cx - s / 2).toFixed(2) + '%; top: ' + (cy - s * 2).toFixed(2) + '%; width: ' + s.toFixed(2) + '%; aspect-ratio: 1; z-index: ' + Math.round(cy * 10) + '; transform: rotate(' + lean.toFixed(1) + 'deg); transform-origin: 50% 100%; transition: left .45s cubic-bezier(.2,.8,.2,1), top .45s cubic-bezier(.2,.8,.2,1), transform .45s cubic-bezier(.2,.8,.2,1);',
+        float: 'position: absolute; inset: 0; animation: hover ' + (3.2 + (k % 4) * 0.4).toFixed(1) + 's ease-in-out ' + ((k * 0.37 + ri * 0.6) % 3).toFixed(2) + 's infinite;',
+        shadow: 'position: absolute; left: 24%; right: 24%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, #A47CFFaa, transparent 70%); filter: blur(3px); animation: hoverShadow ' + (3.2 + (k % 4) * 0.4).toFixed(1) + 's ease-in-out ' + ((k * 0.37 + ri * 0.6) % 3).toFixed(2) + 's infinite;',
+        body: '--r: ' + (x > 0 ? -6 : 6) + 'deg; position: absolute; inset: 0; transform-origin: 50% 92%; animation: pray ' + (2.6 + (k % 5) * 0.3).toFixed(2) + 's ease-in-out ' + ((k * 0.29 + ri * 0.5) % 2.4).toFixed(2) + 's infinite;',
+        img: 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleX(' + (x > 0 ? -1 : 1) + '); filter: brightness(' + (0.95 + 0.25 * d).toFixed(2) + ') drop-shadow(0 0 12px #A47CFF) drop-shadow(0 0 3px #D8C4FFaa);',
+        // the light under the hands takes each one's element colour
+        src: VARS[el],
+        belly: 'position: absolute; left: 22%; top: 46%; width: 56%; height: 44%; border-radius: 50%; background: radial-gradient(ellipse closest-side, ' + C[el] + ' 0%, ' + C[el] + 'cc 45%, transparent 100%); mix-blend-mode: color; pointer-events: none;',
+        bellyGlow: 'position: absolute; left: 30%; top: 54%; width: 40%; height: 30%; border-radius: 50%; background: radial-gradient(ellipse closest-side, ' + C[el] + '88, transparent 100%); mix-blend-mode: screen; filter: blur(2px); pointer-events: none;',
+        // a little crystal of their element rises to TEMET
+        wish: 'position: absolute; left: 50%; top: 8%; width: ' + Math.round(12 + 5 * d) + 'px; aspect-ratio: 1; margin-left: -' + Math.round(6 + 2.5 * d) + 'px; border-radius: 50%; background: radial-gradient(circle, ' + C[el] + '99, transparent 68%); ' + flyTo(50 + x, y - s * 1.8) + ' animation: offer ' + dur + 's ease-in ' + del + 's infinite; pointer-events: none;',
+        gem: gemOf(el)
+      });
+    } });
+    const yd = Math.max(0, Math.min(1, (MY - 53.5) / 35)), ys = 6.6 * (0.75 + 0.45 * yd);
+    // the daily blessing: tap TEMET once a day
+    const DAY = 864e5, NOW = st.now ?? Date.now(), LEFT = st.claimedAt ? Math.max(0, st.claimedAt + DAY - NOW) : 0, READY = !LEFT;
+    const hms = (ms) => { const t = Math.ceil(ms / 1000); return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60].map(n => String(n).padStart(2, '0')).join(':'); };
+    // the light from the round window at ten o'clock, thrown onto you
+    const BEAMS = [];
+    if (st.fx) {
+      const fx = st.fxX ?? MX, fy = st.fxY ?? MY, fs = 6.6 * (0.75 + 0.45 * Math.max(0, Math.min(1, (fy - 53.5) / 35)));
+      const ox = 22.8, oy = 4, dx = fx - ox, dy = (fy - fs * 1.1 - oy) * 0.5, L = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+      [[11, 12, '#FFE3A833', '#FFF0C877']].forEach(([h, blur, mid, end]) => BEAMS.push('position: absolute; left: ' + ox + '%; top: ' + oy + '%; width: ' + (L + 4).toFixed(1) + 'cqw; height: ' + h + 'cqw; margin-top: -' + (h / 2) + 'cqw; --ang: ' + ang.toFixed(1) + 'deg; transform-origin: 0 50%; clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%); background: linear-gradient(90deg, #FFF3CF00, ' + mid + ' 30%, ' + end + ' 85%, #FFF3CF00); filter: blur(' + blur + 'px); mix-blend-mode: screen; z-index: 2050; pointer-events: none; animation: beamShot 2s ease-out 1.25s both;'));
+      BEAMS.push('position: absolute; left: ' + (fx - 9) + '%; top: ' + (fy - 9) + '%; width: 18%; height: 14%; border-radius: 50%; background: radial-gradient(ellipse closest-side, #FFF0C877, #FFC93C33 50%, transparent); mix-blend-mode: screen; z-index: 2050; pointer-events: none; animation: ringOut 1.8s ease-out 1.5s both;');
+    }
+    const YOU = {
+      wrap: 'position: absolute; left: ' + (MX - ys / 2).toFixed(2) + '%; top: ' + (MY - ys * 2).toFixed(2) + '%; width: ' + ys.toFixed(2) + '%; aspect-ratio: 1; z-index: ' + (Math.round(MY * 10) + 1) + '; pointer-events: none;',
+      body: st.fx ? 'position: absolute; inset: 0; transform-origin: 50% 92%; animation: blessed 1.1s ease-in-out 1.6s both;' : st.moving ? 'position: absolute; inset: 0; transform-origin: 50% 92%; animation: waddle .42s ease-in-out infinite;' : '--r: 7deg; position: absolute; inset: 0; transform-origin: 50% 92%; animation: pray 3s ease-in-out infinite;',
+      img: 'position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: scaleX(' + (st.face ?? (MX <= 50 ? 1 : -1)) + '); filter: brightness(' + (st.fx ? 1.3 : 1.1) + ') drop-shadow(0 0 ' + (st.fx ? 26 : 14) + 'px #FFC93C); transition: filter .6s;',
+      burst: st.fx ? Array.from({ length: 10 }, (_, i) => { const el = ELS[i % 5]; return { gem: gemOf(el), wish: 'position: absolute; left: ' + (20 + (i % 5) * 15) + '%; top: ' + (10 + (i % 2) * 14) + '%; width: 18px; aspect-ratio: 1; margin-left: -9px; border-radius: 50%; background: radial-gradient(circle, ' + C[el] + 'aa, transparent 68%); ' + flyTo(MX, MY - ys * 1.6) + ' animation: offer 1.1s ease-in ' + (i * 0.06).toFixed(2) + 's both;' }; }) : [],
+      rings: st.fx ? [1.6, 1.85, 2.1].map(t => 'position: absolute; left: -30%; top: -10%; width: 160%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #FFE7A3; box-shadow: 0 0 24px #FFC93C, inset 0 0 18px #FFC93C88; animation: ringOut 1.3s ease-out ' + t + 's both; pointer-events: none;') : [],
+      sparks: st.fx ? Array.from({ length: 14 }, (_, i) => { const el = ELS[i % 5], a = (i / 14) * Math.PI * 2; return { gem: gemOf(el), wish: 'position: absolute; left: 50%; top: 45%; width: 16px; aspect-ratio: 1; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle, ' + C[el] + 'aa, transparent 68%); --wx: ' + (Math.cos(a) * 7).toFixed(1) + 'cqw; --wy: ' + (Math.sin(a) * 3.5 - 3).toFixed(1) + 'cqw; animation: offer 1.5s ease-out ' + (1.6 + i * 0.025).toFixed(2) + 's both; pointer-events: none;' }; }) : [],
+      gift: !!st.fx
+    };
+    const colZ = [400, 100, -200, -500, -800, -1100, -1400];
+    // radius, how many, size: three rings all the way round
+    const RING = [];
+    [[230, 12, 88], [330, 16, 82], [430, 20, 76]].forEach(([r, n, s], ri) => { for (let k = 0; k < n; k++) {
+      const th = ((k + ri * 0.5) / n) * Math.PI * 2, el = ELS[(k + ri * 2) % 5], h = s + 10;
+      const x = Math.round(Math.cos(th) * r), z = Math.round(ALTAR_Z + Math.sin(th) * r);
+      if (Math.abs(x) < 70 && z > ALTAR_Z + 200) continue; // keep the front gap for you
+      RING.push({
+        wrap: box(s, h, 'translate3d(' + x + 'px, ' + (FLOOR - h / 2) + 'px, ' + z + 'px)') + ' z-index: 2;',
+        counter: '',
+        shadow: 'position: absolute; left: 14%; right: 14%; bottom: 2px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse, ' + C[el] + 'aa, #00000099 45%, transparent 70%); filter: blur(2px);',
+        body: '--r: 6deg; position: absolute; left: 0; top: 0; width: ' + s + 'px; height: ' + s + 'px; transform-origin: 50% 92%; animation: pray ' + (2.6 + (k % 5) * 0.3).toFixed(2) + 's ease-in-out ' + ((k * 0.29 + ri * 0.5) % 2.4).toFixed(2) + 's infinite;',
+        img: 'width: 100%; height: 100%; transform: scaleX(' + (x > 0 ? -1 : 1) + '); filter: drop-shadow(0 0 7px ' + C[el] + 'aa) drop-shadow(0 -6px 12px #FF8A3C55);',
+        wishes: [{ ch: k % 2 ? '✦' : '♥', style: 'position: absolute; left: 45%; top: 8%; font-size: 13px; color: ' + C[el] + '; text-shadow: 0 0 8px ' + C[el] + '; --wx: 0px; animation: wish ' + (3.4 + rnd() * 1.8).toFixed(1) + 's ease-out ' + (rnd() * 4).toFixed(1) + 's infinite;' }]
+      });
+    } });
+    const ME = {
+      wrap: box(130, 160, 'translate3d(0, ' + (FLOOR - 80) + 'px, ' + (ALTAR_Z + 430) + 'px)'),
+      shadow: 'position: absolute; left: 12%; right: 12%; bottom: 22px; height: 18px; border-radius: 50%; background: radial-gradient(ellipse, #FFC93Caa, #00000099 45%, transparent 70%); filter: blur(3px);',
+      body: '--r: 7deg; position: absolute; left: 0; top: 0; width: 130px; height: 130px; transform-origin: 50% 92%; animation: pray 3s ease-in-out infinite;',
+      img: 'width: 100%; height: 100%; filter: drop-shadow(0 0 16px #FFC93C) drop-shadow(0 -6px 14px #FF8A3C55);',
+      tag: 'position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-family: JetBrains Mono, monospace; font-size: 16px; font-weight: 700; color: #FFF3CF; padding: 2px 10px; border-radius: 999px; background: #FFC93C33; border: 1px solid #FFC93C99; box-shadow: 0 0 12px #FFC93C55;'
+    };
+    const AREAS = [['Work', 9, 'EARTH', 'Your best area today. Close the deal.'], ['Money', 6, 'METAL', 'Hold. Don’t spend on a whim.'], ['Love', 5, 'FIRE', 'Warm but loud. Listen more than you talk.'], ['Health', 7, 'WOOD', 'Good energy. Go to bed early.'], ['Mind', 4, 'WATER', 'A little foggy after dark. Write things down.']];
+    return {
+      rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === 4 ? '#EE86E2' : '#A097C4') + '; background: ' + (i === 4 ? '#E54BD31a' : 'transparent') + ';' + (i === 4 ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
+      tabs: ['Your chart', 'Today', 'This year', 'Relationships', 'Community'].map((label, i) => ({ label, style: 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer; border: 1px solid ' + (i === 1 ? '#FFC93C' : '#B79CFF3d') + '; background: ' + (i === 1 ? '#FFC93C1a' : '#15102F') + '; color: ' + (i === 1 ? '#FFF3CF' : '#D4CCEE') + ';' + (i === 1 ? ' font-weight: 600;' : '') })),
+      planes: [
+        box(2400, 2200, 'translate3d(0, ' + FLOOR + 'px, -500px) rotateX(90deg)') + ' background: radial-gradient(circle at 50% 50.5%, #FF8A3C55 0%, #FFC93C1c 10%, transparent 26%), repeating-linear-gradient(0deg, #00000088 0 2px, transparent 2px 150px), repeating-linear-gradient(90deg, #00000088 0 2px, transparent 2px 150px), repeating-conic-gradient(#2E2238 0 25%, #1E1628 0 50%) 0 0 / 300px 300px;',
+        box(2400, 2200, 'translate3d(0, -580px, -500px) rotateX(-90deg)') + ' background: radial-gradient(circle at 50% 51%, #FFF3CF 0 70px, #FFC93C66 72px, #FFC93C14 200px, transparent 320px), repeating-linear-gradient(0deg, #00000099 0 12px, transparent 12px 200px), repeating-linear-gradient(90deg, #00000099 0 12px, transparent 12px 200px), #191222;',
+        box(2200, 760, 'translate3d(-960px, -200px, -500px) rotateY(90deg)') + ' background: linear-gradient(0deg, #0A0710, transparent 30%), repeating-linear-gradient(90deg, #1E1838 0 240px, #2A1F38 240px 270px, #1E1838 270px 280px), #1E1838;',
+        box(2200, 760, 'translate3d(960px, -200px, -500px) rotateY(-90deg)') + ' background: linear-gradient(0deg, #0A0710, transparent 30%), repeating-linear-gradient(90deg, #1E1838 0 240px, #2A1F38 240px 270px, #1E1838 270px 280px), #1E1838;'
+      ],
+      arches: [-640, -360, 360, 640].map(x => 'position: absolute; left: calc(50% + ' + (x - 90) + 'px); top: 300px; width: 180px; height: 460px; border-radius: 90px 90px 0 0; background: radial-gradient(ellipse at 50% 70%, #FF8A3C22, #0E0A14 70%); box-shadow: inset 0 0 0 5px #3A2B4A, inset 0 0 40px #000;'),
+      columns: [].concat(...colZ.map(z => [-760, -520, 520, 760].map(x => {
+        const warm = Math.max(0, 1 - Math.hypot(x * 0.6, z - ALTAR_Z) / 900);
+        return box(70, 760, 'translate3d(' + x + 'px, -200px, ' + z + 'px)') + ' border-top: 26px solid #4E3E60; border-bottom: 30px solid #4E3E60; box-sizing: border-box; border-radius: 4px; background: linear-gradient(90deg, #120C1A, #3E3050 25%, #6E5C84 48%, ' + (x < 0 ? '#8E6A4E' : '#4E3E60') + ' 60%, #241A30 85%), repeating-linear-gradient(90deg, #00000044 0 3px, transparent 3px 10px); background-blend-mode: multiply; box-shadow: 0 0 ' + Math.round(40 * warm) + 'px #FF8A3C' + Math.round(warm * 70).toString(16).padStart(2, '0') + ';';
+      }))),
+      candles: Array.from({ length: 10 }, (_, i) => { const t = (i / 10) * Math.PI * 2, x = Math.round(Math.cos(t) * 170), z = Math.round(ALTAR_Z + Math.sin(t) * 150); return { body: box(16, 54, 'translate3d(' + x + 'px, ' + (FLOOR - 27) + 'px, ' + z + 'px)') + ' border-radius: 3px; background: linear-gradient(90deg, #C9B78A, #FFF3CF 50%, #C9B78A);', fire: 'position: absolute; left: 0; top: -24px; width: 16px; height: 24px; border-radius: 50% 50% 40% 40%; background: radial-gradient(ellipse at 50% 70%, #FFF6D8, #FFC93C 45%, #FF6A3D00 80%); filter: drop-shadow(0 0 8px #FF8A3C); transform-origin: 50% 100%; animation: flame ' + (1.6 + (i % 4) * 0.2).toFixed(1) + 's ease-in-out infinite;' }; }),
+      ring: [], me: { wrap: 'display: none;' }, crowd: CROWD, you: YOU,
+      stageRef: (el) => { this.stage = el; },
+      walkTo: (e) => { if (!this.stage) return; const r = this.stage.getBoundingClientRect(); this.target = this.clampFloor((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100); },
+      tapGod: (e) => {
+        e.stopPropagation();
+        if (st.fx) return;
+        const n = Date.now();
+        if (READY) {
+          if (this.COOLDOWN) { try { localStorage.setItem('temet.blessing', String(n)); } catch (err) {} }
+          this.setState({ claimedAt: n, now: n, fx: true, fxX: MX, fxY: MY, bubble: false });
+          clearTimeout(this.fxT); this.fxT = setTimeout(() => this.setState(this.COOLDOWN ? { fx: false } : { fx: false, claimedAt: 0 }), 4600);
+        } else {
+          this.setState({ bubble: true });
+          clearTimeout(this.bT); this.bT = setTimeout(() => this.setState({ bubble: false }), 2600);
+        }
+      },
+      resetDemo: (e) => { e.stopPropagation(); try { localStorage.removeItem('temet.blessing'); } catch (err) {} this.setState({ claimedAt: 0, fx: false, bubble: false }); },
+      ready: READY && !st.fx, waiting: !READY || !!st.fx,
+      left: hms(LEFT),
+      ringStyle: 'width: 26px; height: 26px; flex: none; border-radius: 50%; background: conic-gradient(from -90deg, #FFC93C ' + ((1 - LEFT / DAY) * 100).toFixed(1) + '%, #3A2F18 0); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); filter: drop-shadow(0 0 4px #FFC93C88);',
+      bubble: st.bubble ? { on: true, text: 'Come back in ' + Math.floor(LEFT / 36e5) + 'h ' + Math.floor(LEFT / 6e4) % 60 + 'm' } : (READY && !st.fx ? { on: true, text: 'Tap me ✦' } : { on: false, text: '' }),
+      godCue: [],
+      godHop: st.fx ? 'position: absolute; inset: 0; animation: godHop .8s ease-out 1s both;' : 'position: absolute; inset: 0;',
+      godPulse: [],
+      beams: BEAMS,
+      pilgrims: P.map(([x, z, s, el, name], i) => {
+        const me = name === 'Juno89', h = s + 30, f = x <= 0 ? 1 : -1;
+        return {
+          alt: me ? 'Your character' : 'A character',
+          name: me ? 'you' : name,
+          wrap: box(s, h, 'translate3d(' + x + 'px, ' + (FLOOR - h / 2) + 'px, ' + z + 'px)'),
+          shadow: 'position: absolute; left: 12%; right: 12%; bottom: 22px; height: 18px; border-radius: 50%; background: radial-gradient(ellipse, ' + C[el] + 'aa, #00000099 45%, transparent 70%); filter: blur(3px);',
+          body: '--r: ' + (f * 7) + 'deg; position: absolute; left: 0; top: 0; width: ' + s + 'px; height: ' + s + 'px; transform-origin: 50% 92%; animation: pray ' + (2.8 + (i % 5) * 0.25).toFixed(2) + 's ease-in-out ' + ((i * 0.37) % 2.4).toFixed(2) + 's infinite;',
+          img: 'width: 100%; height: 100%; transform: scaleX(' + f + '); filter: drop-shadow(0 0 ' + (me ? 16 : 8) + 'px ' + C[el] + (me ? '' : '99') + ') drop-shadow(0 -6px 14px #FF8A3C55);',
+          wishes: [0, 1].map(k => ({ ch: k ? '✦' : '♥', style: 'position: absolute; left: ' + (40 + k * 20) + '%; top: 10%; font-size: ' + (k ? 14 : 16) + 'px; color: ' + C[el] + '; text-shadow: 0 0 10px ' + C[el] + '; --wx: ' + Math.round(-x * 0.9) + 'px; animation: wish ' + (3.6 + rnd() * 1.6).toFixed(1) + 's ease-out ' + (rnd() * 4).toFixed(1) + 's infinite;' })),
+          tag: 'position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-family: JetBrains Mono, monospace; font-size: ' + (me ? 16 : 12) + 'px; font-weight: ' + (me ? 700 : 500) + '; color: ' + (me ? '#FFF3CF' : '#A097C4') + ';' + (me ? ' padding: 2px 10px; border-radius: 999px; background: #FFC93C33; border: 1px solid #FFC93C99; box-shadow: 0 0 12px #FFC93C55;' : '')
+        };
+      }),
+      motes: Array.from({ length: 34 }, (_, i) => { const inBeam = i < 20, x = inBeam ? 43 + rnd() * 14 : 8 + rnd() * 84, y = inBeam ? 8 + rnd() * 66 : 30 + rnd() * 55, sz = 2 + Math.round(rnd() * 3); return 'position: absolute; left: ' + x.toFixed(1) + '%; top: ' + y.toFixed(1) + '%; width: ' + sz + 'px; height: ' + sz + 'px; z-index: 5; border-radius: 50%; background: #FFE7A3; box-shadow: 0 0 8px #FFC93C; pointer-events: none; animation: mote ' + (4 + rnd() * 4).toFixed(1) + 's ease-in-out ' + (rnd() * 4).toFixed(1) + 's infinite;'; }),
+      shower: Array.from({ length: 14 }, () => { const s = 3 + Math.round(rnd() * 4); return 'position: absolute; left: ' + (20 + rnd() * 60).toFixed(0) + '%; top: ' + (rnd() * 30).toFixed(0) + '%; width: ' + s + 'px; height: ' + s + 'px; border-radius: 50%; background: #FFF3CF; box-shadow: 0 0 10px #FFC93C, 0 0 4px #fff; animation: shower ' + (3 + rnd() * 3).toFixed(1) + 's linear ' + (rnd() * 4).toFixed(1) + 's infinite;'; }),
+      keys: [['#finish', '#FFC93C'], ['#speak-plainly', '#FF8AB8'], ['#early-night', '#B9A2FF']].map(([t, c], i) => ({ t, style: 'padding: 6px 12px; border-radius: 999px; border: 1px solid ' + c + '66; background: ' + c + '14; color: ' + c + '; font-family: JetBrains Mono, monospace; font-size: 12.5px; font-weight: 600; animation: pop .5s cubic-bezier(.3,1.5,.5,1) ' + (1 + i * 0.12).toFixed(2) + 's both;' })),
+      areas: AREAS.map(([k, v, el, line], i) => ({ k, v: v + '/10', line,
+        style: '--c: ' + C[el] + '; border-radius: 14px; border: 1px solid #B79CFF29; background: radial-gradient(circle at 0% 0%, ' + C[el] + '1a, #15102F 60%); padding: 16px; display: flex; flex-direction: column; gap: 10px; animation: rise .6s ease-out ' + (0.6 + i * 0.08).toFixed(2) + 's both;',
+        numStyle: 'font-family: JetBrains Mono, monospace; font-weight: 700; font-size: 16px; color: ' + C[el] + '; text-shadow: 0 0 10px ' + C[el] + '77;',
+        dots: Array.from({ length: 5 }, (_, d) => 'height: 6px; border-radius: 3px; background: ' + (d < Math.round(v / 2) ? C[el] : '#B79CFF3d') + ';' + (d < Math.round(v / 2) ? ' box-shadow: 0 0 8px ' + C[el] + '99;' : '') + ' animation: dotIn .35s cubic-bezier(.3,1.5,.5,1) ' + (0.9 + i * 0.08 + d * 0.06).toFixed(2) + 's both;') })),
+      lucky: [['COLOUR', 'Warm gold', 'background: linear-gradient(135deg, #FFE7A3, #FFC93C);'], ['NUMBER', '8', 'background: #B79CFF3d; box-shadow: inset 0 0 0 1px #FFC93C;'], ['DIRECTION', 'South', 'background: conic-gradient(from 160deg, #FF3B3B 0 40deg, #B79CFF3d 40deg);'], ['STONE', 'Topaz', 'background: radial-gradient(circle at 35% 30%, #FFF3CF, #FFC93C 50%, #B8912F); transform: rotate(45deg); border-radius: 3px;'], ['FOOD', 'Something warm', 'background: linear-gradient(135deg, #FF8A3C, #FF3B3B);'], ['WORD', '“done”', 'background: #B79CFF3d; box-shadow: inset 0 0 0 1px #2FE6FF;']].map(([k, v, sw]) => ({ k, v, sw: 'flex: none; width: 22px; height: 22px; border-radius: 6px; ' + sw, style: 'display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #0D0A1Fcc; border: 1px solid #B79CFF29; cursor: pointer;' }))
+    };
+  }
+}
+
+window.__dcStart(Component);
+</script></body></html>

@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temet · Your birthday · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+KR:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100C24}
+html{scroll-behavior:smooth}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes bel{0%{opacity:0}3%,19%{opacity:1}23%,100%{opacity:0}}
+@keyframes halo{0%,100%{opacity:.5}50%{opacity:.9}}
+/* 12s explainer: birthday -> 8 seats -> TEMET hatches */
+@keyframes inputA{0%,20%{opacity:1;transform:none}23%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes typed{0%,1%{opacity:0}3%,20%{opacity:1}23%,100%{opacity:0}}
+@keyframes skip{0%,13%{opacity:.35}15%,20%{opacity:1;box-shadow:0 0 12px #2FE6FF66}23%,100%{opacity:0}}
+@keyframes tallyA{0%,49%{opacity:0}52%,64%{opacity:1}68%,100%{opacity:0}}
+@keyframes hatch{0%,67%{opacity:0;transform:translateY(14px) scale(.6)}72%{opacity:1;transform:scale(1.12)}76%,93%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes burst{0%,69%{opacity:0;transform:scale(.3)}72%{opacity:1}84%,100%{opacity:0;transform:scale(1.8)}}
+@keyframes tag{0%,75%{opacity:0;transform:translateY(8px)}79%,93%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes seatsDim{0%,67%{opacity:1}72%,93%{opacity:.55}97%,100%{opacity:1}}
+@keyframes seat0{0%,24.0%{opacity:0;transform:translateY(-18px) scale(.4)}27.0%{opacity:1;transform:scale(1.18)}29.0%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring0{0%,26.0%{box-shadow:inset 0 0 0 1px #B79CFF33}27.5%{box-shadow:inset 0 0 0 1.5px #FF3B3B,0 0 18px #FF3B3B}33.0%,93%{box-shadow:inset 0 0 0 1px #FF3B3B88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat1{0%,27.2%{opacity:0;transform:translateY(-18px) scale(.4)}30.2%{opacity:1;transform:scale(1.18)}32.2%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring1{0%,29.2%{box-shadow:inset 0 0 0 1px #B79CFF33}30.7%{box-shadow:inset 0 0 0 1.5px #FF3B3B,0 0 18px #FF3B3B}36.2%,93%{box-shadow:inset 0 0 0 1px #FF3B3B88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat2{0%,30.4%{opacity:0;transform:translateY(-18px) scale(.4)}33.4%{opacity:1;transform:scale(1.18)}35.4%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring2{0%,32.4%{box-shadow:inset 0 0 0 1px #B79CFF33}33.9%{box-shadow:inset 0 0 0 1.5px #FF3B3B,0 0 18px #FF3B3B}39.4%,93%{box-shadow:inset 0 0 0 1px #FF3B3B88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat3{0%,33.6%{opacity:0;transform:translateY(-18px) scale(.4)}36.6%{opacity:1;transform:scale(1.18)}38.6%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring3{0%,35.6%{box-shadow:inset 0 0 0 1px #B79CFF33}37.1%{box-shadow:inset 0 0 0 1.5px #2BF5A6,0 0 18px #2BF5A6}42.6%,93%{box-shadow:inset 0 0 0 1px #2BF5A688,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat4{0%,36.8%{opacity:0;transform:translateY(-18px) scale(.4)}39.8%{opacity:1;transform:scale(1.18)}41.8%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring4{0%,38.8%{box-shadow:inset 0 0 0 1px #B79CFF33}40.3%{box-shadow:inset 0 0 0 1.5px #FFC93C,0 0 18px #FFC93C}45.8%,93%{box-shadow:inset 0 0 0 1px #FFC93C88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat5{0%,40.0%{opacity:0;transform:translateY(-18px) scale(.4)}43.0%{opacity:1;transform:scale(1.18)}45.0%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring5{0%,42.0%{box-shadow:inset 0 0 0 1px #B79CFF33}43.5%{box-shadow:inset 0 0 0 1.5px #D9E4FF,0 0 18px #D9E4FF}49.0%,93%{box-shadow:inset 0 0 0 1px #D9E4FF88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat6{0%,43.2%{opacity:0;transform:translateY(-18px) scale(.4)}46.2%{opacity:1;transform:scale(1.18)}48.2%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring6{0%,45.2%{box-shadow:inset 0 0 0 1px #B79CFF33}46.7%{box-shadow:inset 0 0 0 1.5px #FF3B3B,0 0 18px #FF3B3B}52.2%,93%{box-shadow:inset 0 0 0 1px #FF3B3B88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes seat7{0%,46.4%{opacity:0;transform:translateY(-18px) scale(.4)}49.4%{opacity:1;transform:scale(1.18)}51.4%,93%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes ring7{0%,48.4%{box-shadow:inset 0 0 0 1px #B79CFF33}49.9%{box-shadow:inset 0 0 0 1.5px #FF3B3B,0 0 18px #FF3B3B}55.4%,93%{box-shadow:inset 0 0 0 1px #FF3B3B88,0 0 0 transparent}97%,100%{box-shadow:inset 0 0 0 1px #B79CFF33}}
+@keyframes bar0{0%,52.0%{width:0}57.0%,93%{width:90%}97%,100%{width:0}}
+@keyframes bar1{0%,53.2%{width:0}58.2%,93%{width:18%}97%,100%{width:0}}
+@keyframes bar2{0%,54.4%{width:0}59.4%,93%{width:18%}97%,100%{width:0}}
+@keyframes bar3{0%,55.6%{width:0}60.6%,93%{width:18%}97%,100%{width:0}}
+@keyframes bar4{0%,56.8%{width:0}61.8%,93%{width:0%}97%,100%{width:0}}
+@keyframes cap0{0%{opacity:1}0%,21%{opacity:1;transform:none}23%,100%{opacity:0}}
+@keyframes pip0{0%{width:22px;background:#E54BD3}0%,21%{width:22px;background:#E54BD3}23%,100%{width:8px;background:#B79CFF3d}}
+@keyframes cap1{0%,24%{opacity:0;transform:translateY(6px)}26%,65%{opacity:1;transform:none}67%,100%{opacity:0}}
+@keyframes pip1{0%,24%{width:8px;background:#B79CFF3d}26%,65%{width:22px;background:#E54BD3}67%,100%{width:8px;background:#B79CFF3d}}
+@keyframes cap2{0%,67%{opacity:0;transform:translateY(6px)}69%,95%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes pip2{0%,67%{width:8px;background:#B79CFF3d}69%,95%{width:22px;background:#E54BD3}97%,100%{width:8px;background:#B79CFF3d}}
+button,a{transition:transform .12s ease,box-shadow .25s ease,filter .25s ease}
+button:hover,a:hover{filter:brightness(1.15)}
+button:active,a:active{transform:scale(.97)}
+</style>
+<style>
+input::placeholder{color:#6E6590;letter-spacing:.12em}
+input:focus{border-color:#E54BD3!important;box-shadow:0 0 0 3px #E54BD333}
+.ktc{display:inline-block;opacity:0;animation:ktChar 6s cubic-bezier(.25,.6,.3,1) infinite}
+@keyframes ktChar{0%{opacity:0;filter:blur(5px);transform:translateX(-5px)}7%,40%{opacity:1;filter:blur(0);transform:none}46%,100%{opacity:0;filter:blur(3px);transform:translateX(3px)}}
+.ktDeep{-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 55%);mask-image:linear-gradient(90deg,#000 45%,transparent 55%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;animation:ktDeep 3s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes ktDeep{0%{-webkit-mask-position:100% 0;mask-position:100% 0;opacity:1}38%,86%{-webkit-mask-position:0% 0;mask-position:0% 0;opacity:1}100%{-webkit-mask-position:0% 0;mask-position:0% 0;opacity:0}}
+@keyframes ktSheen{0%,44%{transform:translateX(-120%)}56%,100%{transform:translateX(320%)}}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes mote{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes ringO{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes barIn{from{width:0}}
+@keyframes seatIn{0%{opacity:0;transform:translateY(-12px) scale(.5)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+select,input{font:inherit}
+@media (min-width: 1100px){.charCol{position:relative;left:-60px}}
+</style>
+</head><body><template id="dc-tpl">
+
+<div style="position: relative; overflow: hidden; min-height: 1000px; background: radial-gradient(ellipse at 50% 30%, #3A167066, transparent 55%), linear-gradient(180deg, #100C24a8, #100C24e0 45%, #100C24f7 80%), url(/app/blob/f73a53269facba6d255d5d1af5996d42.jpg) center top / 100% auto no-repeat, #100C24; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 32px; border-bottom: 1px solid #B79CFF1f">
+<a href="Landing.dc.html" style="display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></a>
+<span style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 12.5px"><span style="display: flex; align-items: center; gap: 6px; color: #F4B5EE"><span style="width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; background: #E54BD3; color: #FFFFFF;">1</span>Birthday</span><span style="width: 22px; height: 1px; background: #B79CFF3d"></span><span style="display: flex; align-items: center; gap: 6px; color: #A097C4"><span style="width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; border: 1px solid #B79CFF52;">2</span>Free reading</span><span style="width: 22px; height: 1px; background: #B79CFF3d"></span><span style="display: flex; align-items: center; gap: 6px; color: #A097C4"><span style="width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10.5px; border: 1px solid #B79CFF52;">3</span>Keep it</span></span>
+</header>
+<main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px 72px; max-width: 1100px; width: 100%">
+
+<div class="charCol" style="flex: 0 1 440px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="position: relative; width: 440px; max-width: 100%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center">
+<span style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #6B3FD455, transparent 42%), radial-gradient(circle at 66% 70%, #E54BD32e, transparent 40%), radial-gradient(circle at 50% 50%, #241452 0%, #160E36 55%, #100C2400 72%); animation: breathe 6s ease-in-out infinite" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; border-radius: 50%; box-shadow: -45px -133px 0 1px #FFFFFF,210px 64px 0 0px #F4B5EE88,-181px 49px 0 0px #FFFFFF,12px 4px 0 0px #D8C4FF,72px 7px 0 0px #FFFFFF,112px 111px 0 0px #C8F8FF,-97px -187px 0 0px #F4B5EEcc,-137px 66px 0 0px #F4B5EE88,207px 139px 0 0px #FFFFFF88,82px 117px 0 0px #F4B5EE,70px 154px 0 0px #FFFFFF88,-105px 44px 0 1px #F4B5EEcc,89px 22px 0 0.5px #F4B5EE,196px -118px 0 0px #FFFFFF88,-57px 58px 0 1px #F4B5EE88,19px -63px 0 0px #FFFFFF88,4px -126px 0 0.5px #D8C4FFcc,5px -190px 0 0px #F4B5EEcc,145px -31px 0 1px #C8F8FF,-163px -72px 0 1px #FFFFFF,164px 149px 0 0.5px #C8F8FFcc,156px -13px 0 0.5px #FFFFFFcc,-29px -124px 0 0px #C8F8FF,-99px 183px 0 0.5px #D8C4FF88,-84px -7px 0 1px #C8F8FF,-125px 19px 0 1px #F4B5EE,209px 10px 0 0.5px #C8F8FFcc,139px -16px 0 0px #D8C4FF,-120px -133px 0 0px #D8C4FF,38px 91px 0 0px #F4B5EEcc,-208px -136px 0 1px #F4B5EE88,79px -47px 0 0px #FFFFFFcc,189px 138px 0 1px #C8F8FFcc,-9px -157px 0 1px #C8F8FF,-113px -176px 0 0px #C8F8FF,-154px -36px 0 0px #FFFFFF,80px -133px 0 0px #F4B5EE88,-197px -174px 0 0px #C8F8FF,114px -81px 0 0.5px #F4B5EEcc,-148px -151px 0 1px #C8F8FFcc,37px -51px 0 0px #D8C4FF,173px -35px 0 0.5px #C8F8FF88,-128px 54px 0 0px #D8C4FF88,-25px -135px 0 0px #F4B5EE88,-164px 146px 0 0.5px #F4B5EE,-28px 185px 0 0px #F4B5EE88,-96px 103px 0 0px #D8C4FFcc,168px 201px 0 0px #D8C4FF88,42px -28px 0 0px #FFFFFFcc,31px -78px 0 0px #F4B5EEcc,203px 160px 0 0.5px #F4B5EE,-98px -158px 0 0px #C8F8FF,-38px -106px 0 1px #FFFFFFcc,124px -34px 0 0px #FFFFFFcc,190px 154px 0 0px #C8F8FF,12px 194px 0 0.5px #FFFFFF88,-8px 27px 0 1px #FFFFFF88,-129px -123px 0 0px #FFFFFF,92px 28px 0 0px #C8F8FF88,-31px -131px 0 0px #FFFFFF,199px 161px 0 0px #D8C4FFcc,-111px -102px 0 0px #F4B5EE,-61px 46px 0 0px #F4B5EEcc,68px 4px 0 0px #FFFFFF88,-29px 24px 0 1px #D8C4FF88,-133px 58px 0 0px #C8F8FF,101px -208px 0 0px #D8C4FF,32px 106px 0 0px #FFFFFFcc,139px 55px 0 1px #FFFFFF88,-181px -83px 0 0px #F4B5EE; opacity: .75" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; border-radius: 50%; box-shadow: 195px -150px 0 1px #FFFFFF,59px 31px 0 1px #FFFFFF,87px -186px 0 1px #FFFFFF,189px -168px 0 1px #FFFFFF,26px -34px 0 1px #FFFFFF,113px 58px 0 1px #FFFFFF,110px 62px 0 1px #FFFFFF,-98px 154px 0 1px #FFFFFF,-59px 31px 0 1px #FFFFFF,60px 73px 0 1px #FFFFFF,44px 59px 0 1px #FFFFFF,-74px 157px 0 1px #FFFFFF,67px -68px 0 1px #FFFFFF,86px -97px 0 1px #FFFFFF; animation: twinkle 3.2s ease-in-out infinite" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 400px; height: 164px; margin: -82px 0 0 -200px; border-radius: 50%; border: 1px solid #B79CFF2e; transform: rotate(-8deg)" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 1px dashed #B79CFF1f" aria-hidden="true"></span>
+<div style="position: absolute; inset: 0; transform: rotate(-8deg)"><span title="" style="position: absolute; left: calc(50% + 0px - 6px); top: calc(50% + -80px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2A2440; box-shadow: inset 0 0 0 1px #2BF5A655, 0 0 8px #2BF5A633; animation: mote 4s ease-in-out 0.0s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + 186px - 6px); top: calc(50% + -25px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2A2440; box-shadow: inset 0 0 0 1px #FF3B3B55, 0 0 8px #FF3B3B33; animation: mote 4s ease-in-out 0.8s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + 115px - 6px); top: calc(50% + 65px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2A2440; box-shadow: inset 0 0 0 1px #FFC93C55, 0 0 8px #FFC93C33; animation: mote 4s ease-in-out 1.6s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + -115px - 6px); top: calc(50% + 65px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2A2440; box-shadow: inset 0 0 0 1px #D9E4FF55, 0 0 8px #D9E4FF33; animation: mote 4s ease-in-out 2.4s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + -186px - 6px); top: calc(50% + -25px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2A2440; box-shadow: inset 0 0 0 1px #3D8BFF55, 0 0 8px #3D8BFF33; animation: mote 4s ease-in-out 3.2s infinite" aria-hidden="true"></span></div>
+<img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="Your character asleep in its own small universe, its light not yet chosen" style="position: relative; width: 77%; height: 77%; object-fit: contain; filter: grayscale(1) brightness(.62) drop-shadow(0 0 12px #A47CFF) drop-shadow(0 0 30px #6B3FD466); animation: cfloat 5s ease-in-out infinite">
+</div>
+<span style="font-size: 15px; color: #D4CCEE; text-align: center; line-height: 1.5">A small universe of you, still asleep.<br><span style="color: #A097C4">Enter your birthday to awaken your born light.</span></span>
+</div>
+
+<form action="Taste.dc.html" style="flex: 1 1 460px; max-width: 540px; display: flex; flex-direction: column; gap: 22px; padding: 32px; border-radius: 22px; border: 1px solid #B79CFF3d; background: linear-gradient(180deg, #221A47cc, #140F2Ee6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 30px 80px #00000066">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #EE86E2">STEP 1 · YOUR FREE READING</span>
+<h1 style="margin: 0; font-size: 32px; letter-spacing: -0.02em; line-height: 1.15">When were you born?</h1>
+<span style="font-size: 14.5px; line-height: 1.5; color: #D4CCEE">Use the date on your birth certificate.<br>It is the key to who you are.</span>
+</div>
+
+
+<div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 11px; letter-spacing: .1em; color: #A097C4">YEAR</span><input type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="Year of birth" autocomplete="off" style="width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #B79CFF52; background: #0D0A1F; color: #F7F3FF; font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: .08em; box-sizing: border-box; outline: none"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 11px; letter-spacing: .1em; color: #A097C4">MONTH</span><input type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="Month of birth" autocomplete="off" style="width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #B79CFF52; background: #0D0A1F; color: #F7F3FF; font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: .08em; box-sizing: border-box; outline: none"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 11px; letter-spacing: .1em; color: #A097C4">DAY</span><input type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="Day of birth" autocomplete="off" style="width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #B79CFF52; background: #0D0A1F; color: #F7F3FF; font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: .08em; box-sizing: border-box; outline: none"></label>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; letter-spacing: .1em; color: #A097C4">BIRTH HOUR · OPTIONAL</span>
+<div style="display: grid; grid-template-columns: 1fr auto; gap: 10px">
+<input type="text" inputmode="numeric" maxlength="7" placeholder="HH : MM" aria-label="Time of birth" autocomplete="off" disabled style="width: 100%; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #B79CFF52; background: #0D0A1F; color: #F7F3FF; font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: .08em; box-sizing: border-box; outline: none; opacity: .45">
+<span role="checkbox" aria-checked="true" style="display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #2FE6FF; background: #2FE6FF14; color: #C8F8FF; font-size: 13.5px; font-weight: 600; white-space: nowrap"><span style="width: 16px; height: 16px; border-radius: 4px; background: #2FE6FF; color: #061A22; font-size: 11px; display: flex; align-items: center; justify-content: center">✓</span>I don't know</span>
+</div>
+<div role="note" style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 12px; border: 1px solid #C9A8FF66; background: radial-gradient(ellipse at 0% 0%, #8B5CFF26, transparent 60%), #140F2E"><span style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: #F7F3FF"><svg width="13" height="13" viewBox="0 0 24 24" fill="#C9A8FF" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>Don’t know your birth hour? That’s fine.</span><span style="font-size: 12.5px; line-height: 1.55; color: #D4CCEE">Your reading comes from your birthday alone. For the game, the Oracle picks the stones for your birth hour.</span><span style="font-size: 12.5px; line-height: 1.55; color: #FFE6A8">Final once set. Your stones can move to a new character.</span></div>
+</div>
+
+<button type="submit" aria-label="Know thyself" style="position: relative; overflow: hidden; min-height: 54px; border: 0; border-radius: 12px; background: #EE72E0; color: #FFFFFF; cursor: pointer; text-shadow: 0 1px 2px #00000033; box-shadow: 0 8px 24px #E54BD340, 0 0 0 1px #F4B5EE33, inset 0 1px 0 #FFFFFF59, inset 0 -1px 0 #00000026; display: flex; align-items: center; justify-content: center; gap: 14px">
+<span aria-hidden="true" class="ktDeep" style="position: absolute; inset: 0; background: linear-gradient(180deg, #FFFFFF26, #FFFFFF00 52%, #0000001f), linear-gradient(100deg, #DE47CF 0%, #CF4ED4 50%, #A956E4 100%); pointer-events: none"></span>
+<span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(100deg, transparent, #FFFFFF2e 45%, #FFFFFF47 50%, #FFFFFF2e 55%, transparent); transform: translateX(-120%); animation: ktSheen 6s cubic-bezier(.6,0,.3,1) infinite; pointer-events: none"></span>
+<span aria-hidden="true" style="position: relative; display: grid; place-items: center; height: 26px"><span style="grid-area: 1 / 1; display: flex; align-items: center; white-space: nowrap; font-family: 'EB Garamond', serif; font-weight: 600; font-size: 17px; letter-spacing: .22em; line-height: 1; padding-left: .22em"><span class="ktc" style="animation-delay: 0.150s">K</span><span class="ktc" style="animation-delay: 0.205s; margin-right: -0.06em">N</span><span class="ktc" style="animation-delay: 0.260s; margin-right: -0.06em">O</span><span class="ktc" style="animation-delay: 0.315s">W</span><span style="display: inline-block; width: .42em"></span><span class="ktc" style="animation-delay: 0.425s">T</span><span class="ktc" style="animation-delay: 0.480s">H</span><span class="ktc" style="animation-delay: 0.535s">Y</span><span class="ktc" style="animation-delay: 0.590s; margin-right: -0.03em">S</span><span class="ktc" style="animation-delay: 0.645s">E</span><span class="ktc" style="animation-delay: 0.700s">L</span><span class="ktc" style="animation-delay: 0.755s">F</span></span><span style="grid-area: 1 / 1; display: flex; align-items: center; white-space: nowrap; font-family: 'EB Garamond', serif; font-style: italic; font-weight: 600; font-size: 25px; letter-spacing: .04em; line-height: 1; transform: translate(4px, -3px)"><span class="ktc" style="animation-delay: 3.150s">γ</span><span class="ktc" style="animation-delay: 3.205s">ν</span><span class="ktc" style="animation-delay: 3.260s">ῶ</span><span class="ktc" style="animation-delay: 3.315s">θ</span><span class="ktc" style="animation-delay: 3.370s">ι</span><span style="display: inline-block; width: .42em"></span><span class="ktc" style="animation-delay: 3.480s">σ</span><span class="ktc" style="animation-delay: 3.535s">ε</span><span class="ktc" style="animation-delay: 3.590s">α</span><span class="ktc" style="animation-delay: 3.645s">υ</span><span class="ktc" style="animation-delay: 3.700s">τ</span><span class="ktc" style="animation-delay: 3.755s">ό</span><span class="ktc" style="animation-delay: 3.810s">ν</span></span></span></button>
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #A097C4"><span style="color: #2FE6FF">✓</span>Nothing is saved until you connect your wallet.</span>
+</form>
+
+</div>
+</main>
+</div>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+
+window.__dcStart(Component);
+</script></body></html>

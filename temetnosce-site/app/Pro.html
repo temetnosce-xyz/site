@@ -1,0 +1,235 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Your card · Inventory · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+KR:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100C24}
+a{color:#EE86E2}a:hover{color:#F4B5EE}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rain{0%{background-position:0% 0}100%{background-position:200% 0}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinA{to{--a:360deg}}
+@keyframes wipe{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@keyframes sweep{0%,70%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(450%) skewX(-20deg)}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes segIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+/* 4.5s socket loop */
+@keyframes flyIn{0%,10%{opacity:0;transform:translate(170px,430px) scale(.45) rotate(-120deg)}36%{opacity:1;transform:translate(0,-16px) scale(1.3) rotate(12deg)}44%{transform:translate(0,3px) scale(.9) rotate(0)}50%,90%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes landRing{0%,43%{opacity:0;transform:scale(.4)}47%{opacity:1}64%,100%{opacity:0;transform:scale(2)}}
+@keyframes tileLand{0%,44%{box-shadow:none}48%{box-shadow:0 0 0 1px #D9E4FF,0 0 30px #D9E4FFAA}70%,90%{box-shadow:0 0 0 1px #D9E4FF88,0 0 14px #D9E4FF44}100%{box-shadow:none}}
+@keyframes textIn{0%,46%{opacity:0;transform:translateX(-6px)}54%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fxUp{0%,46%{opacity:0;transform:translateY(6px) scale(.8)}52%{opacity:1;transform:translateY(-2px) scale(1.15)}80%{opacity:1;transform:translateY(-14px) scale(1)}92%,100%{opacity:0;transform:translateY(-20px)}}
+@keyframes segFlash{0%,48%{background:#B79CFF3d;box-shadow:none}52%,90%{background:var(--c);box-shadow:0 0 10px var(--c)}100%{background:#B79CFF3d}}
+@keyframes numBump{0%,48%{transform:none}53%{transform:scale(1.35);text-shadow:0 0 18px var(--c)}64%,100%{transform:none}}
+@keyframes leave{0%,10%{opacity:1;filter:none}22%,90%{opacity:.25;filter:grayscale(1)}100%{opacity:1;filter:none}}
+@keyframes miniPop{0%,46%{opacity:0;transform:scale(.3)}53%{opacity:1;transform:scale(1.3)}60%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes dotRun{0%,100%{transform:scale(1);box-shadow:0 0 6px #FFC93C}50%{transform:scale(1.7);box-shadow:0 0 14px #FFC93C,0 0 24px #FFC93C}}
+.wipe{position:absolute;inset:0;z-index:60;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#E54BD330 44%,#FFFFFF30 50%,#2FE6FF30 56%,transparent 70%);animation:wipe 1.2s cubic-bezier(.6,0,.2,1) both}
+button,a{transition:transform .12s ease,box-shadow .25s ease,filter .25s ease}
+button:hover,a:hover{filter:brightness(1.2)}
+button:active,a:active{transform:scale(.96)}
+.shine{position:absolute;top:0;bottom:0;left:0;width:24%;background:linear-gradient(90deg,transparent,#FFFFFF1f,transparent);animation:sweep 6s ease-in-out infinite;pointer-events:none;z-index:3}
+.edge{position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--a),#E54BD3,#FFC93C,#2BF5A6,#3D8BFF,#8B5CFF,#E54BD3);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinA 5s linear infinite}
+.spark{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none;z-index:5}
+.stone{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.stone:hover{transform:translateY(-5px)}
+.stone:hover{border-color:var(--c)!important;box-shadow:0 0 0 1px var(--c),0 10px 26px color-mix(in srgb,var(--c) 40%,transparent)!important}
+@keyframes spBreathe{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.04)}}
+@keyframes spMote{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.1);opacity:1}}
+@keyframes lblEn{0%,40%{opacity:1;transform:translateY(0)}50%,90%{opacity:0;transform:translateY(-4px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes lblHz{0%,40%{opacity:0;transform:translateY(4px)}50%,90%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(4px)}}
+</style>
+</head><body><template id="dc-tpl">
+
+<div style="position: relative; overflow: hidden; min-height: 1560px; background: linear-gradient(180deg, #100C24b8, #100C24e6 45%, #100C24f7 80%), url(/app/blob/f73a53269facba6d255d5d1af5996d42.jpg) center top / 100% auto no-repeat, #100C24; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px; display: flex">
+<span class="wipe" aria-hidden="true"></span>
+
+<nav aria-label="Main" style="flex: none; width: 72px; box-sizing: border-box; border-right: 1px solid #B79CFF1f; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
+<a href="#" data-go="{{r.go}}" aria-label="{{r.label}}" title="{{r.label}}" style="{{r.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></a>
+</sc-for>
+</nav>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></span>
+<label style="flex: 1 1 280px; max-width: 520px; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #B79CFF3d; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #A097C4"><input type="text" placeholder="Search a card, stone or player" aria-label="Search" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></label>
+<span style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 13px">1,240 <span style="color: #A097C4">AETHER</span></span>
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-size: 13px">Juno89 <span style="font-family: 'JetBrains Mono', monospace; color: #A097C4">Lv 15</span></span>
+<a href="CardDuel.dc.html" style="display: flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 10px; background: linear-gradient(135deg, #E54BD3, #8B5CFF); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 0 16px #E54BD355">Fight now →</a>
+</span>
+</header>
+
+<nav aria-label="Your card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><a href="{{t.href}}" style="{{t.style}}">{{t.label}}</a></sc-for>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">born seats <span style="color: #FFC93C">6 / 8</span> · every stat +3% at 8</span>
+</nav>
+
+<main style="display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; max-width: 1368px; box-sizing: border-box; width: 100%; align-items: flex-start">
+
+<aside style="flex: 1 1 300px; max-width: 330px; display: flex; flex-direction: column; gap: 16px">
+<section aria-label="Your card" style="position: relative; border-radius: 16px; border: 1.5px solid #E54BD344; background: linear-gradient(180deg, #1A1433, #0E0A21); box-shadow: 0 0 28px #E54BD344; overflow: hidden">
+<span class="edge" aria-hidden="true"></span><span class="shine" aria-hidden="true"></span>
+<span style="display: block; height: 2px; background: linear-gradient(90deg, #FF3D8B, #FFC93C, #2BF5A6, #3D8BFF, #8B5CFF, #E54BD3, #FF3D8B); background-size: 200% 100%; animation: rain 8s linear infinite" aria-hidden="true"></span>
+<div style="display: flex; align-items: baseline; gap: 8px; padding: 12px 14px 10px"><span style="font-weight: 700; font-size: 20px; color: #FFC93C">Juno89</span><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A097C4">№00412</span></div>
+<div style="position: relative; margin: 0 12px; height: 313px; box-sizing: border-box; padding-bottom: 14px; border-radius: 12px; border: 1px solid #B79CFF3d; background: radial-gradient(ellipse at 50% 58%, #2E1259 0%, #0D0A1F 72%); overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center"><div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 440px; height: 440px; transform: translate(-50%, -50%) scale(0.6); z-index: -1; pointer-events: none"><span style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #FFC93C40, transparent 46%), radial-gradient(circle at 66% 70%, #6B3FD440, transparent 40%), radial-gradient(circle at 50% 50%, #2A1E3E 0%, #1A1230 55%, #100C2400 72%); animation: spBreathe 6s ease-in-out infinite" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; border-radius: 50%; box-shadow: -45px -133px 0 1px #FFFFFF,210px 64px 0 0px #FFE6A888,-181px 49px 0 0px #FFFFFF,12px 4px 0 0px #D8C4FF,72px 7px 0 0px #FFFFFF,112px 111px 0 0px #FFF1C9,-97px -187px 0 0px #FFE6A8cc,-137px 66px 0 0px #FFE6A888,207px 139px 0 0px #FFFFFF88,82px 117px 0 0px #FFE6A8,70px 154px 0 0px #FFFFFF88,-105px 44px 0 1px #FFE6A8cc,89px 22px 0 0.5px #FFE6A8,196px -118px 0 0px #FFFFFF88,-57px 58px 0 1px #FFE6A888,19px -63px 0 0px #FFFFFF88,4px -126px 0 0.5px #D8C4FFcc,5px -190px 0 0px #FFE6A8cc,145px -31px 0 1px #FFF1C9,-163px -72px 0 1px #FFFFFF,164px 149px 0 0.5px #FFF1C9cc,156px -13px 0 0.5px #FFFFFFcc,-29px -124px 0 0px #FFF1C9,-99px 183px 0 0.5px #D8C4FF88,-84px -7px 0 1px #FFF1C9,-125px 19px 0 1px #FFE6A8,209px 10px 0 0.5px #FFF1C9cc,139px -16px 0 0px #D8C4FF,-120px -133px 0 0px #D8C4FF,38px 91px 0 0px #FFE6A8cc,-208px -136px 0 1px #FFE6A888,79px -47px 0 0px #FFFFFFcc,189px 138px 0 1px #FFF1C9cc,-9px -157px 0 1px #FFF1C9,-113px -176px 0 0px #FFF1C9,-154px -36px 0 0px #FFFFFF,80px -133px 0 0px #FFE6A888,-197px -174px 0 0px #FFF1C9,114px -81px 0 0.5px #FFE6A8cc,-148px -151px 0 1px #FFF1C9cc,37px -51px 0 0px #D8C4FF,173px -35px 0 0.5px #FFF1C988,-128px 54px 0 0px #D8C4FF88,-25px -135px 0 0px #FFE6A888,-164px 146px 0 0.5px #FFE6A8,-28px 185px 0 0px #FFE6A888,-96px 103px 0 0px #D8C4FFcc,168px 201px 0 0px #D8C4FF88,42px -28px 0 0px #FFFFFFcc,31px -78px 0 0px #FFE6A8cc,203px 160px 0 0.5px #FFE6A8,-98px -158px 0 0px #FFF1C9,-38px -106px 0 1px #FFFFFFcc,124px -34px 0 0px #FFFFFFcc,190px 154px 0 0px #FFF1C9,12px 194px 0 0.5px #FFFFFF88,-8px 27px 0 1px #FFFFFF88,-129px -123px 0 0px #FFFFFF,92px 28px 0 0px #FFF1C988,-31px -131px 0 0px #FFFFFF,199px 161px 0 0px #D8C4FFcc,-111px -102px 0 0px #FFE6A8,-61px 46px 0 0px #FFE6A8cc,68px 4px 0 0px #FFFFFF88,-29px 24px 0 1px #D8C4FF88,-133px 58px 0 0px #FFF1C9,101px -208px 0 0px #D8C4FF,32px 106px 0 0px #FFFFFFcc,139px 55px 0 1px #FFFFFF88,-181px -83px 0 0px #FFE6A8; opacity: .75" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 2px; height: 2px; border-radius: 50%; box-shadow: 195px -150px 0 1px #FFFFFF,59px 31px 0 1px #FFFFFF,87px -186px 0 1px #FFFFFF,189px -168px 0 1px #FFFFFF,26px -34px 0 1px #FFFFFF,113px 58px 0 1px #FFFFFF,110px 62px 0 1px #FFFFFF,-98px 154px 0 1px #FFFFFF,-59px 31px 0 1px #FFFFFF,60px 73px 0 1px #FFFFFF,44px 59px 0 1px #FFFFFF,-74px 157px 0 1px #FFFFFF,67px -68px 0 1px #FFFFFF,86px -97px 0 1px #FFFFFF; animation: twinkle 3.2s ease-in-out infinite" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 400px; height: 164px; margin: -82px 0 0 -200px; border-radius: 50%; border: 1px solid #FFC93C3d; transform: rotate(-8deg)" aria-hidden="true"></span>
+<span style="position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 1px dashed #FFC93C26" aria-hidden="true"></span>
+<div style="position: absolute; inset: 0; transform: rotate(-8deg)"><span title="" style="position: absolute; left: calc(50% + 0px - 6px); top: calc(50% + -80px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2BF5A6; box-shadow: 0 0 10px #2BF5A6, 0 0 22px #2BF5A666; animation: spMote 4s ease-in-out 0.0s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + 186px - 6px); top: calc(50% + -25px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #FF3B3B; box-shadow: 0 0 10px #FF3B3B, 0 0 22px #FF3B3B66; animation: spMote 4s ease-in-out 0.8s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + 115px - 6px); top: calc(50% + 65px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #FFC93C; box-shadow: 0 0 10px #FFC93C, 0 0 22px #FFC93C66; animation: spMote 4s ease-in-out 1.6s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + -115px - 6px); top: calc(50% + 65px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #D9E4FF; box-shadow: 0 0 10px #D9E4FF, 0 0 22px #D9E4FF66; animation: spMote 4s ease-in-out 2.4s infinite" aria-hidden="true"></span><span title="" style="position: absolute; left: calc(50% + -186px - 6px); top: calc(50% + -25px - 6px); width: 12px; height: 12px; border-radius: 50%; background: #2A2440; box-shadow: inset 0 0 0 1px #3D8BFF55, 0 0 8px #3D8BFF33; animation: spMote 4s ease-in-out 3.2s infinite" aria-hidden="true"></span></div>
+</div><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="Your character" style="width: 214px; height: 214px; object-fit: contain;  animation: cfloat 5s ease-in-out infinite; filter: drop-shadow(0 0 10px #A47CFF) drop-shadow(0 0 3px #D8C4FFaa)"><span style="position: absolute; left: 10px; bottom: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #A097C4">LV <span style="color: #FFC93C">15</span></span></div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 12px 12px 0; justify-items: center"><span style="position: relative; display: block; width: 100%; height: 14px"><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; line-height: 1; letter-spacing: .12em; color: #6E6590; animation: lblEn 6s ease-in-out 0.00s infinite">YEAR</span><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1; color: #6E6590; opacity: 0; animation: lblHz 6s ease-in-out 0.00s infinite">年</span></span><span style="position: relative; display: block; width: 100%; height: 14px"><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; line-height: 1; letter-spacing: .12em; color: #6E6590; animation: lblEn 6s ease-in-out 0.15s infinite">MONTH</span><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1; color: #6E6590; opacity: 0; animation: lblHz 6s ease-in-out 0.15s infinite">月</span></span><span style="position: relative; display: block; width: 100%; height: 14px"><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; line-height: 1; letter-spacing: .12em; color: #B9AEDB; animation: lblEn 6s ease-in-out 0.30s infinite">DAY</span><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1; color: #B9AEDB; opacity: 0; animation: lblHz 6s ease-in-out 0.30s infinite">日</span></span><span style="position: relative; display: block; width: 100%; height: 14px"><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; line-height: 1; letter-spacing: .12em; color: #6E6590; animation: lblEn 6s ease-in-out 0.45s infinite">HOUR</span><span style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'Noto Serif KR', serif; font-size: 14px; line-height: 1; color: #6E6590; opacity: 0; animation: lblHz 6s ease-in-out 0.45s infinite">時</span></span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 8px 12px 6px">
+<sc-for list="{{socksMini}}" as="k" hint-placeholder-count="8"><span style="{{k.style}}"><img src="{{k.img}}" alt="{{k.name}}" style="{{k.imgStyle}}"><span style="{{k.dot}}" aria-hidden="true"></span></span></sc-for>
+</div>
+<span style="display: block; padding: 4px 14px 12px; text-align: center; font-family: 'EB Garamond', serif; font-style: italic; font-size: 13px; color: #B9AEDB">γνῶθι σεαυτόν</span>
+</section>
+<section aria-label="Card stats" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)">
+<div style="display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 14px">Card stats</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #A097C4">Lv 15</span></div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 14px">
+<sc-for list="{{stats}}" as="st" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="position: relative; display: flex; align-items: baseline; gap: 8px"><span style="font-size: 11px; letter-spacing: 0.08em; color: {{st.kc}}">{{st.k}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: {{st.ac}}">{{st.add}}</span><span style="{{st.numStyle}}">{{st.v}}</span><span style="{{st.fx}}">{{st.fxText}}</span></span><span style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 2px"><sc-for list="{{st.segs}}" as="sg" hint-placeholder-count="10"><span style="{{sg}}"></span></sc-for></span></div>
+</sc-for>
+</div>
+</section>
+</aside>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-label="Today's stone" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; padding: 14px 18px; border-radius: 16px; border: 1px solid #FF3B3B66; background: linear-gradient(90deg, #FF3B3B14, #15102F 60%)">
+<span style="flex: none; width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, #FF3B3B33, #0D0A1F 70%); border: 1px solid #FF3B3B66"><img src="/app/blob/040f6f3d084bbbe8c52acdff89393425.webp" alt="" style="width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 0 8px #FF3B3B); animation: cfloat 2.6s ease-in-out infinite"></span>
+<span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #EE86E2">TODAY · A FIRE DAY</span><span style="font-weight: 600; font-size: 15px">Chipped Garnet is waiting</span></span>
+<span style="margin-left: auto; font-size: 12.5px; color: #A097C4">Inventory full · make room first</span>
+<button type="button" style="min-height: 38px; padding: 0 16px; border-radius: 10px; border: 1px solid #FF3B3B; background: linear-gradient(110deg, #FF3B3B1f 35%, #FF3B3B66 50%, #FF3B3B1f 65%); background-size: 250% 100%; animation: shimmer 2.8s linear infinite; box-shadow: 0 0 14px #FF3B3B44; color: #FFFFFF; font-weight: 600; font-size: 13.5px; cursor: pointer">Claim</button>
+</section>
+
+<section aria-label="My sockets" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">My sockets</span><span style="font-size: 12.5px; color: #A097C4">tap a set stone to take it out · tap an empty seat, then a stone</span></div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 16px 20px 20px">
+<sc-for list="{{socks}}" as="k" hint-placeholder-count="8">
+<button type="button" style="{{k.tile}}">
+<span style="{{k.imgWrap}}"><span style="{{k.ring}}" aria-hidden="true"></span><img src="{{k.img}}" alt="" style="{{k.imgStyle}}"></span>
+<span style="{{k.fx}}">{{k.fxText}}</span>
+<span style="{{k.txt}}"><span style="font-size: 10.5px; letter-spacing: 0.08em; color: #A097C4">{{k.where}}</span><span style="font-weight: 600; font-size: 13.5px; color: #F7F3FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{k.name}}</span><span style="{{k.tag}}">{{k.tagText}}</span></span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Stone inventory" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Stone inventory <span style="font-family: 'JetBrains Mono', monospace; font-weight: 500; color: #A097C4">20 / 20</span></span><span style="display: flex; gap: 6px"><button type="button" onClick="{{tidy}}" style="{{tidyStyle}}">{{tidyLabel}}</button><button type="button" style="min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid #B79CFF3d; background: transparent; color: #D4CCEE; font-size: 12px; cursor: pointer">+12 slots</button></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 20px 0">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="7"><button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}} <span style="{{c.nStyle}}">{{c.n}}</span></button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 18px; padding: 16px 20px 20px; align-items: start">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{inv}}" as="it" hint-placeholder-count="20">
+<button type="button" class="stone" onClick="{{it.pick}}" aria-label="{{it.label}}" style="{{it.slot}}">
+<span class="edge" style="{{it.edge}}" aria-hidden="true"></span>
+<sc-for list="{{it.sparks}}" as="sp" hint-placeholder-count="0"><span class="spark" style="{{sp}}" aria-hidden="true"></span></sc-for>
+<span style="{{it.badge}}">CASE</span>
+<img src="{{it.img}}" alt="" style="{{it.imgStyle}}">
+<span style="position: absolute; left: 8px; right: 8px; bottom: 7px; display: flex; align-items: center; gap: 6px"><span style="flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px"><sc-for list="{{it.segs}}" as="sg" hint-placeholder-count="5"><span style="{{sg}}"></span></sc-for></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #D4CCEE">{{it.serial}}</span></span>
+</button>
+</sc-for>
+</div>
+<aside aria-label="Selected stone" style="{{sel.panel}}">
+<span style="{{sel.art}}"><span class="edge" style="{{sel.edge}}" aria-hidden="true"></span><img src="{{sel.img}}" alt="{{sel.name}}" style="{{sel.imgStyle}}"></span>
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="{{sel.gradeStyle}}">{{sel.grade}}</span><span style="display: grid; grid-template-columns: repeat(5, 14px); gap: 3px"><sc-for list="{{sel.segs}}" as="sg" hint-placeholder-count="5"><span style="{{sg}}"></span></sc-for></span></span>
+<span style="font-weight: 700; font-size: 18px">{{sel.name}}</span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; color: #F7F3FF">№ {{sel.num}}</span><span style="{{sel.statStyle}}">{{sel.stat}}</span></span>
+<span style="font-size: 12px; line-height: 1.5; color: #A097C4">Every stone has its own number. Two stones can look the same and still roll different power.</span>
+<sc-if value="{{sel.hasTwins}}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #B79CFF29"><span style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; color: #A097C4">SAME KIND IN YOUR BAG</span><sc-for list="{{sel.twins}}" as="tw" hint-placeholder-count="1"><button type="button" onClick="{{tw.pick}}" style="display: flex; justify-content: space-between; align-items: center; min-height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #B79CFF3d; background: #0D0A1F; color: #D4CCEE; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer"><span>№ {{tw.num}}</span><span style="{{tw.statStyle}}">{{tw.stat}}</span></button></sc-for></span></sc-if>
+<span style="display: flex; gap: 8px; padding-top: 4px"><button type="button" style="{{sel.btn}}">Set in a socket</button><a href="CubeWorkshop.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 38px; border-radius: 10px; border: 1px solid #B79CFF3d; color: #D4CCEE; text-decoration: none; font-size: 13px">Merge</a></span>
+</aside>
+</div>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', theatre: 'M4 10a8 8 0 0 1 16 0v4H4z M8 18h8 M12 14v4', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
+    const R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+    const C = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+    const GEM = { WOOD: ['/app/blob/0bf835a6fe4711e84744c6dff30ad445.webp', '/app/blob/7bd2b5a199435d95f625cfdc8549a551.webp', '/app/blob/a8813aa9e0f640d1b35bc918934e06dd.webp', '/app/blob/23c5baee3a174cd17d964a988ae955b2.webp', '/app/blob/b40193171ed523b045b1e3a23e838352.webp'], FIRE: ['/app/blob/040f6f3d084bbbe8c52acdff89393425.webp', '/app/blob/017c7d363b9d295f1921722443b2bcd8.webp', '/app/blob/4678a7ab4fca32b090cefb39857f750d.webp', '/app/blob/923eacf92712357cd35f7916a9cac1ed.webp', '/app/blob/9b8029e629ef3356400a068131ec79bf.webp'], EARTH: ['/app/blob/e4a06cd56a26870f02cefccf41513aff.webp', '/app/blob/1e0ff1921b0a2ea66b2203362e4a6087.webp', '/app/blob/b5586e22001ebd67575c72436fff2689.webp', '/app/blob/6b542cfb0b06bb3788ab2027a61a0fa6.webp', '/app/blob/296d53facdae6809edc47a048b8c0066.webp'], METAL: ['/app/blob/1f91fad5c1a48b47ae9043e5a37338ef.webp', '/app/blob/5b6a6b798bdb45550d657f96b77b9639.webp', '/app/blob/abd93cc82efc8b0a086f8d00dc1161fb.webp', '/app/blob/9059f03e3e4b7727123bc46fc282ea4f.webp', '/app/blob/774b2946c71b4802d8ac0bc4a97df6f4.webp'], WATER: ['/app/blob/6ba1e7551efafc330e2ccd723c25d18e.webp', '/app/blob/c4368c02c8483d64ccc10ed08e639351.webp', '/app/blob/8db013e2c394f8b3d3f5341839d6e3c5.webp', '/app/blob/99f09b876d6b331983d2737de2327abe.webp', '/app/blob/c33211db3bdfd2968dff249b5b4cfeaf.webp'] };
+    // the stones of the new set, by element and grade (1 Chipped … 5 Perfect)
+    const IMG = { topazF: GEM.EARTH[3], rubyF: GEM.FIRE[3], emeraldF: GEM.WOOD[3], sapphireN: GEM.WATER[2], moonN: GEM.METAL[2], earthP: GEM.EARTH[4], waterP: GEM.WATER[4], jadeC: GEM.WOOD[0], citrineW: GEM.EARTH[1], garnetN: GEM.FIRE[2] };
+    const TAB = 1;
+    const segs = (on, col, n) => Array.from({ length: n }, (_, i) => 'height: ' + (n === 5 ? 5 : 4) + 'px; border-radius: 1px; background: ' + (i < on ? col : col + '40') + ';' + (i < on ? ' box-shadow: 0 0 6px ' + col + '88;' : ''));
+    const SOCK = [['年 · TOP', 'Flawless Citrine', 'EARTH', IMG.topazF], ['月 · TOP', 'Flawless Ruby', 'FIRE', IMG.rubyF], ['日 · TOP', 'Flawless Topaz', 'EARTH', IMG.topazF], ['時 · TOP', 'Flawless Ruby', 'FIRE', IMG.rubyF], ['年 · BOTTOM', 'Normal Garnet', 'FIRE', IMG.garnetN], ['月 · BOTTOM', 'Flawless Emerald', 'WOOD', IMG.emeraldF], ['日 · BOTTOM', 'Normal Ruby', 'FIRE', IMG.garnetN, true], ['時 · BOTTOM', 'Empty', 'FIRE', null]];
+    const LOOP = ' 4.5s cubic-bezier(.3,1.3,.5,1) infinite';
+    let seed = 5; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    // every stone is one of a kind: its own number and its own roll
+    const INV = [
+      ['Flawless Ruby', 'FIRE', IMG.rubyF, 4, '05512', 'ATK +5'], ['Normal Garnet', 'FIRE', IMG.garnetN, 3, '09215', 'ATK +2'], ['Normal Garnet', 'FIRE', IMG.garnetN, 3, '09216', 'ATK +3'], ['Normal Garnet', 'FIRE', IMG.garnetN, 3, '11870', 'ATK +2'], ['Chipped Garnet', 'FIRE', IMG.garnetN, 1, '12044', 'ATK +1'],
+      ['Perfect Topaz', 'EARTH', IMG.earthP, 5, '00087', 'DEF +8', 'case'], ['Flawless Topaz', 'EARTH', IMG.topazF, 4, '06233', 'DEF +5'], ['Normal Topaz', 'EARTH', IMG.citrineW, 3, '01324', 'DEF +3'], ['Flawed Citrine', 'EARTH', IMG.citrineW, 2, '01377', 'DEF +2'], ['Chipped Citrine', 'EARTH', IMG.citrineW, 1, '13102', 'DEF +1'],
+      ['Flawless Emerald', 'WOOD', IMG.emeraldF, 4, '08106', 'HP +14%'], ['Normal Emerald', 'WOOD', IMG.emeraldF, 3, '08433', 'HP +9%'], ['Chipped Jade', 'WOOD', IMG.jadeC, 1, '08919', 'HP +4%'], ['Chipped Jade', 'WOOD', IMG.jadeC, 1, '08927', 'HP +6%'],
+      ['Normal Moonstone', 'METAL', IMG.moonN, 3, '04891', 'LUK +12%', 'leave'], ['Normal Moonstone', 'METAL', IMG.moonN, 3, '04902', 'LUK +10%'], ['Chipped Moonstone', 'METAL', IMG.moonN, 1, '10577', 'LUK +3%'],
+      ['Perfect Sapphire', 'WATER', IMG.waterP, 5, '00211', 'SPD +8', 'case'], ['Normal Sapphire', 'WATER', IMG.sapphireN, 3, '03810', 'SPD +6'], ['Normal Sapphire', 'WATER', IMG.sapphireN, 3, '03852', 'SPD +5']
+    ].map(([name, el, img, step, num, stat, tag], i) => ({ i, name, el, img: GEM[el][step - 1], step, num, stat, tag }));
+    const GRADE = ['', 'CHIPPED', 'FLAWED', 'NORMAL', 'FLAWLESS', 'PERFECT'];
+    const st = this.state || {}, FILTER = st.filter || 'All', SEL = st.sel ?? 1;
+    const shown = INV.filter(t => FILTER === 'All' || (FILTER === 'Display case' ? t.tag === 'case' : t.el === FILTER.toUpperCase()));
+    if (st.tidy) shown.sort((a, b) => b.step - a.step || a.name.localeCompare(b.name) || a.num.localeCompare(b.num));
+    const S = INV[SEL], statStyle = (el) => 'padding: 2px 8px; border-radius: 6px; background: ' + C[el] + '1f; border: 1px solid ' + C[el] + '66; color: ' + C[el] + '; font-family: JetBrains Mono, monospace; font-weight: 700; font-size: 12.5px;';
+    const twins = INV.filter(t => t.name === S.name && t.i !== S.i);
+    return {
+      rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === 1 ? '#EE86E2' : '#A097C4') + '; background: ' + (i === 1 ? '#E54BD31a' : 'transparent') + ';' + (i === 1 ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
+      tabs: [['Chart', 'CardChart.dc.html'], ['Inventory', 'Pro.dc.html'], ['Stadium', 'CardDuel.dc.html'], ['Workshop', 'CubeWorkshop.dc.html']].map(([label, href], i) => ({ label, href, style: 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; text-decoration: none; font-size: 14px; border: 1px solid ' + (i === TAB ? '#E54BD3' : '#B79CFF3d') + '; background: ' + (i === TAB ? '#E54BD31f' : '#15102F') + '; color: ' + (i === TAB ? '#F4B5EE' : '#D4CCEE') + ';' + (i === TAB ? ' font-weight: 600;' : '') })),
+      socksMini: SOCK.map(([w, n, el, img, demo], i) => ({ img: img || '', name: n, imgStyle: img ? 'width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 6px ' + C[el] + '88);' + (demo ? ' animation: miniPop' + LOOP + ';' : '') : 'display: none;', style: 'position: relative; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, ' + C[el] + '30, #0D0A1F 70%); border: 1px ' + (img && !demo ? 'solid ' + C[el] + '66' : 'dashed ' + C[el] + '66') + ';', dot: img && !demo ? 'position: absolute; right: 3px; top: 3px; width: 6px; height: 6px; border-radius: 50%; background: #FFC93C; animation: dotRun 2.4s ease-in-out ' + (i * 0.3).toFixed(1) + 's infinite;' : 'display: none;' })),
+      stats: [['HEALTH', 'WOOD', '137', '+18', 7], ['ATTACK', 'FIRE', '40', '+9', 6], ['DEFENSE', 'EARTH', '16', '+4', 5], ['SPEED', 'WATER', '6', '', 2], ['LUCK', 'METAL', '5%', '', 1]].map(([k, el, v, add, on], r) => ({ k, kc: C[el], ac: C[el] + 'a6', v, add,
+        numStyle: '--c: ' + C[el] + '; margin-left: auto; font-family: JetBrains Mono, monospace; font-weight: 700; font-size: 18px; color: ' + C[el] + '; text-shadow: 0 0 12px ' + C[el] + '66;' + (k === 'LUCK' ? ' animation: numBump' + LOOP + ';' : ''),
+        fx: k === 'LUCK' ? 'position: absolute; right: 0; top: -16px; font-family: JetBrains Mono, monospace; font-weight: 800; font-size: 12px; color: #FFFFFF; text-shadow: 0 0 8px ' + C[el] + ', 0 0 16px ' + C[el] + '; animation: fxUp 4.5s ease-out infinite;' : 'display: none;', fxText: '+12%',
+        segs: segs(on, C[el], 10).map((s, i) => s + ' transform-origin: left; animation: segIn .4s cubic-bezier(.2,.8,.2,1) ' + (0.3 + r * 0.12 + i * 0.04).toFixed(2) + 's both' + (k === 'LUCK' && i === 1 ? ', segFlash 4.5s ease-out 0s infinite; --c: ' + C[el] : '') + ';') })),
+      socks: SOCK.map(([where, name, el, img, demo]) => ({
+        where, name: img ? name : 'Empty · born ' + el.charAt(0) + el.slice(1).toLowerCase(), img: img || '', tagText: img ? '● BORN SEAT · ' + el : 'TAP TO FILL',
+        tag: 'font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; color: ' + (img ? '#FFC93C' : C[el]) + ';' + (img ? ' text-shadow: 0 0 8px #FFC93C66;' : ''),
+        txt: 'display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0;' + (demo ? ' animation: textIn 4.5s ease-out infinite;' : ''),
+        tile: 'position: relative; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: ' + (img ? 'radial-gradient(circle at 12% 50%, ' + C[el] + '14, #0D0A1F 55%)' : '#0D0A1F') + '; border: 1px ' + (img && !demo ? 'solid #B79CFF29' : 'dashed ' + C[el] + '66') + '; min-width: 0; font-family: Inter, sans-serif; text-align: left; cursor: pointer;' + (demo ? ' animation: tileLand 4.5s ease-out infinite;' : ''),
+        imgWrap: 'position: relative; flex: none; width: 52px; height: 52px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, ' + C[el] + '33, #0D0A1F 70%); box-shadow: inset 0 0 0 1px ' + (img ? C[el] + '55' : '#B79CFF3d') + ';',
+        ring: demo ? 'position: absolute; inset: -6px; border-radius: 14px; border: 2px solid ' + C[el] + '; box-shadow: 0 0 20px ' + C[el] + '; animation: landRing 4.5s ease-out infinite;' : 'display: none;',
+        imgStyle: img ? 'position: relative; z-index: 2; width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 8px ' + C[el] + '88);' + (demo ? ' animation: flyIn' + LOOP + ';' : '') : 'display: none;',
+        fx: demo ? 'position: absolute; right: 10px; top: 8px; padding: 2px 6px; border-radius: 5px; background: ' + C[el] + '; color: #100C24; font-family: JetBrains Mono, monospace; font-weight: 800; font-size: 11px; box-shadow: 0 0 14px ' + C[el] + '; animation: fxUp 4.5s ease-out infinite;' : 'display: none;', fxText: '+12% LUCK'
+      })),
+      chips: [['All', 20, '#E54BD3'], ['Wood', 4, C.WOOD], ['Fire', 5, C.FIRE], ['Earth', 5, C.EARTH], ['Metal', 3, C.METAL], ['Water', 3, C.WATER], ['Display case', 2, '#D4CCEE']].map(([label, n, col]) => { const on = label === FILTER; return { label, n: String(n), pick: () => this.setState({ filter: label }), style: 'min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid ' + (on ? col : '#B79CFF3d') + '; background: ' + (on ? col + '1f' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#D4CCEE') + '; font-size: 13px; cursor: pointer;', nStyle: 'margin-left: 4px; color: ' + (on ? '#FFFFFF' : '#A097C4') + '; font-family: JetBrains Mono, monospace; font-size: 12px;' }; }),
+      tidy: () => this.setState({ tidy: !st.tidy }),
+      tidyLabel: st.tidy ? 'Sorted by grade ✓' : 'Tidy up',
+      tidyStyle: 'min-height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid ' + (st.tidy ? '#E54BD3' : '#B79CFF3d') + '; background: ' + (st.tidy ? '#E54BD31f' : 'transparent') + '; color: #D4CCEE; font-size: 12px; cursor: pointer;',
+      sel: {
+        name: S.name, img: S.img, num: S.num, stat: S.stat, grade: GRADE[S.step], hasTwins: twins.length > 0,
+        twins: twins.map(t => ({ num: t.num, stat: t.stat, statStyle: 'color: ' + C[t.el] + ';', pick: () => this.setState({ sel: t.i }) })),
+        panel: '--c: ' + C[S.el] + '; position: sticky; top: 16px; display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 14px; border: 1px solid ' + C[S.el] + '55; background: radial-gradient(circle at 50% 0%, ' + C[S.el] + '1c, #0E0A21 55%); box-shadow: 0 0 24px ' + C[S.el] + '22;',
+        art: 'position: relative; aspect-ratio: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(circle at 50% 45%, ' + C[S.el] + '44, #08060D 70%); border: 1px solid ' + C[S.el] + '44;',
+        edge: S.step === 5 ? '' : 'display: none;',
+        imgStyle: 'width: 72%; height: 72%; object-fit: contain; filter: drop-shadow(0 8px 20px ' + C[S.el] + '99); animation: cfloat 4s ease-in-out infinite;',
+        gradeStyle: 'font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: ' + C[S.el] + ';',
+        segs: segs(S.step, C[S.el], 5),
+        statStyle: statStyle(S.el),
+        btn: 'flex: 1.4; min-height: 38px; border-radius: 10px; border: 1px solid ' + C[S.el] + '; background: ' + C[S.el] + '26; color: #FFFFFF; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; box-shadow: 0 0 14px ' + C[S.el] + '33;'
+      },
+      inv: shown.map((t) => {
+        const on = t.i === SEL, col = C[t.el];
+        return {
+          img: t.img, serial: '#' + t.num, label: t.name + ' number ' + t.num,
+          pick: () => this.setState({ sel: t.i }),
+          slot: '--c: ' + col + '; position: relative; aspect-ratio: 1; padding: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; background: radial-gradient(circle at 50% 40%, ' + col + (t.step >= 4 ? '3a' : '22') + ', #08060D 72%); border: 1px solid ' + (on ? col : t.step === 5 ? col + '55' : '#B79CFF29') + ';' + (on ? ' box-shadow: 0 0 0 1px ' + col + ', 0 0 22px ' + col + '55;' : t.step === 5 ? ' box-shadow: 0 0 16px ' + col + '33;' : '') + (t.tag === 'leave' ? ' animation: leave 4.5s ease-out infinite;' : ''),
+          edge: t.step === 5 ? '' : 'display: none;',
+          sparks: t.step >= 4 ? Array.from({ length: 2 }, () => { const z = 3 + Math.round(rnd() * 2); return 'left: ' + (18 + rnd() * 64).toFixed(0) + '%; top: ' + (12 + rnd() * 50).toFixed(0) + '%; width: ' + z + 'px; height: ' + z + 'px; box-shadow: 0 0 10px ' + col + ', 0 0 4px #fff; animation-delay: ' + (rnd() * 2.4).toFixed(2) + 's;'; }) : [],
+          imgStyle: 'position: relative; z-index: 2; width: ' + [0, 88, 70, 51, 50, 60][t.step] + '%; height: ' + [0, 88, 70, 51, 50, 60][t.step] + '%; margin-bottom: 12%; object-fit: contain; filter: drop-shadow(0 3px 6px #0008);' + (t.step === 5 ? ' animation: cfloat 4s ease-in-out infinite;' : ''),
+          badge: t.tag === 'case' ? 'position: absolute; left: 6px; top: 6px; z-index: 3; padding: 2px 5px; border-radius: 5px; background: ' + col + '; color: #100C24; font-size: 8.5px; font-weight: 800; letter-spacing: 0.06em;' : 'display: none;',
+          segs: segs(t.step, col, 5).map(x => x.replace('height: 5px', 'height: 3px'))
+        };
+      })
+    };
+  }
+}
+
+window.__dcStart(Component);
+</script></body></html>

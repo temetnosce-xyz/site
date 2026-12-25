@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Level up · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100C24}
+a{color:#EE86E2}a:hover{color:#F4B5EE}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glowP{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+button:focus-visible{outline:2px solid #F4B5EE;outline-offset:2px}
+</style>
+</head><body><template id="dc-tpl">
+
+<main style="box-sizing: border-box; min-height: 100vh; padding: 48px 48px 64px; font-family: Inter, sans-serif; color: #F7F3FF; background: radial-gradient(ellipse at 25% 30%, #3A1A6E, transparent 55%), #100C24">
+<div style="max-width: 1344px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<section aria-label="Level up" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding-top: 24px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #EE86E2">LEVEL UP</span>
+<div style="display: flex; align-items: baseline; gap: 14px; animation: pop .6s ease-out both"><span style="font-size: 40px; font-weight: 700; color: #8E86B0">15</span><span style="font-size: 26px; color: #EE86E2">→</span><span style="font-size: 72px; font-weight: 700; color: #FFC93C; text-shadow: 0 0 28px #FFC93C66">16</span></div>
+<div style="position: relative; width: 260px; height: 260px">
+<span aria-hidden="true" style="position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(circle, #FFC93C40, transparent 62%); animation: glowP 3s ease-in-out infinite"></span>
+<img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="Juno89" style="position: relative; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 14px #A47CFF); animation: cfloat 5s ease-in-out infinite">
+</div>
+<span style="font-weight: 700; font-size: 22px; color: #FFC93C">Juno89</span>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 17px; color: #D7C2FF">γνῶθι σεαυτόν</span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border-radius: 12px; border: 1px solid #2BF5A655; background: #2BF5A60f; font-size: 13.5px; color: #D4CCEE; text-align: center">Every level: <b style="color: #2BF5A6">+10 Health</b> on its own</div>
+</section>
+
+<section aria-label="Spend your points" style="flex: 2 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 20px; border: 1px solid #B79CFF33; background: linear-gradient(180deg, #1E1542, #120E2C)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-size: 26px; font-weight: 700">Grow your nature</h1><span style="font-size: 14px; color: #A097C4">Your chart decides how much each point gives.</span></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #F4B5EE; padding: 8px 14px; border-radius: 10px; border: 1px solid #E54BD366; background: #E54BD31a">{{leftLabel}}</span>
+</div>
+
+<div role="list" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div role="listitem" style="{{r.box}}">
+<div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+<span style="display: flex; align-items: baseline; gap: 10px"><span style="font-weight: 700; font-size: 16px">{{r.stat}}</span><span style="{{r.elStyle}}">{{r.el}}</span></span>
+<span style="font-size: 12.5px; color: {{r.noteColor}}">{{r.note}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 3px">
+<span style="{{r.gainStyle}}">{{r.gainLabel}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .08em; color: #8E86B0">PER POINT</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: flex-end; gap: 10px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #D4CCEE; min-width: 120px; text-align: right">{{r.valueLabel}}</span>
+<button type="button" aria-label="{{r.minusLabel}}" onClick="{{r.minus}}" style="{{r.minusStyle}}">−</button>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; width: 18px; text-align: center">{{r.n}}</span>
+<button type="button" aria-label="{{r.plusLabel}}" onClick="{{r.plus}}" style="{{r.plusStyle}}">+</button>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
+<span style="font-size: 13px; color: #A097C4">Speed is not in your chart. A Water relic makes up for it.</span>
+<button type="button" style="{{confirmStyle}}">Confirm</button>
+</div>
+</section>
+
+<section aria-label="How growth works" style="flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
+<div style="padding: 18px 20px; border-radius: 14px; border: 1px solid #B79CFF2e; background: #140F2E; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #FF6B6B">MORE SEATS, MORE GROWTH</span><span style="font-size: 14px; line-height: 1.55; color: #D4CCEE">Each stat grows by how many of your eight seats share its element: 0 seats ×2, 1 seat ×4, 2–3 seats ×6, 4 or more ×7. Health counts four times that, Luck a tenth, in %.</span></div>
+<div style="padding: 18px 20px; border-radius: 14px; border: 1px solid #B79CFF2e; background: #140F2E; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #FFC93C">YOUR DAY ADDS ONE</span><span style="font-size: 14px; line-height: 1.55; color: #D4CCEE">Your day element is you, so its stat gets one step more. Juno89 is Earth, so Defense grows +5, not +4.</span></div>
+<div style="padding: 18px 20px; border-radius: 14px; border: 1px solid #B79CFF2e; background: #140F2E; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #3D8BFF">FILL THE GAP WITH ITEMS</span><span style="font-size: 14px; line-height: 1.55; color: #D4CCEE">Points in a weak stat still count, just less. Relics are the better way to cover what your chart lacks.</span></div>
+</section>
+
+</div>
+</main>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const s = Object.assign({ a: { atk: 0, def: 0, hp: 0, luck: 0, spd: 0 } }, this.state);
+    const TOTAL = 3;
+    const used = s.a.atk + s.a.def + s.a.hp + s.a.luck + s.a.spd;
+    const left = TOTAL - used;
+    const C = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+    const R = [
+      { k: 'atk', stat: 'Attack', el: 'FIRE', base: 40, per: 7, unit: '', note: 'Your nature · 5 of 8 seats', tier: 'top' },
+      { k: 'def', stat: 'Defense', el: 'EARTH', base: 16, per: 5, unit: '', note: 'Your day · 1 seat + day', tier: 'good' },
+      { k: 'hp', stat: 'Health', el: 'WOOD', base: 137 + 10, per: 16, unit: '', note: '1 seat · includes +10 from the level', tier: 'mid' },
+      { k: 'luck', stat: 'Luck', el: 'METAL', base: 5, per: 0.4, unit: '%', note: '1 seat', tier: 'mid' },
+      { k: 'spd', stat: 'Speed', el: 'WATER', base: 6, per: 2, unit: '', note: 'Not in your chart', tier: 'low' }
+    ];
+    const set = (k, d) => { const n = Math.max(0, s.a[k] + d); if (d > 0 && left <= 0) return; this.setState({ a: Object.assign({}, s.a, { [k]: n }) }); };
+    const fmt = (v, u) => (u === '%' ? v.toFixed(1) : String(Math.round(v))) + u;
+    const btn = (on) => 'width: 40px; height: 40px; border-radius: 10px; font: inherit; font-size: 20px; line-height: 1; cursor: ' + (on ? 'pointer' : 'not-allowed') + '; border: 1px solid ' + (on ? '#B79CFF66' : '#B79CFF26') + '; background: ' + (on ? '#221A47' : '#15102F') + '; color: ' + (on ? '#F7F3FF' : '#5E5680') + ';';
+    return {
+      leftLabel: left + ' of ' + TOTAL + ' points left',
+      confirmStyle: 'min-height: 48px; padding: 0 28px; border-radius: 12px; border: 0; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #EE86E2, #E54BD3); box-shadow: 0 0 22px #E54BD355;' + (left > 0 ? ' opacity: .55;' : ''),
+      rows: R.map((r) => {
+        const col = C[r.el], n = s.a[r.k], nv = r.base + n * r.per;
+        const top = r.tier === 'top';
+        return {
+          stat: r.stat, el: r.el, note: r.note, n: String(n),
+          noteColor: r.tier === 'low' ? '#7FB2FF' : '#A097C4',
+          elStyle: 'font-family: JetBrains Mono, monospace; font-size: 11px; letter-spacing: .1em; color: ' + col + ';',
+          box: 'display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 14px; border: 1px solid ' + (top ? col + '88' : '#B79CFF26') + '; background: ' + (top ? 'radial-gradient(ellipse at 0% 50%, ' + col + '22, transparent 60%), #15102F' : '#15102F') + ';' + (top ? ' box-shadow: 0 0 22px ' + col + '22;' : ''),
+          gainLabel: '+' + (r.unit === '%' ? r.per.toFixed(1) : r.per) + r.unit,
+          gainStyle: 'font-family: JetBrains Mono, monospace; font-weight: 700; font-size: ' + (top ? 28 : r.tier === 'low' ? 18 : 22) + 'px; color: ' + col + ';' + (top ? ' text-shadow: 0 0 14px ' + col + '88;' : '') + (r.tier === 'low' ? ' opacity: .7;' : ''),
+          valueLabel: n ? fmt(r.base, r.unit) + ' → ' + fmt(nv, r.unit) : fmt(r.base, r.unit),
+          minus: () => set(r.k, -1), plus: () => set(r.k, 1),
+          minusLabel: 'Remove a point from ' + r.stat, plusLabel: 'Add a point to ' + r.stat,
+          minusStyle: btn(n > 0), plusStyle: btn(left > 0)
+        };
+      })
+    };
+  }
+}
+
+window.__dcStart(Component);
+</script></body></html>

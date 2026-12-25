@@ -1,0 +1,170 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temet · Home · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100C24}
+a{color:#EE86E2}a:hover{color:#F4B5EE}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rain{0%{background-position:0% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes wipe{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@keyframes spinA{to{--a:360deg}}
+@keyframes sweep{0%,70%{transform:translateX(-150%) skewX(-20deg)}100%{transform:translateX(450%) skewX(-20deg)}}
+@keyframes odo{from{transform:translateY(0)}to{transform:translateY(var(--y))}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes floatUp{0%,10%{opacity:0;transform:translateY(6px)}20%{opacity:1;transform:translateY(0)}70%{opacity:1;transform:translateY(-14px)}85%,100%{opacity:0;transform:translateY(-20px)}}
+@keyframes twinkle{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1)}}
+@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes barPulse{0%,100%{box-shadow:0 0 6px #E54BD3}50%{box-shadow:0 0 18px #E54BD3,0 0 30px #E54BD388}}
+@keyframes tapeIn{0%{opacity:0;transform:translateY(-12px)}100%{opacity:1;transform:none}}
+@keyframes tapeNew{0%,6%{background:#2FE6FF33}40%,100%{background:transparent}}
+@keyframes notePulse{0%,100%{box-shadow:0 0 0 currentColor}50%{box-shadow:0 0 12px currentColor}}
+.wipe{position:absolute;inset:0;z-index:60;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#E54BD330 44%,#FFFFFF30 50%,#2FE6FF30 56%,transparent 70%);animation:wipe 1.2s cubic-bezier(.6,0,.2,1) both}
+button,a{transition:transform .12s ease,box-shadow .25s ease,filter .25s ease,background .25s ease}
+button:hover,a:hover{filter:brightness(1.2)}
+button:active,a:active{transform:scale(.96)}
+.odo{display:inline-flex;align-items:flex-end}
+.dg{display:inline-flex;height:1.25em;line-height:1.25em;overflow:hidden}
+.dg>span>span{height:1.25em;display:block}
+.shine{position:absolute;top:0;bottom:0;left:0;width:24%;background:linear-gradient(90deg,transparent,#FFFFFF1f,transparent);animation:sweep 6s ease-in-out infinite;pointer-events:none;z-index:3}
+.spark{position:absolute;border-radius:50%;background:#fff;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+.place:hover{border-color:var(--c)!important;background:radial-gradient(circle at 15% 50%,color-mix(in srgb,var(--c) 18%,#000),#000 70%)!important;box-shadow:0 0 0 1px var(--c),0 0 24px color-mix(in srgb,var(--c) 40%,transparent);transform:translateY(-2px);filter:none}
+</style>
+</head><body><template id="dc-tpl">
+
+<div style="position: relative; overflow: hidden; min-height: 1100px; background: linear-gradient(180deg, #100C24b8, #100C24e6 45%, #100C24f7 80%), url(/app/blob/f73a53269facba6d255d5d1af5996d42.jpg) center top / 100% auto no-repeat, #100C24; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px; display: flex">
+<span class="wipe" aria-hidden="true"></span>
+
+<nav aria-label="Main" style="flex: none; width: 72px; box-sizing: border-box; border-right: 1px solid #B79CFF1f; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
+<a href="#" data-go="{{r.go}}" aria-label="{{r.label}}" title="{{r.label}}" style="{{r.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></a>
+</sc-for>
+</nav>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></span>
+<label style="flex: 1 1 280px; max-width: 520px; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #B79CFF3d; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #A097C4"><input type="text" placeholder="Search a card, stone or player" aria-label="Search" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></label>
+<span style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #D4CCEE"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2FE6FF; box-shadow: 0 0 8px #2FE6FF; animation: pulse 2s ease-in-out infinite" aria-hidden="true"></span>live</span>
+<span style="position: relative; display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 13px"><span class="odo"><sc-for list="{{odoX}}" as="d" hint-placeholder-count="5"><span class="dg"><span style="{{d.s}}"><sc-for list="{{d.st}}" as="c" hint-placeholder-count="20"><span>{{c}}</span></sc-for></span></span></sc-for></span> <span style="color: #A097C4">AETHER</span><span style="position: absolute; right: 8px; top: -14px; font-size: 11px; font-weight: 700; color: #2FE6FF; text-shadow: 0 0 8px #2FE6FF; animation: floatUp 4s ease-out infinite">+212</span></span>
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-size: 13px">Juno89 <span style="font-family: 'JetBrains Mono', monospace; color: #A097C4">Lv 15</span></span>
+<a href="#" style="display: flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 10px; background: linear-gradient(135deg, #E54BD3, #8B5CFF); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 0 16px #E54BD355">Fight now →</a>
+</span>
+</header>
+
+<main style="display: flex; flex-direction: column; gap: 20px; padding: 24px; max-width: 1368px; box-sizing: border-box; width: 100%">
+
+<section aria-label="Today" style="position: relative; border-radius: 16px; border: 1.5px solid #E54BD3; box-shadow: 0 0 22px #E54BD333, inset 0 0 40px #E54BD30d; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 280px">
+<span style="position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, #FF3D8B, #FFC93C, #2BF5A6, #3D8BFF, #8B5CFF, #E54BD3, #FF3D8B); background-size: 200% 100%; animation: rain 8s linear infinite" aria-hidden="true"></span>
+<span class="shine" aria-hidden="true"></span>
+<div style="padding: 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #EE86E2">TODAY · <span style="color: #FF3B3B; text-shadow: 0 0 10px #FF3B3B88">A FIRE DAY</span> · THU 19 NOV</span>
+<h1 style="margin: 0; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em">Good evening, Juno89.</h1>
+<p style="margin: 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: #D4CCEE">A Fire day sits on your Topaz. Push one thing through today instead of polishing three. Your card fought 3 duels while you were away.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
+<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #FF3B3B; background: linear-gradient(110deg, #FF3B3B1f 35%, #FF3B3B66 50%, #FF3B3B1f 65%); background-size: 250% 100%; animation: shimmer 2.8s linear infinite; box-shadow: 0 0 16px #FF3B3B44; color: #FFFFFF; font-weight: 600; font-size: 13.5px; cursor: pointer">Claim today's stone · Chipped Garnet</button>
+<a href="#" style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #B79CFF3d; color: #D4CCEE; text-decoration: none; font-size: 13.5px">Read today →</a>
+</div>
+</div>
+<div style="position: relative; border-left: 1px solid #B79CFF29; background: radial-gradient(ellipse at 50% 58%, #2E1259 0%, #0D0A1F 72%); display: flex; align-items: center; justify-content: center; min-height: 240px">
+<span style="position: absolute; width: 230px; height: 230px; border-radius: 50%; background: conic-gradient(from 0deg, #E54BD333, transparent 25%, #2FE6FF33 50%, transparent 75%, #E54BD333); filter: blur(18px); animation: spinA 8s linear infinite" aria-hidden="true"></span>
+<img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="Your character" style="position: relative; width: 210px; height: 210px; object-fit: contain;  animation: cfloat 5s ease-in-out infinite; filter: drop-shadow(0 0 10px #A47CFF) drop-shadow(0 0 3px #D8C4FFaa)">
+<sc-for list="{{heroSparks}}" as="sp" hint-placeholder-count="8"><span class="spark" style="{{sp}}" aria-hidden="true"></span></sc-for>
+<span style="position: absolute; bottom: 10px; font-family: 'EB Garamond', serif; font-style: italic; font-size: 13px; color: #B9AEDB">γνῶθι σεαυτόν</span>
+</div>
+</section>
+
+<section aria-label="Nosce today" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Nosce today</span><span style="font-size: 12.5px; color: #A097C4">all players · since 00:00 KST</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 18px 20px; align-items: flex-end">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12.5px; color: #A097C4">{{m.k}}</span><span style="padding: 9px 14px; border-radius: 8px; border: 1px solid #B79CFF3d; background: #0D0A1Fcc; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 22px; box-shadow: inset 0 -2px 0 #E54BD355"><span class="odo"><sc-for list="{{m.v}}" as="d" hint-placeholder-count="6"><span class="dg"><span style="{{d.s}}"><sc-for list="{{d.st}}" as="c" hint-placeholder-count="20"><span>{{c}}</span></sc-for></span></span></sc-for></span></span></div>
+</sc-for>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 8px; min-width: 0"><span style="font-size: 12.5px; color: #A097C4">duels per hour</span><span style="display: flex; align-items: flex-end; gap: 3px; height: 54px; padding: 6px 8px; border-radius: 8px; border: 1px solid #B79CFF3d; background: #0D0A1Fcc"><sc-for list="{{bars}}" as="b" hint-placeholder-count="24"><span style="{{b}}"></span></sc-for></span></div>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 20px; align-items: start">
+
+<section aria-label="The map" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">The map</span><span style="font-size: 12.5px; color: #A097C4">8 places · you are at the town gate</span></div>
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 18px 20px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="{{g.labStyle}}">{{g.label}}</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{g.places}}" as="p" hint-placeholder-count="3">
+<a href="#" data-go="{{p.go}}" class="place" style="{{p.aStyle}}">
+<span style="{{p.icon}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg></span>
+<span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1"><span style="font-weight: 600; font-size: 14px">{{p.name}}</span><span style="font-size: 12px; color: #A097C4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.sub}}</span></span>
+<span style="{{p.noteStyle}}">{{p.note}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<section aria-label="While you were away" style="border-radius: 16px; border: 1px solid #2FE6FF55; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 18px #2FE6FF14">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">While you were away</span><span style="font-size: 12.5px; color: #A097C4">8h 12m</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #B79CFF29">
+<sc-for list="{{away}}" as="w" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)"><span style="font-size: 12px; color: #A097C4">{{w.k}}</span><span style="{{w.vStyle}}"><span class="odo"><sc-for list="{{w.v}}" as="d" hint-placeholder-count="5"><span class="dg"><span style="{{d.s}}"><sc-for list="{{d.st}}" as="c" hint-placeholder-count="20"><span>{{c}}</span></sc-for></span></span></sc-for></span></span></div></sc-for>
+</div>
+<div style="padding: 12px 18px; font-size: 12.5px; line-height: 1.55; color: #D4CCEE">Found <span style="font-family: 'JetBrains Mono', monospace; color: #FFC93C">#08134</span> Chipped Topaz · auto hunt 3h 40m left</div>
+</section>
+
+<section aria-label="Live tape" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Live tape</span><span style="font-size: 12.5px; color: #A097C4">every duel and find</span></div>
+<table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
+<tbody>
+<sc-for list="{{tape}}" as="t" hint-placeholder-count="7">
+<tr style="{{t.row}}"><td style="padding: 9px 18px; font-family: 'JetBrains Mono', monospace; color: #A097C4; width: 34px">{{t.age}}</td><td style="padding: 9px 6px; font-family: 'JetBrains Mono', monospace">{{t.who}}</td><td style="padding: 9px 6px"><span style="{{t.tagStyle}}">{{t.tag}}</span></td><td style="padding: 9px 18px; text-align: right; font-family: 'JetBrains Mono', monospace; color: #D4CCEE">{{t.what}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+</div>
+
+</div>
+</main>
+</div>
+</div>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', theatre: 'M4 10a8 8 0 0 1 16 0v4H4z M8 18h8 M12 14v4', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2', cube: 'M4 7l8-4 8 4-8 4z M4 7v10l8 4 8-4V7', spring: 'M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z', stones: 'M7 3h10l4 6-9 12L3 9z M3 9h18', sun: 'M12 4V2 M12 22v-2 M4 12H2 M22 12h-2 M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z' };
+    const R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+    const active = 0;
+    const PINK = '#E54BD3', VIO = '#8B5CFF', CY = '#2FE6FF', GOLD = '#FFC93C';
+    const G = [
+      ['YOU', VIO, [['Omphalos', 'Your chart · the reading', 'reading', ''], ['Temple of Apollo', 'Today · a Fire day', 'sun', 'NEW']]],
+      ['STONES', GOLD, [['Inventory', 'Your stones · 20 / 20', 'stones', 'FULL'], ['Alchemist’s Workshop', 'The cube', 'cube', ''], ['Castalian Spring', 'Lucky draw', 'spring', '1 FREE']]],
+      ['PLAY', PINK, [['Gymnasium', 'The Mist · souls to wake', 'gym', 'ON'], ['Stadium', 'Card duels · 7 / 10 today', 'stadium', '3 NEW']]],
+      ['MARKET', CY, [['Agora', 'Pets, stones, time savers', 'shop', 'NEW']]]
+    ];
+    const hours = [12, 18, 9, 6, 4, 3, 5, 9, 14, 22, 31, 38, 44, 41, 36, 40, 52, 61, 70, 82, 76, 68, 58, 47];
+    const odo = (str, base) => String(str).split('').map((ch, i) => /\d/.test(ch) ? { st: '01234567890123456789'.split(''), s: 'display: flex; flex-direction: column; --y: calc(-1.25em * ' + (+ch + 10) + '); animation: odo 1.9s cubic-bezier(.15,.85,.25,1) ' + (base + i * 0.07).toFixed(2) + 's both;' } : { st: [ch === ' ' ? ' ' : ch], s: 'display: flex; flex-direction: column;' });
+    let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    return {
+      odoX: odo('1,240', 0.4),
+      heroSparks: Array.from({ length: 8 }, (_, i) => { const s = 3 + Math.round(rnd() * 4), c = ['#E54BD3', '#2FE6FF', '#FFC93C', '#FFFFFF'][i % 4]; return 'left: ' + (12 + rnd() * 76).toFixed(0) + '%; top: ' + (10 + rnd() * 70).toFixed(0) + '%; width: ' + s + 'px; height: ' + s + 'px; background: ' + c + '; box-shadow: 0 0 10px ' + c + '; animation-delay: ' + (rnd() * 2.4).toFixed(2) + 's;'; }),
+      rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === active ? '#EE86E2' : '#A097C4') + '; background: ' + (i === active ? '#E54BD31a' : 'transparent') + ';' + (i === active ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
+      metrics: [['cards made', '12,408'], ['wallets today', '1,932'], ['duels today', '8,415'], ['AETHER earned', '214.3k']].map(([k, v], i) => ({ k, v: odo(v, 0.3 + i * 0.15) })),
+      bars: hours.map((h, i) => 'flex: 1; height: ' + Math.round(h / 82 * 100) + '%; border-radius: 2px 2px 0 0; transform-origin: bottom; background: ' + (i === hours.length - 5 ? 'linear-gradient(180deg, #F4B5EE, ' + PINK + ')' : 'linear-gradient(180deg, #B9A2FF, #8B5CFF55)') + '; animation: growY .9s cubic-bezier(.2,.8,.2,1) ' + (0.4 + i * 0.03).toFixed(2) + 's both' + (i === hours.length - 5 ? ', barPulse 1.6s ease-in-out 1.5s infinite' : '') + ';'),
+      groups: G.map(([label, col, ps]) => ({ label, labStyle: 'font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: ' + col + '; text-shadow: 0 0 10px ' + col + '88;', places: ps.map(([name, sub, ic, note]) => ({ name, sub, go: 'p:' + ic, d: ICON[ic], note,
+        aStyle: '--c: ' + col + '; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid #B79CFF29; background: #0D0A1Fcc; text-decoration: none; color: #F7F3FF; min-width: 0;',
+        icon: 'flex: none; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: ' + col + '; background: radial-gradient(circle at 35% 30%, ' + col + '44, ' + col + '11); box-shadow: inset 0 0 0 1px ' + col + '55, 0 0 12px ' + col + '22;',
+        noteStyle: note ? 'flex: none; padding: 3px 7px; border-radius: 6px; border: 1px solid ' + col + '88; background: ' + col + '14; color: ' + col + '; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 600;' + (/NEW|FREE/.test(note) ? ' animation: notePulse 1.8s ease-in-out infinite;' : '') : 'display: none;' })) })),
+      away: [['Sleepers caught', '212', '#F7F3FF'], ['AETHER', '+212', CY], ['level', '14 → 15', GOLD], ['duels', '2 W · 1 L', '#F7F3FF']].map(([k, v, c], i) => ({ k, v: odo(v, 0.8 + i * 0.12), vStyle: 'font-family: JetBrains Mono, monospace; font-weight: 600; font-size: 20px; color: ' + c + ';' + (c !== '#F7F3FF' ? ' text-shadow: 0 0 12px ' + c + '77;' : '') })),
+      tape: [['8s', 'Mira8779', 'WIN', '+100 vs Kael3301'], ['14s', 'Sora512', 'FOUND', 'Flawless Sapphire'], ['21s', 'Rin2207', 'WIN', '+50 vs Tae9031'], ['33s', 'Hana118', 'MERGE', 'Normal → Flawless'], ['47s', 'Kael3301', 'LOSS', '−100 vs Mira8779'], ['1m', 'Tae9031', 'FOUND', 'Chipped Ruby'], ['1m', 'Juno89', 'WIN', '+100 vs Sora512']].map(([age, who, tag, what], i) => ({ age, who, tag, what, row: 'border-top: 1px solid #B79CFF17; animation: tapeIn .5s cubic-bezier(.2,.8,.2,1) ' + (0.6 + i * 0.09).toFixed(2) + 's both' + (i === 0 ? ', tapeNew 4s ease-out 1.2s infinite' : '') + ';', tagStyle: 'padding: 2px 7px; border-radius: 5px; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 600; border: 1px solid ' + (tag === 'WIN' ? CY : tag === 'LOSS' ? '#C7B8D9' : tag === 'FOUND' ? GOLD : VIO) + '; color: ' + (tag === 'WIN' ? CY : tag === 'LOSS' ? '#EE86E2' : tag === 'FOUND' ? GOLD : '#B9A2FF') + ';' }))
+    };
+  }
+}
+
+window.__dcStart(Component);
+</script></body></html>

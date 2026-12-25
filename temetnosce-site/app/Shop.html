@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Temet · Shop · Temet Nosce (prototype)</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/temet_earth_v2.png"><style>html,body{margin:0;background:#0B0820}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;family=EB+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#100C24}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinA{to{--a:360deg}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wipe{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes cfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:none}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-34px) scale(1.1)}}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.22)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}}
+@keyframes slotOn{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes soon{0%,100%{box-shadow:0 0 0 #8B5CFF00}50%{box-shadow:0 0 16px #8B5CFF}}
+@keyframes tick{to{transform:rotate(360deg)}}
+@keyframes confetti{0%{opacity:0;transform:translateY(-20px) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translateY(120px) rotate(540deg)}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-12px) rotate(-8deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-12px) rotate(8deg)}}
+@keyframes trail{0%,100%{opacity:.7;transform:rotate(-14deg) scaleX(1)}50%{opacity:1;transform:rotate(-14deg) scaleX(1.08)}}
+@keyframes twinkle{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes bubble{0%,100%{transform:scale(1) rotate(6deg)}50%{transform:scale(1.12) rotate(6deg)}}
+.wipe{position:absolute;inset:0;z-index:60;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#E54BD330 44%,#FFFFFF30 50%,#2FE6FF30 56%,transparent 70%);animation:wipe 1.2s cubic-bezier(.6,0,.2,1) both}
+button,a{transition:transform .12s ease,box-shadow .25s ease,filter .25s ease}
+button:hover,a:hover{filter:brightness(1.2)}
+button:active,a:active{transform:scale(.96)}
+.edge{position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:4;background:conic-gradient(from var(--a),#E54BD3,#FFC93C,#2BF5A6,#3D8BFF,#8B5CFF,#E54BD3);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinA 4s linear infinite}
+.card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 0 1px var(--c),0 14px 34px color-mix(in srgb,var(--c) 35%,transparent)}
+.tm{object-fit:contain;-webkit-mask-image:radial-gradient(circle,#000 52%,transparent 71%);mask-image:radial-gradient(circle,#000 52%,transparent 71%)}
+</style>
+</head><body><template id="dc-tpl">
+
+<div style="position: relative; overflow: hidden; min-height: 1500px; background: linear-gradient(180deg, #100C24b8, #100C24e6 45%, #100C24f7 80%), url(/app/blob/f73a53269facba6d255d5d1af5996d42.jpg) center top / 100% auto no-repeat, #100C24; color: #F7F3FF; font-family: 'Inter', sans-serif; font-size: 14px; display: flex">
+<span class="wipe" aria-hidden="true"></span>
+
+<nav aria-label="Main" style="flex: none; width: 72px; box-sizing: border-box; border-right: 1px solid #B79CFF1f; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0">
+<sc-for list="{{rail}}" as="r" hint-placeholder-count="7">
+<a href="#" data-go="{{r.go}}" aria-label="{{r.label}}" title="{{r.label}}" style="{{r.style}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.d}}"></path></svg></a>
+</sc-for>
+</nav>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #3A1670, #160E36); box-shadow: 0 0 0 1.5px #E54BD388, 0 0 14px #E54BD344; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family: 'EB Garamond', serif; font-weight: 600; font-size: 18px; letter-spacing: .18em; line-height: 1; color: #F7F3FF; white-space: nowrap">TEMET NOSCE</span></span>
+<span style="font-weight: 600; font-size: 16px">Shop</span>
+<span style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 13px">1,240 <span style="color: #A097C4">AETHER</span></span>
+<span style="display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid #B79CFF3d; font-size: 13px">Juno89 <span style="font-family: 'JetBrains Mono', monospace; color: #A097C4">Lv 15</span></span>
+<a href="CardDuel.dc.html" style="display: flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 10px; background: linear-gradient(135deg, #E54BD3, #8B5CFF); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px; box-shadow: 0 0 16px #E54BD355">Fight now →</a>
+</span>
+</header>
+
+<main style="display: flex; flex-direction: column; gap: 20px; padding: 24px; max-width: 1368px; box-sizing: border-box; width: 100%">
+
+<section aria-label="About the shop" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 20px; border-radius: 14px; border: 1px solid #2FE6FF55; background: #2FE6FF0a">
+<span style="font-weight: 600; color: #C8F8FF">Everything here can be earned by playing.</span>
+<span style="font-size: 13px; color: #D4CCEE">The shop only saves time. Not for sale, ever: the Alchemist Stone, levels, AETHER.</span>
+<span style="margin-left: auto; display: flex; gap: 6px"><sc-for list="{{pay}}" as="p" hint-placeholder-count="3"><span style="{{p.style}}">{{p.label}}</span></sc-for></span>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4"><button type="button" style="{{c.style}}">{{c.label}} <span style="{{c.nStyle}}">{{c.n}}</span></button></sc-for>
+<span style="margin-left: auto; font-size: 12.5px; color: #A097C4">prices are placeholders</span>
+</div>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-weight: 700; font-size: 17px">{{g.title}}</span><span style="font-size: 12.5px; color: #A097C4">{{g.sub}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<div class="card" style="{{it.card}}">
+<span class="edge" style="{{it.edge}}" aria-hidden="true"></span>
+<div style="{{it.art}}">
+<span style="{{it.rays}}" aria-hidden="true"></span>
+<img class="tm" src="{{it.img}}" alt="" style="{{it.imgStyle}}">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="{{it.iconStyle}}" aria-hidden="true"><path d="{{it.icon}}"></path></svg>
+<span style="{{it.dotsWrap}}"><sc-for list="{{it.dots}}" as="d" hint-placeholder-count="12"><span style="{{d.style}}">{{d.ch}}</span></sc-for></span>
+<sc-for list="{{it.zs}}" as="z" hint-placeholder-count="3"><span style="{{z}}" aria-hidden="true">z</span></sc-for>
+<span style="{{it.badge}}">{{it.badgeText}}</span>
+<span style="{{it.tag}}">{{it.tagText}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1">
+<span style="font-weight: 700; font-size: 16px">{{it.name}}</span>
+<span style="font-size: 12.5px; line-height: 1.5; color: #D4CCEE; min-height: 38px">{{it.d}}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{it.chips}}" as="ch" hint-placeholder-count="2"><span style="padding: 3px 8px; border-radius: 6px; border: 1px solid #B79CFF3d; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #D4CCEE">{{ch}}</span></sc-for></span>
+<span style="margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 20px">{{it.price}}</span><button type="button" style="{{it.btn}}">{{it.cta}}</button></span>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+</main>
+</div>
+</div>
+</template><div id="dc-root"></div><script>window.__DC_PROPS={}</script><script src="/app/morphdom.min.js"></script><script src="/app/dc-lite.js"></script><script src="/app/nav.js"></script><script>
+
+class Component extends DCLogic {
+  renderVals() {
+    const ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', theatre: 'M4 10a8 8 0 0 1 16 0v4H4z M8 18h8 M12 14v4', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
+    const R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+    const TEMET = '/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png';
+    const TOPAZ = '/app/blob/6b542cfb0b06bb3788ab2027a61a0fa6.webp', RUBY = '/app/blob/9b8029e629ef3356400a068131ec79bf.webp';
+    const SW = { swords: 'M14.5 17.5L3 6V3h3l11.5 11.5 M13 19l6-6 M16 16l4 4 M19 21l2-2 M9.5 6.5L13 3h3v3l-3.5 3.5 M5 14l4 4 M7 17l-3 3 M3 19l2 2', clock: 'M12 7v5l3 2 M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', cal: 'M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4', bag: 'M6 7h12l1 13H5z M9 7V5a3 3 0 0 1 6 0v2', hat: 'M3 18h18 M6 18c0-6 2-10 6-10s6 4 6 10 M9 8c0-2 1-4 3-4s3 2 3 4' };
+    const card = (c, top, off) => '--c: ' + c + '; position: relative; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: linear-gradient(180deg, #1A1433, #0E0A21); border: 1px solid ' + (top ? '#E54BD333' : '#B79CFF29') + ';' + (top ? ' box-shadow: 0 0 30px #E54BD344;' : '') + (off ? ' opacity: .8;' : '');
+    const art = c => 'position: relative; height: 170px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 55%, ' + c + '44, #0D0A1F 68%); border-bottom: 1px solid #B79CFF29;';
+    const none = 'display: none;';
+    const base = (o) => Object.assign({ edge: none, rays: none, img: TEMET, imgStyle: none, iconStyle: none, icon: '', dotsWrap: none, dots: [], zs: [], badge: none, badgeText: '', tag: none, tagText: '', chips: [], cta: 'Buy', btn: 'min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1px solid #E54BD3; background: #E54BD31a; color: #F4B5EE; font-weight: 700; font-size: 13px; cursor: pointer;' }, o);
+    const tag = (t, c) => ({ tag: 'position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: #0D0A1Fccaa; border: 1px solid ' + c + '; color: ' + c + '; font-family: JetBrains Mono, monospace; font-weight: 800; font-size: 13px; text-shadow: 0 0 8px ' + c + ';', tagText: t });
+    const badge = (t, bg, fg) => ({ badge: 'position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 6px; background: ' + bg + '; color: ' + fg + '; font-size: 10px; font-weight: 800; letter-spacing: 0.08em;', badgeText: t });
+    const temetImg = (sz, extra) => 'position: relative; width: ' + sz + 'px; height: ' + sz + 'px; animation: cfloat 4s ease-in-out infinite;' + (extra || '');
+    const iconAt = (c, pos) => 'position: absolute; ' + pos + ' color: ' + c + '; filter: drop-shadow(0 0 8px ' + c + ');';
+
+    const JADE = '/app/blob/0bf835a6fe4711e84744c6dff30ad445.webp', CITRINE = '/app/blob/1e0ff1921b0a2ea66b2203362e4a6087.webp', SAPPHIRE = '/app/blob/8db013e2c394f8b3d3f5341839d6e3c5.webp';
+    const gem = (sz, c, dur) => 'position: relative; width: ' + sz + 'px; height: ' + sz + 'px; margin: ' + ((100 - sz) / 2) + 'px; filter: drop-shadow(0 8px 16px ' + c + '77); animation: cfloat ' + dur + 's ease-in-out infinite; -webkit-mask-image: none; mask-image: none;';
+    const STONES = [
+      base(Object.assign({ name: 'Socket Stone · Chipped', d: 'A Chipped stone of the element you choose. The base unit: 1 Chipped.', chips: ['any level', 'max 20 / season', '≈ 5 days of play'], price: '$0.49', card: card('#2BF5A6'), art: art('#2BF5A6'), img: JADE, imgStyle: gem(160, '#2BF5A6', 5.5) }, badge('CHIPPED', '#B79CFF3d', '#D4CCEE'))),
+      base(Object.assign({ name: 'Socket Stone · Flawed', d: 'A Flawed stone of the element you choose. Worth 2 Chipped.', chips: ['any level', 'max 12 / season', '≈ 10 days of play'], price: '$0.99', card: card('#FFD983'), art: art('#FFD983'), img: CITRINE, imgStyle: gem(127, '#FFD983', 5.2) }, badge('FLAWED', '#4A4060', '#F7F3FF'))),
+      base(Object.assign({ name: 'Socket Stone · Normal', d: 'A Normal stone of the element you choose. Worth 4 Chipped.', chips: ['from Lv 2', 'max 8 / season', '≈ 20 days of play'], price: '$1.99', card: card('#3D8BFF'), art: art('#3D8BFF'), img: SAPPHIRE, imgStyle: gem(92, '#3D8BFF', 5) }, badge('NORMAL', '#3D8BFF', '#061A22'))),
+      base(Object.assign({ name: 'Socket Stone · Flawless', d: 'A Flawless stone of the element you choose. Worth 12 Chipped.', chips: ['from Lv 4', 'max 4 / season', '≈ 2 months of play'], price: '$5.99', card: card('#FFC93C'), art: art('#FFC93C'), img: TOPAZ, imgStyle: 'position: relative; width: 90px; height: 90px; margin: 5px; filter: drop-shadow(0 8px 18px #FFC93C88); animation: cfloat 5s ease-in-out infinite; -webkit-mask-image: none; mask-image: none;' }, badge('FLAWLESS', '#FFC93C', '#1A1206'))),
+      base(Object.assign({ name: 'Socket Stone · Perfect', d: 'A Perfect stone of the element you choose. Worth 36 Chipped. One step from the Alchemist.', chips: ['from Lv 10', 'max 2 / season', '≈ 6 months of play'], price: '$17.99', card: card('#E54BD3', true), art: art('#FF3B3B'), edge: '', img: RUBY, imgStyle: 'position: relative; width: 108px; height: 108px; margin: -4px; filter: drop-shadow(0 8px 20px #FF3B3B); animation: cfloat 3.5s ease-in-out infinite; -webkit-mask-image: none; mask-image: none;', rays: 'position: absolute; left: 50%; top: 50%; width: 320px; height: 320px; margin: -160px 0 0 -160px; background: repeating-conic-gradient(from 0deg, #E54BD333 0 8deg, transparent 8deg 24deg); -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%); animation: spin 14s linear infinite;', btn: 'min-height: 36px; padding: 0 18px; border-radius: 999px; border: 0; background: linear-gradient(110deg, #E54BD3 30%, #F4B5EE 45%, #8B5CFF 60%, #E54BD3 80%); background-size: 250% 100%; animation: shimmer 3s linear infinite; color: #FFFFFF; font-weight: 700; font-size: 13px; cursor: pointer; box-shadow: 0 0 16px #E54BD388;' }, badge('BEST VALUE', 'linear-gradient(90deg, #E54BD3, #8B5CFF)', '#FFFFFF')))
+    ];
+    const zs = [0, 1, 2].map(i => 'position: absolute; left: 60%; top: 30%; font-family: JetBrains Mono, monospace; font-weight: 800; font-size: ' + (12 + i * 4) + 'px; color: #B9A2FF; text-shadow: 0 0 8px #8B5CFF; animation: zz 2.4s ease-out ' + (i * 0.8) + 's infinite;');
+    const SAVERS = [
+      base(Object.assign({ name: 'Auto Hunt · 8 hours', d: 'Your card hunts Sleepers while you are away.', chips: ['any time'], price: '$0.99', card: card('#8B5CFF'), art: art('#8B5CFF'), imgStyle: temetImg(110, ' filter: drop-shadow(0 0 10px #8B5CFF);'), zs, iconStyle: iconAt('#B9A2FF', 'left: 14px; bottom: 12px; width: 34px; height: 34px;'), icon: SW.clock }, tag('8h', '#B9A2FF'))),
+      base(Object.assign({ name: 'Auto Hunt · 7 days', d: 'Eight hours of hunting every day for a week.', chips: ['any time'], price: '$4.99', card: card('#8B5CFF'), art: art('#6E3CFF'), imgStyle: temetImg(110, ' filter: drop-shadow(0 0 10px #8B5CFF);'), zs, iconStyle: iconAt('#B9A2FF', 'left: 14px; bottom: 12px; width: 34px; height: 34px;'), icon: SW.cal }, tag('7 DAYS', '#B9A2FF'))),
+      base(Object.assign({ name: 'Duel Pass +5', d: 'Five more Stadium duels today.', chips: ['max 2 / day'], price: '$0.99', card: card('#2FE6FF'), art: art('#2FE6FF'), iconStyle: 'position: relative; width: 84px; height: 84px; color: #8BF3FF; filter: drop-shadow(0 0 12px #2FE6FF); animation: cfloat 4s ease-in-out infinite;', icon: SW.swords }, tag('+5', '#8BF3FF'))),
+      base(Object.assign({ name: 'Spare Lives +3', d: 'Back in the Gym without the 4h wait.', chips: ['max 3 / day'], price: '$0.99', card: card('#FF3B3B'), art: art('#FF3B3B'), dotsWrap: 'position: relative; display: flex; gap: 10px;', dots: [0, 1, 2].map(i => ({ ch: '♥', style: 'display: inline-block; font-size: 44px; color: #FF3B3B; text-shadow: 0 0 14px #FF3B3B, 0 0 28px #FF3B3B88; animation: beat 1.4s ease-in-out ' + (i * 0.2) + 's infinite;' })) }, tag('+3', '#FF8AB8'))),
+      base(Object.assign({ name: 'Inventory +12', d: 'Twelve more slots for your stones. Forever.', chips: ['permanent'], price: '$2.99', card: card('#FFC93C'), art: art('#FFC93C'), dotsWrap: 'position: relative; display: grid; grid-template-columns: repeat(6, 22px); gap: 6px;', dots: Array.from({ length: 12 }, (_, i) => ({ ch: '', style: 'width: 22px; height: 22px; border-radius: 6px; border: 1px solid #FFC93C; background: radial-gradient(circle at 40% 35%, #FFE7A355, #FFC93C11); box-shadow: 0 0 8px #FFC93C55; animation: slotOn 2s ease-in-out ' + (i * 0.12).toFixed(2) + 's infinite;' })), iconStyle: iconAt('#FFE7A3', 'left: 14px; bottom: 12px; width: 30px; height: 30px;'), icon: SW.bag }, tag('+12', '#FFE7A3')))
+    ];
+    const LK = ['cosmetic · no stats', 'also a season reward'];
+    const absDots = (list) => ({ dotsWrap: 'position: absolute; inset: 0; pointer-events: none;', dots: list });
+    let sd = 5; const rr = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+    const LOOKS = [
+      base(Object.assign({ name: 'Hat · Moon Beanie', d: 'A soft violet beanie with a little gold moon. Sits on top of your character’s head.', chips: LK, price: '$2.99', card: card('#B9A2FF'), art: art('#8B5CFF'), imgStyle: temetImg(116, ' filter: drop-shadow(0 0 10px #8B5CFF);'), tag: 'position: absolute; left: 50%; top: 22px; width: 76px; height: 34px; margin-left: -38px; border-radius: 40px 40px 8px 8px; background: linear-gradient(180deg, #9C74FF, #5A2FD0); box-shadow: inset 0 -7px 0 #FFC93C, 0 0 14px #8B5CFF99; display: flex; align-items: center; justify-content: center; color: #FFE7A3; font-size: 15px; text-shadow: 0 0 8px #FFC93C; animation: cfloat 4s ease-in-out infinite; z-index: 2;', tagText: '☾' }, badge('HAT', '#8B5CFF', '#FFFFFF'))),
+      base(Object.assign({ name: 'Backdrop · Deep Nebula', d: 'Your card’s window becomes a swirling pink-and-blue nebula full of stars.', chips: LK, price: '$3.99', card: card('#E54BD3'), art: 'position: relative; height: 170px; overflow: hidden; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #B79CFF29; background: radial-gradient(ellipse at 25% 30%, #E54BD377, transparent 45%), radial-gradient(ellipse at 75% 70%, #3D8BFF66, transparent 45%), radial-gradient(ellipse at 60% 20%, #8B5CFF88, transparent 50%), #0A0618;', imgStyle: temetImg(92, ' filter: drop-shadow(0 0 12px #EE86E2);') }, absDots(Array.from({ length: 16 }, () => ({ ch: '✦', style: 'position: absolute; left: ' + (6 + rr() * 88).toFixed(0) + '%; top: ' + (6 + rr() * 86).toFixed(0) + '%; font-size: ' + (6 + Math.round(rr() * 8)) + 'px; color: #FFFFFF; text-shadow: 0 0 6px #F4B5EE; animation: twinkle ' + (1.6 + rr() * 2).toFixed(1) + 's ease-in-out ' + (rr() * 2).toFixed(1) + 's infinite;' }))), badge('BACKDROP', 'linear-gradient(90deg, #E54BD3, #3D8BFF)', '#FFFFFF'))),
+      base(Object.assign({ name: 'Trail · Stardust', d: 'A shimmering trail of stardust follows your character wherever it floats.', chips: LK, price: '$2.49', card: card('#2FE6FF'), art: art('#2FE6FF'), rays: 'position: absolute; left: 6%; top: 52%; width: 58%; height: 20px; border-radius: 10px; background: linear-gradient(90deg, transparent, #2FE6FF55 40%, #FFFFFFcc); filter: blur(2px); transform-origin: right center; animation: trail 2s ease-in-out infinite;', imgStyle: temetImg(100, ' left: 40px; filter: drop-shadow(0 0 10px #2FE6FF);') }, absDots(Array.from({ length: 12 }, (_, i) => ({ ch: '✦', style: 'position: absolute; left: ' + (8 + i * 4.5).toFixed(0) + '%; top: ' + (46 + Math.sin(i) * 10 + i * 0.6).toFixed(0) + '%; font-size: ' + (7 + (i % 3) * 3) + 'px; color: #C8F8FF; text-shadow: 0 0 6px #2FE6FF; animation: twinkle ' + (1.2 + (i % 4) * 0.3).toFixed(1) + 's ease-in-out ' + (i * 0.12).toFixed(2) + 's infinite;' }))), badge('TRAIL', '#2FE6FF', '#061A22'))),
+      base(Object.assign({ name: 'Emote · Victory Dance', d: 'Your character does a little cheeky dance after every win in the Stadium.', chips: LK, price: '$1.99', card: card('#FFC93C'), art: art('#FFC93C'), imgStyle: 'position: relative; width: 90px; height: 90px; margin: 5px; filter: drop-shadow(0 0 10px #FFC93C); animation: dance 1.2s ease-in-out infinite;', tag: 'position: absolute; right: 22px; top: 22px; padding: 5px 10px; border-radius: 12px 12px 12px 2px; background: #FFFFFF; color: #1A1206; font-family: JetBrains Mono, monospace; font-weight: 800; font-size: 14px; box-shadow: 0 0 14px #FFC93C; animation: bubble 1.2s ease-in-out infinite;', tagText: 'GG!' }, absDots(Array.from({ length: 14 }, (_, i) => ({ ch: '', style: 'position: absolute; left: ' + (8 + rr() * 84).toFixed(0) + '%; top: 0; width: 6px; height: 10px; border-radius: 2px; background: ' + ['#E54BD3', '#FFC93C', '#2BF5A6', '#3D8BFF', '#8B5CFF'][i % 5] + '; animation: confetti ' + (1.8 + rr() * 1.4).toFixed(1) + 's linear ' + (rr() * 2).toFixed(1) + 's infinite;' }))), badge('EMOTE', '#FFC93C', '#1A1206'))),
+      base(Object.assign({ name: 'Name Plate · Holo', d: 'Your name shines on a holographic plate on your card and in the Stadium.', chips: LK, price: '$1.49', card: card('#EE86E2'), art: art('#8B5CFF'), imgStyle: temetImg(84, ' top: -18px; filter: drop-shadow(0 0 10px #EE86E2);'), tag: 'position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 6px 18px; border-radius: 8px; border: 1px solid #FFFFFF88; background: linear-gradient(110deg, #E54BD3, #FFC93C, #2BF5A6, #3D8BFF, #8B5CFF, #E54BD3); background-size: 300% 100%; animation: shimmer 4s linear infinite; color: #FFFFFF; font-family: JetBrains Mono, monospace; font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-shadow: 0 1px 2px #0008; box-shadow: 0 0 18px #EE86E288;', tagText: 'Juno89' }, badge('NAME PLATE', '#EE86E2', '#1A0612')))
+    ];
+    const PET = { WATER: '/app/blob/e623bd4e712404182a0a8cfb0fe11d45.png', FIRE: '/app/blob/39e9f6ccc35065d461b15dd89ab76161.png', WOOD: '/app/blob/bb8747dd52339ad727c07e84e5fe694d.png', EARTH: '/app/blob/e989e844d385e45e7b62b9bdcba84499.png', METAL: '/app/blob/e8fb713b54be1a171747564b8e3105db.png' };
+    const petImg = (c, dur) => 'position: relative; width: 104px; height: 138px; object-fit: contain; margin-top: 14px; filter: drop-shadow(0 0 10px ' + c + '88); animation: cfloat ' + dur + 's ease-in-out infinite;';
+    const owned = 'min-height: 36px; padding: 0 18px; border-radius: 999px; border: 1px solid #B79CFF3d; background: transparent; color: #A097C4; font-weight: 700; font-size: 13px; cursor: default;';
+    const PETS = [
+      base(Object.assign({ name: 'Water Cat', d: 'Your chart has no Water. She brings one Water stone to your card. Swap in a higher grade any time.', chips: ['Chipped Water stone inside', 'Speed'], price: '$3.99', card: card('#3D8BFF', true), edge: '', art: art('#3D8BFF'), img: PET.WATER, imgStyle: petImg('#3D8BFF', 4.2) }, badge('YOUR CHART HAS NO WATER', '#3D8BFF', '#061A22'))),
+      base(Object.assign({ name: 'Fire Cat', d: 'One more Fire stone for your card. Make your strongest element even stronger.', chips: ['Chipped Fire stone inside', 'Attack'], price: '$3.99', card: card('#FF3B3B'), art: art('#FF3B3B'), img: PET.FIRE, imgStyle: petImg('#FF3B3B', 4.6) })),
+      base(Object.assign({ name: 'Wood Cat', d: 'One more Wood stone for your card.', chips: ['Chipped Wood stone inside', 'Health'], price: '$3.99', card: card('#2BF5A6'), art: art('#2BF5A6'), img: PET.WOOD, imgStyle: petImg('#2BF5A6', 4.4) })),
+      base(Object.assign({ name: 'Earth Cat', d: 'One more Earth stone for your card.', chips: ['Chipped Earth stone inside', 'Defense'], price: '$3.99', card: card('#FFC93C', false, true), art: art('#FFC93C'), img: PET.EARTH, imgStyle: petImg('#FFC93C', 4.8), cta: 'Owned', btn: owned }, badge('OWNED', '#B79CFF3d', '#D4CCEE'))),
+      base(Object.assign({ name: 'Metal Cat', d: 'One more Metal stone for your card.', chips: ['Chipped Metal stone inside', 'Luck'], price: '$3.99', card: card('#D9E4FF'), art: art('#D9E4FF'), img: PET.METAL, imgStyle: petImg('#D9E4FF', 4.3) }))
+    ];
+    const GROUPS = [['Pets', 'one cat per element · comes with a Chipped stone of its element · one pet on your card at a time · no levels', PETS], ['Socket stones', 'priced by the play it saves · pick the element after you buy · never tradable · season limits', STONES], ['Time savers', 'skip the wait · daily limits reset at 00:00 UTC', SAVERS], ['Looks', 'skins for your character · cosmetic only, never stats · also earned from season rewards', LOOKS]];
+    return {
+      rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === 5 ? '#EE86E2' : '#A097C4') + '; background: ' + (i === 5 ? '#E54BD31a' : 'transparent') + ';' + (i === 5 ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
+      pay: [['Card', true], ['ICP', true], ['ckUSDC · soon', false]].map(([label, on]) => ({ label, style: 'padding: 4px 10px; border-radius: 6px; font-family: JetBrains Mono, monospace; font-size: 11.5px; border: 1px solid ' + (on ? '#B79CFF3d' : '#B79CFF29') + '; color: ' + (on ? '#F7F3FF' : '#5A5470') + ';' })),
+      cats: [['All', 20, true], ['Pets', 5], ['Socket stones', 5], ['Time savers', 5], ['Looks', 5]].map(([label, n, on]) => ({ label, n: String(n), style: 'min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid ' + (on ? '#E54BD3' : '#B79CFF3d') + '; background: ' + (on ? '#E54BD31f' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#D4CCEE') + '; font-size: 13px; font-weight: ' + (on ? 700 : 500) + '; cursor: pointer;', nStyle: 'margin-left: 4px; font-family: JetBrains Mono, monospace; font-size: 12px; color: ' + (on ? '#F4B5EE' : '#A097C4') + ';' })),
+      groups: GROUPS.map(([title, sub, items], gi) => ({ title, sub, items: items.map((it, i) => Object.assign({}, it, { card: it.card + ' animation: rise .6s cubic-bezier(.2,.8,.2,1) ' + (0.3 + gi * 0.2 + i * 0.07).toFixed(2) + 's both;' })) }))
+    };
+  }
+}
+
+window.__dcStart(Component);
+</script></body></html>

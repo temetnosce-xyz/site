@@ -37,7 +37,7 @@
     b.title = 'Music: Memoria · The Legend of Heroes IV — Copyright © Nihon Falcom Corporation';
     var TT = 'Memoria · The Legend of Heroes IV: A Tear of Vermillion';
     b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tick" aria-hidden="true"><b><span>' + TT + '</span><span>' + TT + '</span></b></span>';
-    var dapp = header.querySelector('a[href="#dapp"]');
+    var dapp = header.querySelector('a[href="/app/Birthday"]');
     if (dapp) { dapp.style.marginLeft = '-14px'; header.insertBefore(b, dapp); } else header.appendChild(b);
     paint();
   }
