@@ -114,7 +114,7 @@ button:active{transform:scale(.96)}
 </div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed {{tearBorder}}; background: {{tearBg}}">
 <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFFFF, #9CC4FF 35%, #3D8BFF 70%); box-shadow: 0 0 14px #3D8BFF"></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 13px">Oracle's Tear</span><span style="font-size: 11.5px; color: #A097C4">+5% on every try in this merge</span></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 13px">Oracle's Tear</span><span style="font-size: 11.5px; color: #A097C4">Chance ×1.1 on every try in this merge</span></span>
 <button type="button" onClick="{{tear}}" style="{{tearBtn}}">{{tearText}}</button>
 </div>
 <span style="font-size: 12px; line-height: 1.5; color: #A097C4">A failed try breaks its 3 stones. Your cat keeps watch: its stone shines when the cube wakes.</span>
@@ -155,7 +155,7 @@ class Component extends DCLogic {
     const GEM = { WOOD: ['/app/blob/0bf835a6fe4711e84744c6dff30ad445.webp', '/app/blob/7bd2b5a199435d95f625cfdc8549a551.webp', '/app/blob/a8813aa9e0f640d1b35bc918934e06dd.webp', '/app/blob/23c5baee3a174cd17d964a988ae955b2.webp', '/app/blob/b40193171ed523b045b1e3a23e838352.webp'], FIRE: ['/app/blob/040f6f3d084bbbe8c52acdff89393425.webp', '/app/blob/017c7d363b9d295f1921722443b2bcd8.webp', '/app/blob/4678a7ab4fca32b090cefb39857f750d.webp', '/app/blob/923eacf92712357cd35f7916a9cac1ed.webp', '/app/blob/9b8029e629ef3356400a068131ec79bf.webp'], EARTH: ['/app/blob/e4a06cd56a26870f02cefccf41513aff.webp', '/app/blob/1e0ff1921b0a2ea66b2203362e4a6087.webp', '/app/blob/b5586e22001ebd67575c72436fff2689.webp', '/app/blob/6b542cfb0b06bb3788ab2027a61a0fa6.webp', '/app/blob/296d53facdae6809edc47a048b8c0066.webp'], METAL: ['/app/blob/1f91fad5c1a48b47ae9043e5a37338ef.webp', '/app/blob/5b6a6b798bdb45550d657f96b77b9639.webp', '/app/blob/abd93cc82efc8b0a086f8d00dc1161fb.webp', '/app/blob/9059f03e3e4b7727123bc46fc282ea4f.webp', '/app/blob/774b2946c71b4802d8ac0bc4a97df6f4.webp'], WATER: ['/app/blob/6ba1e7551efafc330e2ccd723c25d18e.webp', '/app/blob/c4368c02c8483d64ccc10ed08e639351.webp', '/app/blob/8db013e2c394f8b3d3f5341839d6e3c5.webp', '/app/blob/99f09b876d6b331983d2737de2327abe.webp', '/app/blob/c33211db3bdfd2968dff249b5b4cfeaf.webp'] };
     const C = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
     const GR = ['Chipped', 'Flawed', 'Normal', 'Flawless', 'Perfect'];
-    const ODDS = [50, 25, 10, 1];
+    const ODDS = [50, 30, 20, 5];
     const EN = { WOOD: 'Wood', FIRE: 'Fire', EARTH: 'Earth', METAL: 'Metal', WATER: 'Water' };
     const PET = 'WATER';
 
@@ -169,7 +169,7 @@ class Component extends DCLogic {
     const cubeStones = inCube.map(byId).filter(Boolean);
     const grade = cubeStones.length ? cubeStones[0].g : null;
     const sets = Math.floor(cubeStones.length / 3);
-    const pctN = grade !== null && grade < 4 ? ODDS[grade] + (tear ? 5 : 0) : 0;
+    const pctN = grade !== null && grade < 4 ? Math.round(ODDS[grade] * (tear ? 1.1 : 1) * 10) / 10 : 0;
     const run = st.rB ? 'rB' : 'rA', K = st.rB ? 'B' : 'A';
 
     const put = (s) => () => {
@@ -312,7 +312,7 @@ class Component extends DCLogic {
       hint, go: merge, goText, goSub, goStyle,
       inImg, outImg, inGlow: 'filter: drop-shadow(0 0 8px ' + C[sampleEl] + '88);', outGlow: 'filter: drop-shadow(0 0 12px ' + C[sampleEl] + ');',
       outName: GR[Math.min(4, g0 + 1)] + ' ' + EN[sampleEl] + ' stone', inName: '3 × ' + GR[g0] + ' · one grade',
-      pct: (grade === null ? ODDS[2] + (tear ? 5 : 0) : pctN) + '%',
+      pct: (grade === null ? Math.round(ODDS[2] * (tear ? 1.1 : 1) * 10) / 10 : pctN) + '%',
       tear: () => this.setState({ tear: !tear }), tearText: tear ? 'Added' : 'Add · $0.49',
       tearBtn: 'padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #3D8BFF; background: ' + (tear ? '#3D8BFF' : '#3D8BFF1a') + '; color: ' + (tear ? '#061A22' : '#9CC4FF') + ';',
       tearBorder: tear ? '#3D8BFF' : '#B79CFF3d', tearBg: tear ? '#3D8BFF14' : 'transparent',
