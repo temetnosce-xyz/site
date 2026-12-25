@@ -112,11 +112,6 @@ button:active{transform:scale(.96)}
 <span style="font-size: 12.5px; color: #D4CCEE">chance per try</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 34px; color: #FFC93C; text-shadow: 0 0 16px #FFC93C88">{{pct}}</span>
 </div>
-<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed {{tearBorder}}; background: {{tearBg}}">
-<span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFFFFF, #9CC4FF 35%, #3D8BFF 70%); box-shadow: 0 0 14px #3D8BFF"></span>
-<span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 13px">Oracle's Tear</span><span style="font-size: 11.5px; color: #A097C4">Chance ×1.1 on every try in this merge</span></span>
-<button type="button" onClick="{{tear}}" style="{{tearBtn}}">{{tearText}}</button>
-</div>
 <span style="font-size: 12px; line-height: 1.5; color: #A097C4">A failed try breaks its 3 stones. Your cat keeps watch: its stone shines when the cube wakes.</span>
 </section>
 
@@ -164,12 +159,11 @@ class Component extends DCLogic {
     const inCube = st.inCube || [0, 1, 2, 3, 4, 5];
     const phase = st.phase || 'ready';
     const luck = st.luck || 'real';
-    const tear = !!st.tear;
     const byId = id => stones.find(s => s.id === id);
     const cubeStones = inCube.map(byId).filter(Boolean);
     const grade = cubeStones.length ? cubeStones[0].g : null;
     const sets = Math.floor(cubeStones.length / 3);
-    const pctN = grade !== null && grade < 4 ? Math.round(ODDS[grade] * (tear ? 1.1 : 1) * 10) / 10 : 0;
+    const pctN = grade !== null && grade < 4 ? ODDS[grade] : 0;
     const run = st.rB ? 'rB' : 'rA', K = st.rB ? 'B' : 'A';
 
     const put = (s) => () => {
@@ -312,10 +306,7 @@ class Component extends DCLogic {
       hint, go: merge, goText, goSub, goStyle,
       inImg, outImg, inGlow: 'filter: drop-shadow(0 0 8px ' + C[sampleEl] + '88);', outGlow: 'filter: drop-shadow(0 0 12px ' + C[sampleEl] + ');',
       outName: GR[Math.min(4, g0 + 1)] + ' ' + EN[sampleEl] + ' stone', inName: '3 × ' + GR[g0] + ' · one grade',
-      pct: (grade === null ? Math.round(ODDS[2] * (tear ? 1.1 : 1) * 10) / 10 : pctN) + '%',
-      tear: () => this.setState({ tear: !tear }), tearText: tear ? 'Added' : 'Add · $0.49',
-      tearBtn: 'padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid #3D8BFF; background: ' + (tear ? '#3D8BFF' : '#3D8BFF1a') + '; color: ' + (tear ? '#061A22' : '#9CC4FF') + ';',
-      tearBorder: tear ? '#3D8BFF' : '#B79CFF3d', tearBg: tear ? '#3D8BFF14' : 'transparent',
+      pct: (grade === null ? ODDS[2] : pctN) + '%',
       odds, bag, bagCount: bagList.length + ' / 24', lucks
     };
   }
