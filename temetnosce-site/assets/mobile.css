@@ -80,3 +80,5 @@
   figure > div:first-child { zoom: .45; }
   div:has(> table) { overflow-x: auto !important; }
 }
+
+@media (max-width: 760px) { .howA { grid-template-columns: minmax(0, 1fr) !important; } .howA > * { grid-column: auto !important; } #how h2 { font-size: 34px !important; } .slogan { font-size: 19px !important; } }
