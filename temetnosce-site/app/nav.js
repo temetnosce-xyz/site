@@ -23,7 +23,7 @@
   };
   // links found by their words
   var BY_TEXT = [
-    [/^start playing/i, 'LoginFlow'], [/^read your whole chart/i, 'CardChart'], [/^fight now/i, 'CardDuel'],
+    [/^read your whole chart/i, 'CardChart'], [/^fight now/i, 'CardDuel'],
     [/^read today/i, 'Reading'], [/^set stones in their seats/i, 'Pro'], [/^merge$/i, 'CubeWorkshop'],
     [/^add my birth hour/i, 'AddHour'], [/^open my hour pillar/i, 'Reveal'], [/^inventory$/i, 'Pro'], [/^chart$/i, 'CardChart'],
     [/^know\s*thyself/i, 'Reveal'], [/^temet nosce$/i, '/']
@@ -35,6 +35,7 @@
     if (e.defaultPrevented && !e.target.closest('[data-go]')) return;
     var a = e.target.closest && e.target.closest('a, button, [data-go]'); if (!a) return;
     if (a.closest('#tn-menu')) return;
+    if (/^start playing/i.test((a.textContent || '').replace(/\s+/g, ' ').trim()) || a.closest('#tn-w')) return;
     var dest = null, go = a.getAttribute('data-go');
     if (go && GO[go]) dest = GO[go];
     if (!dest && a.tagName === 'A') {
@@ -126,4 +127,88 @@
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 50); }); else setTimeout(init, 50);
+})();
+
+// ---- Wallet sign-in (simulated): wallet list → sign message → ID from the sign-in canister → saved
+(function () {
+  var PID = 'x4ok3-ftbwh-ttexr-6yq3b-mkqzd-5lbsh-gq7yv-wu4jq-2gtdz-jxojc-5pae';
+  var SHORT = 'x4ok3-ftbwh…5pae';
+  var WALLETS = [['Binance Wallet', 'binance', '#F0B90B'], ['MetaMask', 'metamask', '#F6851B'], ['Trust Wallet', 'trust', '#3375BB'], ['OKX Wallet', 'okx', '#FFFFFF']];
+  var css = '#tn-w{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#05031099;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif;color:#F7F3FF}' +
+    '#tn-w.on{display:flex}#tn-w .bx{position:relative;width:400px;max-width:calc(100vw - 32px);border-radius:20px;padding:1.5px;background:linear-gradient(160deg,#2FE6FF,#E54BD3 55%,#8B5CFF);box-shadow:0 30px 80px #000c,0 0 40px #E54BD333}' +
+    '#tn-w .in{border-radius:19px;background:linear-gradient(180deg,#1A1433,#0E0A21);padding:22px}' +
+    '#tn-w .k{font:600 10px "JetBrains Mono",monospace;letter-spacing:.16em;color:#EE86E2}#tn-w h3{margin:8px 0 4px;font-size:21px}#tn-w p{margin:0;font-size:13px;line-height:1.55;color:#B9AEDB}' +
+    '#tn-w .x{position:absolute;right:14px;top:12px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#A097C4;font-size:18px;cursor:pointer}#tn-w .x:hover{background:#ffffff12;color:#fff}' +
+    '#tn-w .ls{display:flex;flex-direction:column;gap:8px;margin-top:16px}#tn-w .it{display:flex;align-items:center;gap:12px;height:54px;padding:0 14px;border-radius:12px;border:1px solid #B79CFF33;background:#0D0A1F;color:#F7F3FF;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}' +
+    '#tn-w .it:hover{border-color:#E54BD3;background:#E54BD314}#tn-w .lg{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;font:700 13px Inter;color:#0B0820}#tn-w .lg img{width:100%;height:100%;object-fit:contain}' +
+    '#tn-w .sub{margin-left:auto;font:500 11px "JetBrains Mono",monospace;color:#8E86B0}#tn-w .or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font:600 10px "JetBrains Mono",monospace;letter-spacing:.14em;color:#6E6590}#tn-w .or:before,#tn-w .or:after{content:"";flex:1;height:1px;background:#B79CFF26}' +
+    '#tn-w .sig{margin-top:16px;padding:14px;border-radius:12px;border:1px solid #B79CFF33;background:#0A0818;font:12px/1.6 "JetBrains Mono",monospace;color:#D4CCEE;white-space:pre-wrap}' +
+    '#tn-w .row{display:flex;gap:8px;margin-top:16px}#tn-w .b{flex:1;height:46px;border-radius:12px;border:1px solid #B79CFF3d;background:transparent;color:#D4CCEE;font:600 14px Inter;cursor:pointer}' +
+    '#tn-w .b.p{border:0;background:linear-gradient(100deg,#DD45CC,#A657DF);color:#fff;box-shadow:0 8px 20px #E54BD344}#tn-w .free{display:inline-flex;margin-top:10px;padding:3px 8px;border-radius:6px;border:1px solid #2BF5A655;color:#2BF5A6;font:600 10px "JetBrains Mono",monospace;letter-spacing:.1em}' +
+    '#tn-w .st{display:flex;flex-direction:column;gap:10px;margin-top:16px}#tn-w .s{display:flex;align-items:center;gap:10px;font-size:13px;color:#8E86B0}#tn-w .s i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #6E6590;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}' +
+    '#tn-w .s.ok{color:#F7F3FF}#tn-w .s.ok i{border-color:#2BF5A6;background:#2BF5A6;color:#061A12}#tn-w .s.go i{border-color:#E54BD3;border-top-color:transparent;animation:tnspin .8s linear infinite}@keyframes tnspin{to{transform:rotate(360deg)}}' +
+    '#tn-w .pid{margin-top:14px;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;border:1px solid #2FE6FF66;background:#2FE6FF10;font:600 13px "JetBrains Mono",monospace;color:#C8F8FF}#tn-w .pid b{width:8px;height:8px;border-radius:50%;background:#2FE6FF;box-shadow:0 0 8px #2FE6FF}';
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  var w = document.createElement('div'); w.id = 'tn-w'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+  w.innerHTML = '<div class="bx"><div class="in"></div><button class="x" type="button" aria-label="Close">×</button></div>';
+  var body = w.querySelector('.in'), timers = [];
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function close() { clear(); w.classList.remove('on'); }
+  w.querySelector('.x').onclick = close;
+  w.addEventListener('click', function (e) { if (e.target === w) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  function logo(key, col, name) {
+    return '<span class="lg" style="background:' + col + '"><img src="/assets/wallets/' + key + '.svg" alt="" onerror="this.remove()">' + '</span>';
+  }
+  function pick() {
+    var h = '<span class="k">SIGN IN · STEP 1 OF 3</span><h3>Connect your wallet</h3><p>Pick the wallet you already use. Signing in is free: nothing is sent, so there is no gas.</p><div class="ls">';
+    WALLETS.forEach(function (x) { h += '<button class="it" type="button" data-w="' + x[0] + '">' + logo(x[1], x[2], x[0]) + x[0] + '<span class="sub">EVM</span></button>'; });
+    h += '</div><div class="or">NO WALLET YET</div><div class="ls" style="margin-top:4px"><button class="it" type="button" data-w="Internet Identity"><span class="lg" style="background:linear-gradient(135deg,#29ABE2,#ED1E79)">∞</span>Internet Identity<span class="sub">ICP</span></button></div>';
+    body.innerHTML = h;
+    body.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { sign(b.getAttribute('data-w')); }; });
+  }
+  function sign(name) {
+    var nonce = Math.random().toString(16).slice(2, 10);
+    body.innerHTML = '<span class="k">SIGN IN · STEP 2 OF 3</span><h3>Signature request</h3><p>' + name + ' asks you to sign this message.</p>' +
+      '<div class="sig">temetnosce.xyz wants you to sign in.\n\nNo transaction. No gas.\nNonce: ' + nonce + '\nIssued: ' + new Date().toISOString().slice(0, 19).replace('T', ' ') + ' UTC</div>' +
+      '<span class="free">FREE · NOTHING IS SENT</span><div class="row"><button class="b" type="button" data-a="back">Cancel</button><button class="b p" type="button" data-a="sign">Sign</button></div>';
+    body.querySelector('[data-a=back]').onclick = pick;
+    body.querySelector('[data-a=sign]').onclick = verify;
+  }
+  function verify() {
+    var steps = ['Signature checked by the sign-in canister', 'Your ID on the Internet Computer is ready', 'Your character is saved in the game canister'];
+    body.innerHTML = '<span class="k">SIGN IN · STEP 3 OF 3</span><h3>Getting your ID</h3><p>The same wallet always gets the same ID.</p><div class="st">' +
+      steps.map(function (t) { return '<span class="s"><i></i>' + t + '</span>'; }).join('') + '</div><div class="pid" style="display:none"><b></b>' + SHORT + '</div>' +
+      '<div class="row" style="display:none"><button class="b p" type="button" data-a="go">Go to the map →</button></div>';
+    var ss = body.querySelectorAll('.s');
+    ss.forEach(function (el, i) {
+      timers.push(setTimeout(function () { el.className = 's go'; }, 150 + i * 750));
+      timers.push(setTimeout(function () { el.className = 's ok'; el.querySelector('i').textContent = '✓'; if (i === 1) body.querySelector('.pid').style.display = 'flex'; }, 750 + i * 750));
+    });
+    timers.push(setTimeout(function () {
+      try { localStorage.setItem('tn_wallet', PID); } catch (e) {}
+      var r = body.querySelector('.row'); r.style.display = 'flex';
+      r.querySelector('[data-a=go]').onclick = function () { location.href = '/app/Home'; };
+    }, 750 + steps.length * 750));
+  }
+  function connected() {
+    body.innerHTML = '<span class="k">SIGNED IN</span><h3>Your wallet</h3><p>This ID keeps your card, stones and AETHER.</p><div class="pid"><b></b>' + SHORT + '</div>' +
+      '<div class="row"><button class="b" type="button" data-a="out">Sign out</button><button class="b p" type="button" data-a="ok">Done</button></div>';
+    body.querySelector('[data-a=ok]').onclick = close;
+    body.querySelector('[data-a=out]').onclick = function () { try { localStorage.removeItem('tn_wallet'); } catch (e) {} location.href = '/app/Birthday'; };
+  }
+  function open(mode) { clear(); (mode === 'manage' ? connected : pick)(); w.classList.add('on'); }
+  window.tnWallet = open;
+  function add() { document.body.appendChild(w); }
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a, button, span, div'); if (!a || w.contains(e.target) || (document.getElementById('tn-menu') || {}).contains && document.getElementById('tn-menu').contains(e.target)) return;
+    var el = e.target.closest('a, button');
+    var t = el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : '';
+    if (el && /^start playing/i.test(t)) { e.preventDefault(); e.stopImmediatePropagation(); open('connect'); return; }
+    // the ID chip in a header
+    var chip = e.target.closest('*'); var hit = null;
+    for (var n = e.target; n && n !== document.body; n = n.parentElement) { if (/x4ok3-ftbwh/.test(n.textContent || '') && (n.textContent || '').length < 40) { hit = n; } else break; }
+    if (hit) { e.preventDefault(); e.stopImmediatePropagation(); open(localStorage.getItem('tn_wallet') ? 'manage' : 'connect'); }
+  }, true);
 })();
