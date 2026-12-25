@@ -251,7 +251,7 @@
   var root = document.documentElement;
   function align() {
     var h = document.querySelector('header'), m = document.querySelector('main');
-    if (!h || !m) return;
+    if (!h || !m || h.id === 'tn-top') return;
     root.style.removeProperty('--tn-hdr-pr');
     var hs = getComputedStyle(h), ms = getComputedStyle(m);
     var basePR = parseFloat(hs.paddingRight) || 24;
@@ -271,7 +271,7 @@
 /* Pages drawn as a full screen (Gym, Level up) get the same left rail as the rest of the app */
 (function () {
   var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  var ACTIVE = { GymSouls: 'gym', LevelUp: 'card' }[here];
+  var ACTIVE = { GymSouls: 'gym', LevelUp: 'card', AddHour: 'card' }[here];
   if (!ACTIVE) return;
   var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
   var R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
@@ -335,3 +335,30 @@
   '}';
   document.head.appendChild(st);
 })();
+
+/* Screens drawn without the app's top bar get the same one as every other screen */
+(function () {
+  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var LOGO = '<span style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3A1670,#160E36);box-shadow:0 0 0 1.5px #E54BD388,0 0 14px #E54BD344;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family:\'EB Garamond\',serif;font-weight:600;font-size:18px;letter-spacing:.18em;line-height:1;color:#F7F3FF;white-space:nowrap">TEMET NOSCE</span></span>';
+  var CHIP = 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px';
+  var RIGHT = '<span style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
+    '<span style="' + CHIP + ';font-family:\'JetBrains Mono\',monospace">1,240 <span style="color:#A097C4">AETHER</span></span>' +
+    '<span style="' + CHIP + '">Juno89 <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
+    '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;min-height:38px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#E54BD3,#8B5CFF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 0 16px #E54BD355">Fight now →</a></span>';
+  var TITLE = { GymSouls: 'Gym', LevelUp: 'Level up', AddHour: 'Your card' }[here];
+  var ONBOARD = here === 'LoginFlow';
+  if (!TITLE && !ONBOARD) return;
+  function build() {
+    if (document.getElementById('tn-top')) return;
+    if (!/EB\+Garamond/.test(document.head.innerHTML)) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap'; document.head.appendChild(l); }
+    var h = document.createElement('header'); h.id = 'tn-top';
+    h.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:' + (ONBOARD ? '14px 32px' : '12px 24px') + ';border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;color:#F7F3FF;background:#0B0820');
+    h.innerHTML = ONBOARD ? '<a href="/" style="color:inherit;text-decoration:none">' + LOGO + '</a>'
+      : LOGO + '<span style="font-weight:600;font-size:16px">' + TITLE + '</span>' + RIGHT;
+    document.body.insertBefore(h, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+
+/* AddHour on phones */
+(function(){if(!/AddHour/.test(location.pathname))return;var st=document.createElement('style');st.textContent='@media (max-width:760px){#dc-root input{min-width:0;width:100%}}';document.head.appendChild(st);})();
