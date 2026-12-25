@@ -242,3 +242,28 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 80); }); else setTimeout(start, 80);
 })();
+
+/* Keep the top-bar buttons inside the same right edge as the page content */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = 'header{padding-right:var(--tn-hdr-pr,24px)!important}';
+  document.head.appendChild(st);
+  var root = document.documentElement;
+  function align() {
+    var h = document.querySelector('header'), m = document.querySelector('main');
+    if (!h || !m) return;
+    root.style.removeProperty('--tn-hdr-pr');
+    var hs = getComputedStyle(h), ms = getComputedStyle(m);
+    var basePR = parseFloat(hs.paddingRight) || 24;
+    var hr = h.getBoundingClientRect().right - basePR;
+    var mr = m.getBoundingClientRect().right - (parseFloat(ms.paddingRight) || 0);
+    var d = hr - mr;
+    if (d > 0.5) root.style.setProperty('--tn-hdr-pr', (basePR + d) + 'px');
+  }
+  var t; function soon() { clearTimeout(t); t = setTimeout(align, 60); }
+  window.addEventListener('resize', soon);
+  window.addEventListener('load', soon);
+  if (document.readyState !== 'loading') soon(); else document.addEventListener('DOMContentLoaded', soon);
+  setTimeout(align, 400); setTimeout(align, 1200);
+  try { new MutationObserver(soon).observe(document.getElementById('dc-root') || document.body, { childList: true }); } catch (e) {}
+})();
