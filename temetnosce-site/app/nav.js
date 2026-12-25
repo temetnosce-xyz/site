@@ -92,3 +92,38 @@
     });
   }
 })();
+
+// ---- Birthday: the form works (digits only, HH : MM, "I don't know" toggles the hour)
+(function () {
+  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '') || 'Birthday';
+  if (here !== 'Birthday') return;
+  function init() {
+    var hour = document.querySelector('input[aria-label="Time of birth"]');
+    var box = document.querySelector('[role="checkbox"]');
+    var note = document.querySelector('[role="note"]');
+    if (!hour || !box) return setTimeout(init, 50);
+    var tick = box.querySelector('span');
+    function paint(on) {
+      box.setAttribute('aria-checked', on ? 'true' : 'false');
+      box.style.borderColor = on ? '#2FE6FF' : '#B79CFF52';
+      box.style.background = on ? '#2FE6FF14' : '#0D0A1F';
+      box.style.color = on ? '#C8F8FF' : '#A097C4';
+      if (tick) { tick.style.background = on ? '#2FE6FF' : 'transparent'; tick.style.border = on ? '0' : '1.5px solid #6E6590'; tick.textContent = on ? '✓' : ''; }
+      hour.disabled = on; hour.style.opacity = on ? '.45' : '1';
+      if (on) hour.value = '';
+      if (note) note.style.display = on ? '' : 'none';
+    }
+    box.style.cursor = 'pointer'; box.tabIndex = 0;
+    box.addEventListener('click', function () { paint(box.getAttribute('aria-checked') !== 'true'); if (!hour.disabled) hour.focus(); });
+    box.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); box.click(); } });
+    paint(false);
+    document.querySelectorAll('input[inputmode="numeric"]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var d = inp.value.replace(/\D/g, '');
+        if (inp === hour) { d = d.slice(0, 4); inp.value = d.length > 2 ? d.slice(0, 2) + ' : ' + d.slice(2) : d; }
+        else inp.value = d.slice(0, +inp.maxLength || 4);
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 50); }); else setTimeout(init, 50);
+})();
