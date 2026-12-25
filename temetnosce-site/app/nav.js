@@ -219,12 +219,36 @@
   function get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   window.tnName = function () { return get() || 'Earth89'; };
+  // Letters and numbers in any language (Korean, Japanese, Chinese, Thai, Cyrillic, Vietnamese…), 3–12 characters,
+  // one writing system per name so look-alike letters from two scripts cannot copy someone else's name.
+  var SCRIPTS = [/\p{Script=Latin}/u, /\p{Script=Hangul}/u, /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,
+    /\p{Script=Cyrillic}/u, /\p{Script=Thai}/u, /\p{Script=Greek}/u, /\p{Script=Arabic}/u];
+  var seg = (window.Intl && Intl.Segmenter) ? new Intl.Segmenter(undefined, { granularity: 'grapheme' }) : null;
+  function chars(v) { return seg ? Array.from(seg.segment(v), function (x) { return x.segment; }) : Array.from(v); }
+  function clean(v) {
+    v = (v || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu, '');
+    return chars(v).slice(0, 12).join('');
+  }
+  function oneScript(v) {
+    var used = SCRIPTS.filter(function (re) { return re.test(v); }).length;
+    var other = /\p{L}/u.test(v.replace(/[\p{Script=Latin}\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Cyrillic}\p{Script=Thai}\p{Script=Greek}\p{Script=Arabic}]/gu, '')) ? 1 : 0;
+    return used + other <= 1;
+  }
+  window.tnNameCheck = function (v) { var c = clean(v); return { value: c, ok: chars(c).length >= 3 && oneScript(c) }; };
+  function apply(t) {
+    var r = window.tnNameCheck(t.value);
+    if (r.value !== t.value) t.value = r.value;
+    if (r.ok) set(r.value);
+    t.style.borderBottomColor = r.ok ? '#FFC93C99' : '#FF3B3B';
+    t.title = r.ok ? '' : (oneScript(r.value) ? '3–12 letters or numbers' : 'Use one alphabet per name');
+  }
   document.addEventListener('input', function (e) {
     var t = e.target; if (!t || !t.classList || !t.classList.contains('k-nameIn')) return;
-    var v = t.value.replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
-    if (v !== t.value) t.value = v;
-    if (v.length >= 3) set(v);
-    t.style.borderBottomColor = v.length >= 3 ? '#FFC93C99' : '#FF3B3B';
+    if (e.isComposing) return; // let Korean, Japanese and Chinese input finish the character first
+    apply(t);
+  }, true);
+  document.addEventListener('compositionend', function (e) {
+    var t = e.target; if (t && t.classList && t.classList.contains('k-nameIn')) apply(t);
   }, true);
   // other screens: the sample name becomes the visitor's
   function swap(root) {
