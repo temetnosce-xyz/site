@@ -267,3 +267,29 @@
   setTimeout(align, 400); setTimeout(align, 1200);
   try { new MutationObserver(soon).observe(document.getElementById('dc-root') || document.body, { childList: true }); } catch (e) {}
 })();
+
+/* Pages drawn as a full screen (Gym, Level up) get the same left rail as the rest of the app */
+(function () {
+  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var ACTIVE = { GymSouls: 'gym', LevelUp: 'card' }[here];
+  if (!ACTIVE) return;
+  var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
+  var R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+  function build() {
+    if (document.getElementById('tn-rail') || document.querySelector('nav[aria-label="Main"]')) return;
+    var st = document.createElement('style');
+    st.textContent = '#tn-rail{position:fixed;left:0;top:0;bottom:0;width:72px;z-index:9990;box-sizing:border-box;border-right:1px solid #B79CFF1f;background:#0B0716e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0}' +
+      '#tn-rail a{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#A097C4;text-decoration:none}' +
+      '#tn-rail a:hover{color:#F7F3FF;background:#ffffff0d}#tn-rail a.on{color:#EE86E2;background:#E54BD31a;box-shadow:inset 0 0 0 1px #E54BD355}' +
+      'body{padding-left:72px;box-sizing:border-box}' +
+      '@media (max-width:760px){#tn-rail{top:auto;right:0;width:auto;height:60px;flex-direction:row;justify-content:space-around;padding:0 8px;border-right:0;border-top:1px solid #B79CFF1f}body{padding-left:0;padding-bottom:60px}}';
+    document.head.appendChild(st);
+    var nav = document.createElement('nav'); nav.id = 'tn-rail'; nav.setAttribute('aria-label', 'Main');
+    nav.innerHTML = R.map(function (r) {
+      return '<a href="#" data-go="r:' + r[1] + '" aria-label="' + r[0] + '" title="' + r[0] + '"' + (r[1] === ACTIVE ? ' class="on" aria-current="page"' : '') +
+        '><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[r[1]] + '"></path></svg></a>';
+    }).join('');
+    document.body.appendChild(nav);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
