@@ -133,7 +133,7 @@
 (function () {
   var PID = 'x4ok3-ftbwh-ttexr-6yq3b-mkqzd-5lbsh-gq7yv-wu4jq-2gtdz-jxojc-5pae';
   var SHORT = 'x4ok3-ftbwh…5pae';
-  var WALLETS = [['Binance Wallet', 'binance', '#F0B90B'], ['MetaMask', 'metamask', '#F6851B'], ['Trust Wallet', 'trust', '#3375BB'], ['OKX Wallet', 'okx', '#FFFFFF']];
+  var WALLETS = [['Binance Wallet', 'binance', '#F0B90B'], ['OKX Wallet', 'okx', '#FFFFFF'], ['Bitget Wallet', 'bitget', '#00F0FF'], ['Trust Wallet', 'trust', '#3375BB'], ['MetaMask', 'metamask', '#F6851B']];
   var css = '#tn-w{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:#05031099;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif;color:#F7F3FF}' +
     '#tn-w.on{display:flex}#tn-w .bx{position:relative;width:400px;max-width:calc(100vw - 32px);border-radius:20px;padding:1.5px;background:linear-gradient(160deg,#2FE6FF,#E54BD3 55%,#8B5CFF);box-shadow:0 30px 80px #000c,0 0 40px #E54BD333}' +
     '#tn-w .in{border-radius:19px;background:linear-gradient(180deg,#1A1433,#0E0A21);padding:22px}' +
@@ -163,7 +163,7 @@
   function pick() {
     var h = '<span class="k">SIGN IN · STEP 1 OF 3</span><h3>Connect your wallet</h3><p>Pick the wallet you already use. Signing in is free: nothing is sent, so there is no gas.</p><div class="ls">';
     WALLETS.forEach(function (x) { h += '<button class="it" type="button" data-w="' + x[0] + '">' + logo(x[1], x[2], x[0]) + x[0] + '<span class="sub">EVM</span></button>'; });
-    h += '</div><div class="or">OR</div><div class="ls" style="margin-top:4px"><button class="it" type="button" data-w="Internet Identity"><span class="lg" style="background:linear-gradient(135deg,#29ABE2,#ED1E79)">∞</span>Internet Identity<span class="sub">id.ai</span></button></div>';
+    h += '</div>';
     body.innerHTML = h;
     body.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { sign(b.getAttribute('data-w')); }; });
   }
