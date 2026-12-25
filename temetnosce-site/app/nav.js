@@ -282,7 +282,8 @@
       '#tn-rail a{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#A097C4;text-decoration:none}' +
       '#tn-rail a:hover{color:#F7F3FF;background:#ffffff0d}#tn-rail a.on{color:#EE86E2;background:#E54BD31a;box-shadow:inset 0 0 0 1px #E54BD355}' +
       'body{padding-left:72px;box-sizing:border-box}' +
-      '@media (max-width:760px){#tn-rail{top:auto;right:0;width:auto;height:60px;flex-direction:row;justify-content:space-around;padding:0 8px;border-right:0;border-top:1px solid #B79CFF1f}body{padding-left:0;padding-bottom:60px}}';
+      '@media (max-width:760px){#tn-rail{width:60px}#tn-rail a{width:40px;height:40px}body{padding-left:60px}}' +
+      '';
     document.head.appendChild(st);
     var nav = document.createElement('nav'); nav.id = 'tn-rail'; nav.setAttribute('aria-label', 'Main');
     nav.innerHTML = R.map(function (r) {
@@ -292,4 +293,45 @@
     document.body.appendChild(nav);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build); else build();
+})();
+
+/* Gym is drawn at a fixed 1240px width: shrink it on laptops, reflow it on phones */
+(function () {
+  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  if (here !== 'GymSouls') return;
+  var BOX = '#dc-root [style*="width: 1240px; display: flex"]';
+  var st = document.createElement('style');
+  st.textContent =
+    '@media (min-width:901px){' + BOX + '{zoom:var(--tn-fit,1)}}' +
+    '@media (max-width:900px){' +
+      BOX + '{width:100%!important;padding:0 14px;box-sizing:border-box;overflow-x:auto;-webkit-overflow-scrolling:touch}' +
+      BOX + '>*:not([data-arena]){position:sticky;left:0;max-width:calc(100vw - 60px - 28px);box-sizing:border-box}' +
+      BOX + '>div:first-child{flex-wrap:wrap}' +
+      BOX + '>[style*="repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}' +
+      '#dc-root [data-arena]{flex:none;zoom:.62}' +
+      BOX + ' h1{font-size:24px!important}' +
+    '}';
+  document.head.appendChild(st);
+  function fit() {
+    var k = Math.min(1, (document.documentElement.clientWidth - 72 - 40) / 1240);
+    document.documentElement.style.setProperty('--tn-fit', String(Math.max(0.5, k)));
+  }
+  fit(); window.addEventListener('resize', fit);
+})();
+
+/* Level up on phones: stat rows stack their controls under the label */
+(function () {
+  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  if (here !== 'LevelUp') return;
+  var ROW = '#dc-root [style*="grid-template-columns: minmax(0, 1fr) 96px auto"]';
+  var st = document.createElement('style');
+  st.textContent = '@media (max-width:760px){' +
+    ROW + '{grid-template-columns:minmax(0,1fr) auto!important;gap:10px 12px!important;padding:12px 14px!important}' +
+    ROW + '>:last-child{grid-column:1 / -1}' +
+    '#dc-root section[style*="flex: 2 1 640px"]{flex-basis:100%!important;padding:18px!important}' +
+    '#dc-root section[style*="flex: 1 1 360px"]{flex-basis:100%!important}' +
+    '#dc-root section[style*="minmax(280px"]{grid-template-columns:minmax(0,1fr)!important}' +
+    '#dc-root [style*="max-width: 1344px"]{padding:0 14px;box-sizing:border-box}' +
+  '}';
+  document.head.appendChild(st);
 })();
