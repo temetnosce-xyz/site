@@ -16,14 +16,14 @@
     HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', GQ: 'es'
   };
   var KEY = 'tn_lang', LOCAL = 'tn_lang_local', dicts = {}, lang = 'en', local = null, busy = false;
-  var CSS = '#tn-lang{position:relative;display:inline-flex;align-items:center;flex:none;height:40px;padding:3px;box-sizing:border-box;border-radius:12px;border:1px solid #B79CFF3d;background:#140F2Ee6;margin-left:auto;margin-right:10px}' +
+  var CSS = '#tn-lang{position:relative;display:inline-flex;align-items:center;flex:none;height:40px;padding:3px;box-sizing:border-box;border-radius:12px;border:1px solid #B79CFF3d;background:#140F2Ee6;margin-left:auto;margin-right:-14px}' +
     '#tn-lang .cr{margin-left:5px;font-size:9px;opacity:.8}' +
     '#tn-lang .mn{position:absolute;right:0;top:46px;z-index:60;min-width:190px;padding:6px;border-radius:12px;border:1px solid #B79CFF3d;background:#120D2Af7;box-shadow:0 16px 40px #000a;display:none}' +
     '#tn-lang.open .mn{display:block}#tn-lang .mn button{display:flex;width:100%;height:34px;align-items:center;justify-content:space-between;padding:0 10px;border-radius:8px;color:#D4CCEE;font-weight:500;letter-spacing:0}' +
     '#tn-lang .mn button:hover{background:#E54BD31f;color:#F7F3FF}#tn-lang .mn button.cur{color:#F4B5EE;background:#E54BD32e}#tn-lang .mn button.cur:after{content:"✓"}' +
     '#tn-lang button{height:32px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#A097C4;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}' +
     '#tn-lang button.on{background:#E54BD3;color:#fff;box-shadow:0 0 12px #E54BD355}#tn-lang button:not(.on):hover{color:#F7F3FF}' +
-    '@media (max-width:760px){#tn-lang{height:34px;margin-right:6px}#tn-lang button{height:26px;padding:0 8px;font-size:11px}}';
+    '@media (max-width:760px){#tn-lang{height:34px}#tn-lang button{height:26px;padding:0 8px;font-size:11px}}';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function fromBrowser() {
