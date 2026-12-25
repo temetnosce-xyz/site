@@ -163,7 +163,7 @@
   function pick() {
     var h = '<span class="k">SIGN IN · STEP 1 OF 3</span><h3>Connect your wallet</h3><p>Pick the wallet you already use. Signing in is free: nothing is sent, so there is no gas.</p><div class="ls">';
     WALLETS.forEach(function (x) { h += '<button class="it" type="button" data-w="' + x[0] + '">' + logo(x[1], x[2], x[0]) + x[0] + '<span class="sub">EVM</span></button>'; });
-    h += '</div><div class="or">NO WALLET YET</div><div class="ls" style="margin-top:4px"><button class="it" type="button" data-w="Internet Identity"><span class="lg" style="background:linear-gradient(135deg,#29ABE2,#ED1E79)">∞</span>Internet Identity<span class="sub">ICP</span></button></div>';
+    h += '</div><div class="or">OR</div><div class="ls" style="margin-top:4px"><button class="it" type="button" data-w="Internet Identity"><span class="lg" style="background:linear-gradient(135deg,#29ABE2,#ED1E79)">∞</span>Internet Identity<span class="sub">id.ai</span></button></div>';
     body.innerHTML = h;
     body.querySelectorAll('[data-w]').forEach(function (b) { b.onclick = function () { sign(b.getAttribute('data-w')); }; });
   }
