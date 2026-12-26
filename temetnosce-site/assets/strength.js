@@ -43,7 +43,7 @@
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle('tnS-off', !e.isIntersecting); });
   }, { rootMargin: '200px 0px' }) : null;
-  function watch() { if (io) document.querySelectorAll('.tnS-fit').forEach(function (b) { if (!b.__io) { b.__io = 1; io.observe(b); } }); }
+  function watch() { if (io) document.querySelectorAll('.tnS-fit').forEach(function (b) { var t = b.closest('.duelWide') || b; if (!t.__io) { t.__io = 1; io.observe(t); } }); }
   var t;
   function soon() { clearTimeout(t); t = setTimeout(function () { fit(); watch(); }, 30); }
   window.addEventListener('resize', soon);
