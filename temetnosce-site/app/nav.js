@@ -277,7 +277,7 @@
 /* Keep the top-bar buttons inside the same right edge as the page content */
 (function () {
   var st = document.createElement('style');
-  st.textContent = 'header{padding-right:var(--tn-hdr-pr,24px)!important}';
+  st.textContent = 'header{padding-right:24px!important}';
   document.head.appendChild(st);
   var root = document.documentElement;
   function align() {
@@ -372,10 +372,12 @@
   var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   var LOGO = '<span style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3A1670,#160E36);box-shadow:0 0 0 1.5px #E54BD388,0 0 14px #E54BD344;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family:\'EB Garamond\',serif;font-weight:600;font-size:18px;letter-spacing:.18em;line-height:1;color:#F7F3FF;white-space:nowrap">TEMET NOSCE</span></span>';
   var CHIP = 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px';
-  var RIGHT = '<span style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
-    '<span style="' + CHIP + ';font-family:\'JetBrains Mono\',monospace">1,240 <span style="color:#A097C4">AETHER</span></span>' +
-    '<span data-go="r:me" style="cursor:pointer;' + CHIP + '">' + ((function () { try { return localStorage.getItem('tn_name') || 'Juno89'; } catch (e) { return 'Juno89'; } })()) + ' <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
-    '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;min-height:38px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#E54BD3,#8B5CFF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 0 16px #E54BD355">Fight now →</a></span>';
+  var NM = (function () { try { return localStorage.getItem('tn_name') || 'Juno89'; } catch (e) { return 'Juno89'; } })();
+  var RIGHT = '<span class="tn-right" style="margin-left:auto;display:flex;align-items:center;gap:8px">' +
+    '<span title="Your wallet on BNB Smart Chain" style="display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px;white-space:nowrap;font-family:\'JetBrains Mono\',monospace"><span aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:#2BF5A6;box-shadow:0 0 8px #2BF5A6"></span>0x3f…a9c1</span>' +
+    '<span style="display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px;white-space:nowrap;font-family:\'JetBrains Mono\',monospace">1,240 <span style="color:#A097C4">AETHER</span></span>' +
+    '<span data-go="r:me" title="My page" style="cursor:pointer;display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px;white-space:nowrap">' + NM + ' <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
+    '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;height:38px;box-sizing:border-box;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#E54BD3,#8B5CFF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 0 16px #E54BD355">Fight now →</a></span>';
   var TITLE = { GymSouls: 'Gym', LevelUp: 'Level up', AddHour: 'Your card' }[here];
   var ONBOARD = here === 'LoginFlow';
   if (!TITLE && !ONBOARD) return;
@@ -457,4 +459,11 @@
     });
   }
   setInterval(mark, 800); setTimeout(mark, 200);
+})();
+
+/* Top bar on phones: keep the name and the main button, let the rest wrap */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '@media (max-width:900px){.tn-right{flex-wrap:wrap;justify-content:flex-end}.tn-right>span:first-child{display:none!important}}@media (max-width:560px){.tn-right>span:nth-child(2){display:none!important}}';
+  document.head.appendChild(st);
 })();
