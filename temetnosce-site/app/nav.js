@@ -13,11 +13,12 @@
     ['Stadium · duel', 'CardDuel', 'Play'],
     ['Gym · The Mist', 'GymSouls', 'Play'],
     ['Workshop · Delphic cube', 'CubeWorkshop', 'Play'],
-    ['Shop', 'Shop', 'Market']
+    ['Shop', 'Shop', 'Market'],
+    ['My page', 'Me', 'You']
   ];
   // keys used by the side rail (r:) and by the places on the map (p:)
   var GO = {
-    'r:map': 'Home', 'r:card': 'CardChart', 'r:stadium': 'CardDuel', 'r:gym': 'GymSouls', 'r:reading': 'Reading', 'r:shop': 'Shop',
+    'r:map': 'Home', 'r:card': 'CardChart', 'r:stadium': 'CardDuel', 'r:gym': 'GymSouls', 'r:reading': 'Reading', 'r:shop': 'Shop', 'r:me': 'Me',
     'p:reading': 'CardChart', 'p:sun': 'Reading', 'p:stones': 'Pro', 'p:cube': 'CubeWorkshop', 'p:spring': 'Home',
     'p:gym': 'GymSouls', 'p:stadium': 'CardDuel', 'p:shop': 'Shop'
   };
@@ -373,7 +374,7 @@
   var CHIP = 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px';
   var RIGHT = '<span style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
     '<span style="' + CHIP + ';font-family:\'JetBrains Mono\',monospace">1,240 <span style="color:#A097C4">AETHER</span></span>' +
-    '<span style="' + CHIP + '">Juno89 <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
+    '<span data-go="r:me" style="cursor:pointer;' + CHIP + '">Juno89 <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
     '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;min-height:38px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#E54BD3,#8B5CFF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 0 16px #E54BD355">Fight now →</a></span>';
   var TITLE = { GymSouls: 'Gym', LevelUp: 'Level up', AddHour: 'Your card' }[here];
   var ONBOARD = here === 'LoginFlow';
@@ -445,4 +446,15 @@
   }
   function go() { lang().then(run); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 120); }); else setTimeout(go, 120);
+})();
+
+/* The name chip in every top bar opens My page */
+(function () {
+  function mark() {
+    document.querySelectorAll('header span').forEach(function (s) {
+      if (s.getAttribute('data-go')) return;
+      if (/^\S+\s+Lv\s*\d+$/.test((s.textContent || '').trim()) && s.children.length <= 1) { s.setAttribute('data-go', 'r:me'); s.style.cursor = 'pointer'; s.title = 'My page'; }
+    });
+  }
+  setInterval(mark, 800); setTimeout(mark, 200);
 })();

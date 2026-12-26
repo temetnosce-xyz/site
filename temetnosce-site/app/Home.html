@@ -70,7 +70,6 @@ button:active,a:active{transform:scale(.96)}
 <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #EE86E2">TODAY · <span style="color: #FF3B3B; text-shadow: 0 0 10px #FF3B3B88">A FIRE DAY</span> · THU 19 NOV</span>
 <h1 style="margin: 0; font-weight: 700; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em">Good evening, Juno89.</h1>
 <p style="margin: 0; max-width: 620px; font-size: 15px; line-height: 1.6; color: #D4CCEE">A Fire day sits on your Citrine. Push one thing through today instead of polishing three. Your card fought 3 duels while you were away.</p>
-<div aria-label="This week" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{week}}" as="w" hint-placeholder-count="7"><span style="{{w.style}}"><span style="font-size: 10px; letter-spacing: .1em; color: #A097C4">{{w.d}}</span><span style="{{w.elStyle}}">{{w.el}}</span><span style="{{w.starStyle}}">★</span></span></sc-for><span style="margin-left: 6px; font-size: 12px; color: #B9AEDB"><span style="color: #FFC93C">★</span> your day · +5% in duels</span></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px">
 <button type="button" onClick="{{claim}}" aria-pressed="{{claimed}}" style="{{claimStyle}}">{{claimLabel}}</button>
 <a href="#" style="display: flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #B79CFF3d; color: #D4CCEE; text-decoration: none; font-size: 13.5px">Read today →</a>
@@ -122,11 +121,11 @@ button:active,a:active{transform:scale(.96)}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #B79CFF29">
 <sc-for list="{{away}}" as="w" hint-placeholder-count="4"><div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px)"><span style="font-size: 12px; color: #A097C4">{{w.k}}</span><span style="{{w.vStyle}}"><span class="odo"><sc-for list="{{w.v}}" as="d" hint-placeholder-count="5"><span class="dg"><span style="{{d.s}}"><sc-for list="{{d.st}}" as="c" hint-placeholder-count="20"><span>{{c}}</span></sc-for></span></span></sc-for></span></span></div></sc-for>
 </div>
-<div style="padding: 12px 18px; font-size: 12.5px; line-height: 1.55; color: #D4CCEE">Found <span style="font-family: 'JetBrains Mono', monospace; color: #FFC93C">#08134</span> Chipped Citrine · auto hunt 3h 40m left</div>
+<div style="padding: 12px 18px; font-size: 12.5px; line-height: 1.55; color: #D4CCEE">Players challenged your card while you were away. Real-player wins pay double AETHER.</div>
 </section>
 
 <section aria-label="Live tape" style="border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden">
-<div style="display: flex; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Live tape</span><span style="font-size: 12.5px; color: #A097C4">every duel and find</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #B79CFF29"><span style="font-weight: 600; font-size: 15px">Live tape</span><span style="font-size: 12.5px; color: #A097C4">every duel, merge and blessing</span></div>
 <table style="width: 100%; border-collapse: collapse; font-size: 12.5px">
 <tbody>
 <sc-for list="{{tape}}" as="t" hint-placeholder-count="7">
@@ -149,7 +148,7 @@ button:active,a:active{transform:scale(.96)}
 <div style="{{ds.textBox}}">
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .18em; color: #FF8A8A">THE ORACLE’S BLESSING · A FIRE DAY</span>
 <span style="font-size: 30px; font-weight: 700; color: #FFFFFF; text-shadow: 0 0 24px #FF3B3B">Ruby</span>
-<span style="font-size: 14.5px; line-height: 1.55; color: #D4CCEE; max-width: 340px; text-align: center">Each day the Oracle gives one stone of the day’s element. Fire feeds your Earth: today and the next two days are your days, +5% in duels.</span>
+<span style="font-size: 14.5px; line-height: 1.55; color: #D4CCEE; max-width: 340px; text-align: center">Each day the Oracle gives one stone of the day’s element. Fire feeds your Earth, so today is your day: +5% in duels.</span>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: #A097C4">CHIPPED · +1 IN YOUR INVENTORY</span>
 <button type="button" onClick="{{dsClose}}" style="margin-top: 8px; min-height: 46px; padding: 0 28px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #FF3B3B, #E54BD3); color: #FFFFFF; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 0 24px #FF3B3B66">Keep it</button>
 </div>
@@ -170,8 +169,8 @@ class Component extends DCLogic {
     const G = [
       ['YOU', VIO, [['Your card', 'Your eight seats and your reading', 'reading', '', 'card'], ['The Oracle', 'Today’s blessing · a Ruby', 'sun', CL ? '' : '1 FREE', 'reading']]],
       ['STONES', GOLD, [['Inventory', 'Your stones · 19 / 20', 'stones', ''], ['Delphic Cube', 'Merge three into one', 'cube', '']]],
-      ['PLAY', PINK, [['Gym', 'Hunt while you sleep', 'gym', 'ON'], ['Stadium', 'Duels · 7 / 10 today', 'stadium', '3 NEW']]],
-      ['MARKET', CY, [['Shop', 'Pets, stones, cosmetics', 'shop', 'NEW']]]
+      ['PLAY', PINK, [['Stadium', 'Players and practice bots', 'stadium', '3 NEW'], ['Gym', 'Wake the sleeping souls', 'gym', '']]],
+      ['MARKET', CY, [['Shop', 'Pets, stones, passes, looks', 'shop', 'NEW']]]
     ];
     const hours = [12, 18, 9, 6, 4, 3, 5, 9, 14, 22, 31, 38, 44, 41, 36, 40, 52, 61, 70, 82, 76, 68, 58, 47];
     const odo = (str, base) => String(str).split('').map((ch, i) => /\d/.test(ch) ? { st: '01234567890123456789'.split(''), s: 'display: flex; flex-direction: column; --y: calc(-1.25em * ' + (+ch + 10) + '); animation: odo 1.9s cubic-bezier(.15,.85,.25,1) ' + (base + i * 0.07).toFixed(2) + 's both;' } : { st: [ch === ' ' ? ' ' : ch], s: 'display: flex; flex-direction: column;' });
@@ -200,8 +199,8 @@ class Component extends DCLogic {
         aStyle: '--c: ' + col + '; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid #B79CFF29; background: #0D0A1Fcc; text-decoration: none; color: #F7F3FF; min-width: 0;',
         icon: 'flex: none; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: ' + col + '; background: radial-gradient(circle at 35% 30%, ' + col + '44, ' + col + '11); box-shadow: inset 0 0 0 1px ' + col + '55, 0 0 12px ' + col + '22;',
         noteStyle: note ? 'flex: none; padding: 3px 7px; border-radius: 6px; border: 1px solid ' + col + '88; background: ' + col + '14; color: ' + col + '; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 600;' + (/NEW|FREE/.test(note) ? ' animation: notePulse 1.8s ease-in-out infinite;' : '') : 'display: none;' })) })),
-      away: [['Sleepers caught', '212', '#F7F3FF'], ['AETHER', '+212', CY], ['level', '14 → 15', GOLD], ['duels', '2 W · 1 L', '#F7F3FF']].map(([k, v, c], i) => ({ k, v: odo(v, 0.8 + i * 0.12), vStyle: 'font-family: JetBrains Mono, monospace; font-weight: 600; font-size: 20px; color: ' + c + ';' + (c !== '#F7F3FF' ? ' text-shadow: 0 0 12px ' + c + '77;' : '') })),
-      tape: [['8s', 'Mira8779', 'WIN', '+100 vs Kael3301'], ['14s', 'Sora512', 'FOUND', 'Flawless Sapphire'], ['21s', 'Rin2207', 'WIN', '+50 vs Tae9031'], ['33s', 'Hana118', 'MERGE', 'Normal → Flawless'], ['47s', 'Kael3301', 'LOSS', '−100 vs Mira8779'], ['1m', 'Tae9031', 'FOUND', 'Chipped Ruby'], ['1m', 'Juno89', 'WIN', '+100 vs Sora512']].map(([age, who, tag, what], i) => ({ age, who, tag, what, row: 'border-top: 1px solid #B79CFF17; animation: tapeIn .5s cubic-bezier(.2,.8,.2,1) ' + (0.6 + i * 0.09).toFixed(2) + 's both' + (i === 0 ? ', tapeNew 4s ease-out 1.2s infinite' : '') + ';', tagStyle: 'padding: 2px 7px; border-radius: 5px; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 600; border: 1px solid ' + (tag === 'WIN' ? CY : tag === 'LOSS' ? '#C7B8D9' : tag === 'FOUND' ? GOLD : VIO) + '; color: ' + (tag === 'WIN' ? CY : tag === 'LOSS' ? '#EE86E2' : tag === 'FOUND' ? GOLD : '#B9A2FF') + ';' }))
+      away: [['challenges', '3', '#F7F3FF'], ['your card', '2 W · 1 L', '#F7F3FF'], ['AETHER', '+60', CY], ['rank', '#1,180', GOLD]].map(([k, v, c], i) => ({ k, v: odo(v, 0.8 + i * 0.12), vStyle: 'font-family: JetBrains Mono, monospace; font-weight: 600; font-size: 20px; color: ' + c + ';' + (c !== '#F7F3FF' ? ' text-shadow: 0 0 12px ' + c + '77;' : '') })),
+      tape: [['8s', 'Mira8779', 'WIN', '+100 vs Kael3301'], ['14s', 'Sora512', 'BLESSED', 'Chipped Ruby'], ['21s', 'Rin2207', 'WIN', '+50 vs Tae9031'], ['33s', 'Hana118', 'MERGE', 'Normal → Flawless'], ['47s', 'Kael3301', 'LOSS', '−100 vs Mira8779'], ['1m', 'Tae9031', 'BLESSED', 'Chipped Ruby'], ['1m', 'Juno89', 'WIN', '+100 vs Sora512']].map(([age, who, tag, what], i) => ({ age, who, tag, what, row: 'border-top: 1px solid #B79CFF17; animation: tapeIn .5s cubic-bezier(.2,.8,.2,1) ' + (0.6 + i * 0.09).toFixed(2) + 's both' + (i === 0 ? ', tapeNew 4s ease-out 1.2s infinite' : '') + ';', tagStyle: 'padding: 2px 7px; border-radius: 5px; font-family: JetBrains Mono, monospace; font-size: 10.5px; font-weight: 600; border: 1px solid ' + (tag === 'WIN' ? CY : tag === 'LOSS' ? '#C7B8D9' : tag === 'BLESSED' ? GOLD : VIO) + '; color: ' + (tag === 'WIN' ? CY : tag === 'LOSS' ? '#EE86E2' : tag === 'BLESSED' ? GOLD : '#B9A2FF') + ';' }))
     };
   }
 }
