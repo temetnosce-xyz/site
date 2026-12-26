@@ -20,7 +20,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-str-go]'); if (!b) return;
-    var root = b.closest('.tnS'); if (!root) return;
+    var root = b.closest('.duelWide') || b.closest('.tnS'); if (!root) return;
     var s = +b.getAttribute('data-str-go');
     root.querySelectorAll('[data-i]').forEach(function (el) {
       var i = +el.getAttribute('data-i');
