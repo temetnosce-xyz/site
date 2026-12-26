@@ -393,15 +393,33 @@
 /* AddHour on phones */
 (function(){if(!/AddHour/.test(location.pathname))return;var st=document.createElement('style');st.textContent='@media (max-width:760px){#dc-root input{min-width:0;width:100%}}';document.head.appendChild(st);})();
 
-/* Reveal: the name field types itself once, like someone trying to write "테멧" with the keyboard still in English */
+/* Reveal: the name field types itself once, in the visitor's language.
+   Language: the one picked on the site, else the country from /api/geo, else the browser, else English. */
 (function () {
   if (!/Reveal/.test(location.pathname)) return;
   var st = document.createElement('style');
   st.textContent = '.k-caret{position:absolute;top:50%;width:2px;height:24px;margin-top:-12px;background:#FFC93C;box-shadow:0 0 6px #FFC93C;animation:kCaret 1s steps(1) infinite;pointer-events:none}@keyframes kCaret{50%{opacity:0}}';
   document.head.appendChild(st);
-  function run() {
-    var inp = document.querySelector('.k-nameIn'); if (!inp) return setTimeout(run, 200);
-    try { if (localStorage.getItem('tn_name')) return; } catch (e) {}
+  var BY_COUNTRY = { KR: 'ko', JP: 'ja', CN: 'zh', SG: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', TH: 'th', RU: 'ru', BY: 'ru', KZ: 'ru', KG: 'ru' };
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function pick(l) { l = (l || '').toLowerCase(); var b = l.split('-')[0]; return ['ko', 'ja', 'zh', 'th', 'ru'].indexOf(b) >= 0 ? b : 'en'; }
+  function lang() {
+    var chosen = ls('tn_lang'); if (chosen) return Promise.resolve(pick(chosen));
+    var local = ls('tn_lang_local'); if (local) return Promise.resolve(pick(local));
+    return fetch('/api/geo', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (g) { if (g && g.country) return BY_COUNTRY[g.country] || 'en'; return pick((navigator.languages || [navigator.language])[0]); });
+  }
+  // a script is a list of moves: ['type', [frames...], holdLast] or ['erase', toLength]
+  var SCRIPTS = {
+    ko: [['type', ['x', 'xp', 'xpa', 'xpap', 'xpapt'], 900], ['erase', 0], ['type', ['ㅌ', '테', '테ㅁ', '테메', '테멧'], 0]],
+    ru: [['type', ['N', 'Nt', 'Ntv', 'Ntvt', 'Ntvtn'], 900], ['erase', 0], ['type', ['Т', 'Те', 'Тем', 'Теме', 'Темет'], 0]],
+    ja: [['type', ['t', 'て', 'てm', 'てめ', 'てめt', 'てめと'], 650], ['type', ['テメト'], 0]],
+    zh: [['type', ['t', 'te', 'tem', 'teme', 'temei'], 650], ['type', ['特梅'], 0]],
+    th: [['type', ['เ', 'เท', 'เทเ', 'เทเม', 'เทเมท'], 0]],
+    en: [['type', ['T', 'Te', 'Tem', 'Temt', 'Temte'], 700], ['erase', 3], ['type', ['Teme', 'Temet'], 0]]
+  };
+  function run(L) {
+    var inp = document.querySelector('.k-nameIn'); if (!inp) return setTimeout(function () { run(L); }, 200);
     var pill = inp.closest('label'), stop = false, timer;
     var caret = document.createElement('span'); caret.className = 'k-caret'; caret.setAttribute('aria-hidden', 'true');
     var cv = document.createElement('canvas').getContext('2d');
@@ -411,21 +429,20 @@
     }
     function end() { stop = true; clearTimeout(timer); if (caret.parentNode) caret.parentNode.removeChild(caret); }
     ['focus', 'pointerdown', 'keydown'].forEach(function (ev) { inp.addEventListener(ev, end, { once: true }); });
-    // each step: [value, wait ms]
-    var start = inp.value, steps = [], i;
-    for (i = start.length - 1; i >= 0; i--) steps.push([start.slice(0, i), 70]);
-    steps.push(['', 380]);
-    'xpapt'.split('').forEach(function (c, k, a) { steps.push(['xpapt'.slice(0, k + 1), k === a.length - 1 ? 900 : 150]); });
-    for (i = 4; i >= 0; i--) steps.push(['xpapt'.slice(0, i), 90]);
-    steps.push(['', 420]);
-    ['ㅌ', '테', '테ㅁ', '테메', '테멧'].forEach(function (v, k, a) { steps.push([v, k === a.length - 1 ? 1600 : 170]); });
+    var steps = [], cur = inp.value, i;
+    for (i = cur.length - 1; i >= 0; i--) steps.push([cur.slice(0, i), 60]);
+    steps.push(['', 380]); cur = '';
+    (SCRIPTS[L] || SCRIPTS.en).forEach(function (m) {
+      if (m[0] === 'type') m[1].forEach(function (v, k, a) { steps.push([v, k === a.length - 1 ? (m[2] || 400) : 160]); cur = v; });
+      else { for (i = cur.length - 1; i >= m[1]; i--) steps.push([cur.slice(0, i), 85]); steps[steps.length - 1][1] = 380; cur = cur.slice(0, m[1]); }
+    });
     var n = 0;
     function tick() {
-      if (stop) return;
-      if (n >= steps.length) return;
+      if (stop || n >= steps.length) return;
       inp.value = steps[n][0]; place(); timer = setTimeout(tick, steps[n][1]); n++;
     }
     timer = setTimeout(function () { if (stop) return; pill.appendChild(caret); place(); timer = setTimeout(tick, 700); }, 5200);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 120); }); else setTimeout(run, 120);
+  function go() { lang().then(run); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 120); }); else setTimeout(go, 120);
 })();
