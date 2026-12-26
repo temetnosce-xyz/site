@@ -70,11 +70,11 @@ button:active,a:active{transform:scale(.96)}
 </header>
 
 <nav aria-label="Reading" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" style="{{t.style}}">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">Thu 19 Nov 2026</span>
 </nav>
 
-<main style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px 24px 56px; box-sizing: border-box; width: 100%">
+<main style="{{todayMain}}">
 
 <!-- the holy place, wide 3D -->
 <section aria-label="Inside the temple. Click the floor or use the arrow keys to walk." ref="{{stageRef}}" onClick="{{walkTo}}" style="cursor: pointer; user-select: none; position: relative; width: 100%; max-width: 1240px; aspect-ratio: 2 / 1; border-radius: 20px; overflow: hidden; border: 1px solid #FFC93C33; background: #0B0819; box-shadow: 0 0 50px #FFC93C14; container-type: inline-size">
@@ -193,6 +193,17 @@ button:active,a:active{transform:scale(.96)}
 <span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px; color: #B9AEDB">γνῶθι σεαυτόν</span>
 </section>
 
+</main>
+<main style="{{otherMain}}">
+<section style="width: 100%; max-width: 1040px; display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #EE86E2">{{panel.kicker}}</span>
+<h1 style="margin: 0; font-size: 34px; font-weight: 700; color: #F7F3FF">{{panel.title}}</h1>
+<p style="margin: 0; max-width: 680px; font-size: 16px; line-height: 1.6; color: #B9AEDB">{{panel.intro}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 6px">
+<sc-for list="{{panel.items}}" as="it" hint-placeholder-count="5"><div style="{{it.style}}"><span style="{{it.kStyle}}">{{it.k}}</span><span style="font-weight: 700; font-size: 19px; color: #F7F3FF">{{it.v}}</span><span style="font-size: 14px; line-height: 1.55; color: #B9AEDB">{{it.d}}</span></div></sc-for>
+</div>
+<a href="{{panel.href}}" style="{{panel.linkStyle}}">{{panel.link}}</a>
+</section>
 </main>
 </div>
 </div>
@@ -343,10 +354,23 @@ class Component extends DCLogic {
       img: 'width: 100%; height: 100%; filter: drop-shadow(0 0 16px #FFC93C) drop-shadow(0 -6px 14px #FF8A3C55);',
       tag: 'position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-family: JetBrains Mono, monospace; font-size: 16px; font-weight: 700; color: #FFF3CF; padding: 2px 10px; border-radius: 999px; background: #FFC93C33; border: 1px solid #FFC93C99; box-shadow: 0 0 12px #FFC93C55;'
     };
+    const TABI = (this.state && this.state.tab != null) ? this.state.tab : 1;
+    const COL = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+    const card = (k, el, v, d) => ({ k, v, d, kStyle: "font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .14em; color: " + COL[el], style: 'display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 16px; border: 1px solid ' + COL[el] + '40; background: radial-gradient(circle at 0% 0%, ' + COL[el] + '14, #15102F 60%)' });
+    const PANELS = {
+      0: { kicker: 'YOUR CHART', title: 'You were born Earth.', intro: 'Steady ground. People lean on you, and you hold. Fire is strong in your eight seats, and Metal and Water are missing.', items: [card('YOUR NATURE', 'EARTH', 'Steady, loyal, patient', 'You are the one people hand the hard job to.'), card('YOUR STRENGTH', 'FIRE', 'Fire ×5', 'Warmth and drive that push you forward. Too much can burn you out.'), card('YOUR LACK', 'WATER', 'No Metal, no Water', 'Rest and letting go do not come easily. A Water cat fills the gap in the game.')], link: 'See your eight seats →', href: 'CardChart.dc.html' },
+      2: { kicker: 'THIS YEAR', title: '2027 · a Fire year', intro: 'Fire feeds Earth. A year to build on what you already have.', items: [card('SPRING', 'WOOD', 'Hold your ground', 'Pressure at work. Do not give way on what matters.'), card('SUMMER', 'FIRE', 'Your strongest season', 'Push the plan you keep postponing.'), card('AUTUMN', 'METAL', 'Count what you made', 'Slow down and keep what you earned.'), card('WINTER', 'WATER', 'Rest', 'Too much Fire burns you out. Sleep more.')], link: 'Back to today →', href: 'Reading.dc.html' },
+      3: { kicker: 'RELATIONSHIPS', title: 'Who you click with', intro: 'Elements feed and check one another. Here is how others meet your Earth.', items: [card('FIRE', 'FIRE', 'Feeds you', 'Warm friends who lift you up.'), card('METAL', 'METAL', 'You feed them', 'People you help without thinking.'), card('EARTH', 'EARTH', 'Like you', 'Easy together, and sometimes stubborn together.'), card('WOOD', 'WOOD', 'Checks you', 'Rivals who make you grow.'), card('WATER', 'WATER', 'You check them', 'Keep it gentle with them.')], link: 'Back to today →', href: 'Reading.dc.html' },
+      4: { kicker: 'COMMUNITY', title: 'Today in the temple', intro: '4,812 came to pray today. Here is who they were.', items: [card('MOST COMMON SOUL', 'FIRE', 'Fire · 31%', 'A warm crowd today.'), card('YOUR ELEMENT', 'EARTH', 'Earth · 22%', 'About one in five, like you.'), card('BLESSINGS GIVEN', 'METAL', '3,960', 'Most came before noon.'), card('DUELS FOUGHT', 'WATER', '18,204', 'Speed won the most duels today.')], link: 'Back to today →', href: 'Reading.dc.html' }
+    };
+    const PANEL = Object.assign({}, PANELS[TABI] || PANELS[0], { linkStyle: 'align-self: flex-start; margin-top: 6px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #B79CFF3d; background: #15102F; color: #F4B5EE; text-decoration: none; font-size: 14px' });
     const AREAS = [['Work', 9, 'EARTH', 'Your best area today. Close the deal.'], ['Money', 6, 'METAL', 'Hold. Don’t spend on a whim.'], ['Love', 5, 'FIRE', 'Warm but loud. Listen more than you talk.'], ['Health', 7, 'WOOD', 'Good energy. Go to bed early.'], ['Mind', 4, 'WATER', 'A little foggy after dark. Write things down.']];
     return {
       rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === 4 ? '#EE86E2' : '#A097C4') + '; background: ' + (i === 4 ? '#E54BD31a' : 'transparent') + ';' + (i === 4 ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
-      tabs: ['Your chart', 'Today', 'This year', 'Relationships', 'Community'].map((label, i) => ({ label, style: 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer; border: 1px solid ' + (i === 1 ? '#FFC93C' : '#B79CFF3d') + '; background: ' + (i === 1 ? '#FFC93C1a' : '#15102F') + '; color: ' + (i === 1 ? '#FFF3CF' : '#D4CCEE') + ';' + (i === 1 ? ' font-weight: 600;' : '') })),
+      todayMain: 'display: ' + (TABI === 1 ? 'flex' : 'none') + '; flex-direction: column; align-items: center; gap: 20px; padding: 24px 24px 56px; box-sizing: border-box; width: 100%',
+      otherMain: 'display: ' + (TABI === 1 ? 'none' : 'flex') + '; justify-content: center; padding: 36px 24px 64px; box-sizing: border-box; width: 100%',
+      panel: PANEL,
+      tabs: ['Your chart', 'Today', 'This year', 'Relationships', 'Community'].map((label, i) => ({ label, on: String(i === TABI), go: () => this.setState({ tab: i }), style: 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer; border: 1px solid ' + (i === TABI ? '#FFC93C' : '#B79CFF3d') + '; background: ' + (i === TABI ? '#FFC93C1a' : '#15102F') + '; color: ' + (i === TABI ? '#FFF3CF' : '#D4CCEE') + ';' + (i === TABI ? ' font-weight: 600;' : '') })),
       planes: [
         box(2400, 2200, 'translate3d(0, ' + FLOOR + 'px, -500px) rotateX(90deg)') + ' background: radial-gradient(circle at 50% 50.5%, #FF8A3C55 0%, #FFC93C1c 10%, transparent 26%), repeating-linear-gradient(0deg, #00000088 0 2px, transparent 2px 150px), repeating-linear-gradient(90deg, #00000088 0 2px, transparent 2px 150px), repeating-conic-gradient(#2E2238 0 25%, #1E1628 0 50%) 0 0 / 300px 300px;',
         box(2400, 2200, 'translate3d(0, -580px, -500px) rotateX(-90deg)') + ' background: radial-gradient(circle at 50% 51%, #FFF3CF 0 70px, #FFC93C66 72px, #FFC93C14 200px, transparent 320px), repeating-linear-gradient(0deg, #00000099 0 12px, transparent 12px 200px), repeating-linear-gradient(90deg, #00000099 0 12px, transparent 12px 200px), #191222;',

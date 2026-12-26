@@ -17,7 +17,7 @@
   }
   function subst(str, scope) {
     // event handlers and refs: keep a pointer to the function, not its text
-    str = str.replace(/\s(on[A-Z]\w*)="\{\{([\s\S]*?)\}\}"/g, function (_, name, e) {
+    str = str.replace(/\s(on[a-z]\w*)="\{\{([\s\S]*?)\}\}"/gi, function (_, name, e) {
       var fn = ev(e.trim(), scope);
       if (typeof fn !== 'function') return '';
       handlers.push(fn);
