@@ -9,7 +9,7 @@
     ['Your chart', 'CardChart', 'Your card'],
     ['Inventory', 'Pro', 'Your card'],
     ['Level up', 'LevelUp', 'Your card'],
-    ['Today’s oracle', 'Reading', 'Play'],
+    ['The Oracle', 'Reading', 'Play'],
     ['Stadium · duel', 'CardDuel', 'Play'],
     ['Gym · The Mist', 'GymSouls', 'Play'],
     ['Workshop · Delphic cube', 'CubeWorkshop', 'Play'],
@@ -18,7 +18,7 @@
   // keys used by the side rail (r:) and by the places on the map (p:)
   var GO = {
     'r:map': 'Home', 'r:card': 'CardChart', 'r:stadium': 'CardDuel', 'r:gym': 'GymSouls', 'r:reading': 'Reading', 'r:shop': 'Shop',
-    'p:reading': 'CardChart', 'p:sun': 'Reading', 'p:stones': 'Pro', 'p:cube': 'CubeWorkshop', 'p:spring': 'Shop',
+    'p:reading': 'CardChart', 'p:sun': 'Reading', 'p:stones': 'Pro', 'p:cube': 'CubeWorkshop', 'p:spring': 'Home',
     'p:gym': 'GymSouls', 'p:stadium': 'CardDuel', 'p:shop': 'Shop'
   };
   // links found by their words
@@ -304,7 +304,7 @@
   var ACTIVE = { GymSouls: 'gym', LevelUp: 'card', AddHour: 'card' }[here];
   if (!ACTIVE) return;
   var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
-  var R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Reading', 'reading'], ['Shop', 'shop']];
+  var R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Gym', 'gym'], ['Oracle', 'reading'], ['Shop', 'shop']];
   function build() {
     if (document.getElementById('tn-rail') || document.querySelector('nav[aria-label="Main"]')) return;
     var st = document.createElement('style');
