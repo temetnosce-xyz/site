@@ -97,9 +97,9 @@ button:active,a:active{transform:scale(.96)}
 <div role="button" aria-label="Tap the Oracle to receive today’s blessing" onClick="{{tapGod}}" style="position: absolute; left: 50%; top: 31%; width: 22%; aspect-ratio: 1; margin-left: -11%; z-index: 712; cursor: pointer">
 <sc-for list="{{godCue}}" as="g" hint-placeholder-count="0"><span style="{{g}}" aria-hidden="true"></span></sc-for>
 <div style="position: absolute; inset: 0; animation: godFloat 6s ease-in-out infinite"><div style="{{godHop}}">
-<span style="position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; border-radius: 50%; background: radial-gradient(circle, #FFF3CF66 0%, #FFC93C2a 32%, transparent 60%); filter: blur(10px); animation: aura 4s ease-in-out infinite" aria-hidden="true"></span>
-<img src="/app/blob/351a75a7fa46694bee758ada517da293.png" alt="" aria-hidden="true" style="position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; object-fit: contain; z-index: 2">
-<img src="/app/blob/66fb81ad327318383171b31612cf67de.png" alt="The Oracle, robed, arms open wide, floating in the light over the altar" style="position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; z-index: 3; object-fit: contain">
+<span style="position: absolute; left: -30%; top: -30%; width: 160%; height: 160%; border-radius: 50%; background: radial-gradient(circle, #FFD6F855 0%, #E54BD333 32%, transparent 60%); filter: blur(10px); animation: aura 4s ease-in-out infinite" aria-hidden="true"></span>
+<img src="/app/blob/351a75a7fa46694bee758ada517da293.png" alt="" aria-hidden="true" style="position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; object-fit: contain; z-index: 2; filter: hue-rotate(-48deg) saturate(.9) brightness(1.05) drop-shadow(0 0 18px #E54BD3);">
+<img src="/app/blob/66fb81ad327318383171b31612cf67de.png" alt="The Oracle, robed, arms open wide, floating in the light over the altar" style="position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; z-index: 3; object-fit: contain; filter: hue-rotate(-48deg) saturate(.9) brightness(1.05) drop-shadow(0 0 18px #E54BD3);">
 <sc-for list="{{shower}}" as="s" hint-placeholder-count="14"><span style="{{s}}" aria-hidden="true"></span></sc-for>
 <sc-for list="{{godPulse}}" as="g" hint-placeholder-count="0"><span style="{{g}}" aria-hidden="true"></span></sc-for>
 </div></div>
