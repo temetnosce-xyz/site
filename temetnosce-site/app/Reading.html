@@ -71,7 +71,7 @@ button:active,a:active{transform:scale(.96)}
 </header>
 
 <nav aria-label="Reading" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" aria-pressed="{{t.on}}" aria-disabled="{{t.off}}" title="{{t.tip}}" onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">Thu 19 Nov 2026</span>
 </nav>
 
@@ -371,7 +371,7 @@ class Component extends DCLogic {
       todayMain: 'display: ' + (TABI === 1 ? 'flex' : 'none') + '; flex-direction: column; align-items: center; gap: 20px; padding: 24px 24px 56px; box-sizing: border-box; width: 100%',
       otherMain: 'display: ' + (TABI === 1 ? 'none' : 'flex') + '; justify-content: center; padding: 36px 24px 64px; box-sizing: border-box; width: 100%',
       panel: PANEL,
-      tabs: ['Your chart', 'Today', 'This year', 'Relationships', 'Community'].map((label, i) => ({ label, on: String(i === TABI), go: () => this.setState({ tab: i }), style: 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer; border: 1px solid ' + (i === TABI ? '#FFC93C' : '#B79CFF3d') + '; background: ' + (i === TABI ? '#FFC93C1a' : '#15102F') + '; color: ' + (i === TABI ? '#FFF3CF' : '#D4CCEE') + ';' + (i === TABI ? ' font-weight: 600;' : '') })),
+      tabs: ['Your chart', 'Today', 'This year', 'Relationships', 'Community'].map((label, i) => ({ label, on: String(i === TABI), off: String(i > 1), tip: i > 1 ? 'Coming soon' : '', go: () => { if (i <= 1) this.setState({ tab: i }); }, style: i > 1 ? 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; cursor: not-allowed; border: 1px solid #B79CFF1a; background: #0D0A1F; color: #5A5470;' : 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; font-family: Inter, sans-serif; font-size: 14px; cursor: pointer; border: 1px solid ' + (i === TABI ? '#FFC93C' : '#B79CFF3d') + '; background: ' + (i === TABI ? '#FFC93C1a' : '#15102F') + '; color: ' + (i === TABI ? '#FFF3CF' : '#D4CCEE') + ';' + (i === TABI ? ' font-weight: 600;' : '') })),
       planes: [
         box(2400, 2200, 'translate3d(0, ' + FLOOR + 'px, -500px) rotateX(90deg)') + ' background: radial-gradient(circle at 50% 50.5%, #FF8A3C55 0%, #FFC93C1c 10%, transparent 26%), repeating-linear-gradient(0deg, #00000088 0 2px, transparent 2px 150px), repeating-linear-gradient(90deg, #00000088 0 2px, transparent 2px 150px), repeating-conic-gradient(#2E2238 0 25%, #1E1628 0 50%) 0 0 / 300px 300px;',
         box(2400, 2200, 'translate3d(0, -580px, -500px) rotateX(-90deg)') + ' background: radial-gradient(circle at 50% 51%, #FFF3CF 0 70px, #FFC93C66 72px, #FFC93C14 200px, transparent 320px), repeating-linear-gradient(0deg, #00000099 0 12px, transparent 12px 200px), repeating-linear-gradient(90deg, #00000099 0 12px, transparent 12px 200px), #191222;',
