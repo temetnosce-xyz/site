@@ -13,7 +13,7 @@
       } else {                                 // wider: scale to fit the column
         inner.style.zoom = '';
         var k = box.clientWidth / W;
-        inner.style.transform = k < 1 ? 'scale(' + k + ')' : '';
+        inner.style.transform = 'scale(' + k + ')';
         box.style.height = Math.ceil(inner.offsetHeight * k) + 'px';
       }
     });
