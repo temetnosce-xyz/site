@@ -5,6 +5,8 @@
   if (window.__temetStrength) return; window.__temetStrength = true;
   var W = 1200, STEP = 7, N = 5;
   function fit() {
+    var ref = document.querySelector('#play figure:not(.playWide)');
+    if (ref) document.documentElement.style.setProperty('--pcH', ref.offsetHeight + 'px');
     document.querySelectorAll('.tnS-fit').forEach(function (box) {
       var inner = box.querySelector('.tnS'); if (!inner) return;
       if (box.clientWidth < 700) {            // phone: fixed readable size, swipe sideways
@@ -15,6 +17,13 @@
         var k = box.clientWidth / W;
         inner.style.transform = 'scale(' + k + ')';
         box.style.height = Math.ceil(inner.offsetHeight * k) + 'px';
+        var fig = box.closest('.duelWide'), cap = fig && fig.querySelector('figcaption');
+        if (cap) requestAnimationFrame(function () {
+          cap.style.paddingBottom = '';
+          var cs = getComputedStyle(fig), rowH = fig.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          var g = Math.max(0, Math.round((rowH - box.offsetHeight) / 2));
+          cap.style.setProperty('padding-bottom', g + 'px', 'important');
+        });
       }
     });
   }
