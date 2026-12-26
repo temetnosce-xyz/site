@@ -6,19 +6,19 @@
     ['Add your birth hour', 'AddHour', 'Start'],
     ['Sign in', 'LoginFlow', 'Start'],
     ['The map', 'Home', 'Play'],
-    ['Your chart', 'CardChart', 'Your card'],
-    ['Inventory', 'Pro', 'Your card'],
-    ['Level up', 'LevelUp', 'Your card'],
-    ['The Oracle', 'Reading', 'Play'],
-    ['Stadium · duel', 'CardDuel', 'Play'],
-    ['Gym · The Mist', 'GymSouls', 'Play'],
-    ['Workshop · Delphic cube', 'CubeWorkshop', 'Play'],
+    ['Your chart', 'CardChart', 'Oracle'],
+    ['Inventory', 'Pro', 'Stones'],
+    ['Level up', 'LevelUp', 'Stones'],
+    ['The Oracle', 'Reading', 'Oracle'],
+    ['Duels', 'CardDuel', 'Stadium'],
+    ['The Mist', 'GymSouls', 'Stadium'],
+    ['Workshop · Delphic cube', 'CubeWorkshop', 'Stones'],
     ['Shop', 'Shop', 'Market'],
     ['My page', 'Me', 'You']
   ];
   // keys used by the side rail (r:) and by the places on the map (p:)
   var GO = {
-    'r:map': 'Home', 'r:card': 'CardChart', 'r:stadium': 'CardDuel', 'r:gym': 'GymSouls', 'r:reading': 'Reading', 'r:shop': 'Shop', 'r:me': 'Me',
+    'r:map': 'Home', 'r:card': 'Pro', 'r:stadium': 'CardDuel', 'r:gym': 'GymSouls', 'r:reading': 'Reading', 'r:shop': 'Shop', 'r:me': 'Me',
     'p:reading': 'CardChart', 'p:sun': 'Reading', 'p:stones': 'Pro', 'p:cube': 'CubeWorkshop', 'p:spring': 'Home',
     'p:gym': 'GymSouls', 'p:stadium': 'CardDuel', 'p:shop': 'Shop'
   };
@@ -41,8 +41,8 @@
     if (go && GO[go]) dest = GO[go];
     if (!dest && a.tagName === 'A') {
       var h = a.getAttribute('href') || '';
-      var m = h.match(/^([A-Za-z]+)\.dc\.html/);
-      if (m) dest = m[1] === 'Landing' ? '/' : m[1];
+      var m = h.match(/^([A-Za-z]+)\.dc\.html(\?[^#]*)?/);
+      if (m) dest = m[1] === 'Landing' ? '/' : m[1] + (m[2] || '');
     }
     if (!dest) {
       var t = (a.textContent || '').replace(/\s+/g, ' ').trim();
@@ -302,10 +302,10 @@
 /* Pages drawn as a full screen (Gym, Level up) get the same left rail as the rest of the app */
 (function () {
   var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  var ACTIVE = { GymSouls: 'stadium', LevelUp: 'card', AddHour: 'card' }[here];
+  var ACTIVE = { GymSouls: 'stadium', LevelUp: 'card', AddHour: 'reading' }[here];
   if (!ACTIVE) return;
-  var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M5 3h14v18H5z M8 7h8 M8 11h8', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
-  var R = [['Map', 'map'], ['Your card', 'card'], ['Stadium', 'stadium'], ['Oracle', 'reading'], ['Shop', 'shop']];
+  var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M6 3h12l4 6-10 12L2 9z M2 9h20 M9 3l3 6 3-6 M12 9v12', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
+  var R = [['Map', 'map'], ['Oracle', 'reading'], ['Stones', 'card'], ['Stadium', 'stadium'], ['Shop', 'shop']];
   function build() {
     if (document.getElementById('tn-rail') || document.querySelector('nav[aria-label="Main"]')) return;
     var st = document.createElement('style');
@@ -378,7 +378,7 @@
     '<span style="display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px;white-space:nowrap;font-family:\'JetBrains Mono\',monospace">1,240 <span style="color:#A097C4">AETHER</span></span>' +
     '<span data-go="r:me" title="My page" style="cursor:pointer;display:flex;align-items:center;gap:6px;height:38px;box-sizing:border-box;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px;white-space:nowrap">' + NM + ' <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
     '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;height:38px;box-sizing:border-box;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#E54BD3,#8B5CFF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;box-shadow:0 0 16px #E54BD355">Fight now →</a></span>';
-  var TITLE = { GymSouls: 'Stadium', LevelUp: 'Level up', AddHour: 'Your card' }[here];
+  var TITLE = { GymSouls: 'Stadium', LevelUp: 'Stones', AddHour: 'Oracle' }[here];
   var ONBOARD = here === 'LoginFlow';
   if (!TITLE && !ONBOARD) return;
   function build() {
@@ -389,6 +389,9 @@
     h.innerHTML = ONBOARD ? '<a href="/" style="color:inherit;text-decoration:none">' + LOGO + '</a>'
       : LOGO + '<span style="font-weight:600;font-size:16px">' + TITLE + '</span>' + RIGHT;
     document.body.insertBefore(h, document.body.firstChild);
+    if (here === 'LevelUp') { var sl = document.createElement('nav'); sl.setAttribute('aria-label', 'Stones'); sl.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;position:relative;z-index:5');
+      sl.innerHTML = '<a href="Pro.dc.html" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #B79CFF3d;background:#15102F;color:#D4CCEE;">Inventory</a><a href="CubeWorkshop.dc.html" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #B79CFF3d;background:#15102F;color:#D4CCEE;">Workshop</a><a href="LevelUp.dc.html" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #E54BD3;background:#E54BD31f;color:#F4B5EE;font-weight:600;">Level up</a>';
+      h.parentNode.insertBefore(sl, h.nextSibling); }
     if (here === 'GymSouls') { var sn = document.createElement('nav'); sn.setAttribute('aria-label', 'Stadium'); sn.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;position:relative;z-index:5');
       sn.innerHTML = '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #B79CFF3d;background:#15102F;color:#D4CCEE;">Duels</a><a href="#" data-go="r:gym" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #E54BD3;background:#E54BD31f;color:#F4B5EE;font-weight:600;">The Mist</a><span style="margin-left:auto;font-family:\'JetBrains Mono\',monospace;font-size:12px;color:#A097C4">wake the sleeping souls</span>';
       h.parentNode.insertBefore(sn, h.nextSibling); }
