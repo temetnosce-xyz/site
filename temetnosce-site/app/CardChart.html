@@ -120,7 +120,7 @@ button:active,a:active{transform:scale(.96)}
 <sc-for list="{{dist}}" as="d" hint-placeholder-count="5">
 <div style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 24px; gap: 12px; align-items: center"><span style="{{d.labStyle}}">{{d.el}}</span><span style="height: 10px; border-radius: 3px; background: #B79CFF17; overflow: hidden; display: flex"><span style="{{d.bar}}"></span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; text-align: right">{{d.n}}</span></div>
 </sc-for>
-<span style="font-size: 12.5px; line-height: 1.55; color: #A097C4">No Water in your eight. Water stones are the ones that cover your gap.</span>
+<span style="font-size: 12.5px; line-height: 1.55; color: #A097C4">No Metal or Water in your eight. A Water cat, or Metal and Water stones, cover the gap.</span>
 </div>
 </section>
 </div>
@@ -151,7 +151,7 @@ class Component extends DCLogic {
     const BORN = [['Citrine', 'EARTH'], ['Ruby', 'FIRE'], ['Citrine', 'EARTH'], ['Ruby', 'FIRE'], ['Ruby', 'FIRE'], ['Emerald', 'WOOD'], ['Ruby', 'FIRE'], ['Ruby', 'FIRE']];
     const HU = this.props.hourUnknown ?? false;
     const cell = ([stone, el]) => { const n = ci++; const orc = HU && (n === 3 || n === 7); return { stone: orc ? '✦ Oracle' : stone, el, cell: 'background: radial-gradient(circle at 15% 50%, ' + C[el] + '14, #15102F 60%); padding: 12px 14px; display: flex; align-items: center; gap: 10px; animation: cellIn .5s ease-out ' + (0.4 + n * 0.08).toFixed(2) + 's both;' + (orc ? ' outline: 1px dashed #C9A8FFaa; outline-offset: -5px;' : ''), dot: 'flex: none; width: 10px; height: 10px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFFFF, ' + C[el] + ' 50%); box-shadow: 0 0 10px ' + C[el] + '; animation: gemPulse 2.4s ease-in-out ' + (n * 0.3).toFixed(1) + 's infinite;', elStyle: 'font-size: 10.5px; letter-spacing: 0.08em; color: ' + C[el] + '; text-shadow: 0 0 8px ' + C[el] + '66;' }; };
-    const counts = { WOOD: 1, FIRE: 5, EARTH: 1, METAL: 1, WATER: 0 };
+    const counts = { WOOD: 1, FIRE: 5, EARTH: 2, METAL: 0, WATER: 0 };
     return {
       hourUnknown: HU,
       eightNote: HU ? '✦ hour seats set by the Oracle · game only' : 'they never change',
@@ -162,7 +162,7 @@ class Component extends DCLogic {
       stats: [['HEALTH', 'WOOD', '137', '+18', 7], ['ATTACK', 'FIRE', '40', '+9', 6], ['DEFENSE', 'EARTH', '16', '+4', 5], ['SPEED', 'WATER', '6', '', 2], ['LUCK', 'METAL', '5%', '', 1]].map(([k, el, v, add, on], r) => ({ k, kc: C[el], ac: C[el] + 'a6', v, add, numStyle: 'margin-left: auto; font-family: JetBrains Mono, monospace; font-weight: 700; font-size: 18px; color: ' + C[el] + '; text-shadow: 0 0 12px ' + C[el] + '66;', segs: segs(on, C[el], r) })),
       pillars: [['年', 'YEAR'], ['月', 'MONTH'], ['日', 'DAY'], ['時', 'HOUR']].map(([h, k]) => ({ h, k })),
       top: BORN.slice(0, 4).map(cell), bottom: BORN.slice(4).map(cell),
-      dist: Object.keys(counts).map((el) => ({ el, n: String(counts[el]), labStyle: 'font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: ' + C[el] + ';', bar: 'height: 100%; width: ' + (counts[el] / 3 * 100) + '%; background: linear-gradient(90deg, ' + C[el] + '66, ' + C[el] + '); box-shadow: 0 0 10px ' + C[el] + '; animation: fill 1.1s cubic-bezier(.2,.8,.2,1) .6s both;' })),
+      dist: Object.keys(counts).map((el) => ({ el, n: String(counts[el]), labStyle: 'font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: ' + C[el] + ';', bar: 'height: 100%; width: ' + (counts[el] / 5 * 100) + '%; background: linear-gradient(90deg, ' + C[el] + '66, ' + C[el] + '); box-shadow: 0 0 10px ' + C[el] + '; animation: fill 1.1s cubic-bezier(.2,.8,.2,1) .6s both;' })),
       chapters: [['年 · TOP', 'Roots', 'open'], ['月 · TOP', 'Work', 'open'], ['日 · TOP', 'Self', 'open'], ['時 · TOP', 'Later life', 'open'], ['年 · BOTTOM', 'Family', 'open'], ['月 · BOTTOM', 'Pressure', 'open'], ['日 · BOTTOM', 'Partner', 'set a Metal stone'], ['時 · BOTTOM', 'Legacy', 'set a Fire stone']].map(([where, name, state]) => ({ where, name, state, style: 'display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px; text-decoration: none; background: #0D0A1Fcc; border: 1px ' + (state === 'open' ? 'solid #B79CFF29' : 'dashed #B79CFF52') + ';', labStyle: 'font-size: 10.5px; letter-spacing: 0.08em; color: ' + (state === 'open' ? '#B9A2FF' : '#A097C4') + ';' }))
     };
   }
