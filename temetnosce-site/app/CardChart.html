@@ -52,7 +52,7 @@ button:active,a:active{transform:scale(.96)}
 
 <nav aria-label="Your card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 24px; border-bottom: 1px solid #B79CFF1f">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><a href="{{t.href}}" style="{{t.style}}">{{t.label}}</a></sc-for>
-<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">born seats <span style="color: #FFC93C">6 / 8</span> · every stat +3% at 8</span>
+<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #A097C4">every seat keeps its element · <span style="color: #FFC93C">raise the grade</span></span>
 </nav>
 
 <main style="display: flex; flex-wrap: wrap; gap: 20px; padding: 24px; max-width: 1368px; box-sizing: border-box; width: 100%; align-items: flex-start">
@@ -97,7 +97,7 @@ button:active,a:active{transform:scale(.96)}
 <span style="background: linear-gradient(180deg, #221A47a6, #140F2Ec2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 14px; font-size: 11px; letter-spacing: 0.08em; color: #A097C4">BOTTOM</span>
 <sc-for list="{{bottom}}" as="c" hint-placeholder-count="4"><span style="{{c.cell}}"><span style="{{c.dot}}" aria-hidden="true"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">{{c.stone}}</span><span style="{{c.elStyle}}">{{c.el}}</span></span></span></sc-for>
 </div>
-<div style="padding: 12px 20px; font-size: 12.5px; color: #A097C4"><sc-if value="{{hourUnknown}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-bottom: 6px; color: #E8DCFF">✦ No birth hour: your reading uses your year, month and day. The two hour seats are set by the Oracle, for the game only.</span></sc-if>Top row: the four you were handed. Bottom row: what each one stands on. <a href="Pro.dc.html">Set stones in their seats →</a></div>
+<div style="padding: 12px 20px; font-size: 12.5px; color: #A097C4"><sc-if value="{{hourUnknown}}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-bottom: 6px; color: #E8DCFF">✦ No birth hour: your reading uses your year, month and day. You chose the two hour seats once, from elements already in your chart, for the game only.</span></sc-if>Top row: the four you were handed. Bottom row: what each one stands on. <a href="Pro.dc.html">Set stones in their seats →</a></div>
 </section>
 
 <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px">
@@ -150,11 +150,11 @@ class Component extends DCLogic {
     const SOCK = [['EARTH', IMG.topazF], ['FIRE', IMG.rubyF], ['EARTH', IMG.topazF], ['FIRE', IMG.rubyF], ['FIRE', IMG.garnetN], ['WOOD', IMG.emeraldF], ['FIRE', null], ['FIRE', null]];
     const BORN = [['Citrine', 'EARTH'], ['Ruby', 'FIRE'], ['Citrine', 'EARTH'], ['Ruby', 'FIRE'], ['Ruby', 'FIRE'], ['Emerald', 'WOOD'], ['Ruby', 'FIRE'], ['Ruby', 'FIRE']];
     const HU = this.props.hourUnknown ?? false;
-    const cell = ([stone, el]) => { const n = ci++; const orc = HU && (n === 3 || n === 7); return { stone: orc ? '✦ Oracle' : stone, el, cell: 'background: radial-gradient(circle at 15% 50%, ' + C[el] + '14, #15102F 60%); padding: 12px 14px; display: flex; align-items: center; gap: 10px; animation: cellIn .5s ease-out ' + (0.4 + n * 0.08).toFixed(2) + 's both;' + (orc ? ' outline: 1px dashed #C9A8FFaa; outline-offset: -5px;' : ''), dot: 'flex: none; width: 10px; height: 10px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFFFF, ' + C[el] + ' 50%); box-shadow: 0 0 10px ' + C[el] + '; animation: gemPulse 2.4s ease-in-out ' + (n * 0.3).toFixed(1) + 's infinite;', elStyle: 'font-size: 10.5px; letter-spacing: 0.08em; color: ' + C[el] + '; text-shadow: 0 0 8px ' + C[el] + '66;' }; };
+    const cell = ([stone, el]) => { const n = ci++; const orc = HU && (n === 3 || n === 7); return { stone: orc ? '✦ ' + stone : stone, el, cell: 'background: radial-gradient(circle at 15% 50%, ' + C[el] + '14, #15102F 60%); padding: 12px 14px; display: flex; align-items: center; gap: 10px; animation: cellIn .5s ease-out ' + (0.4 + n * 0.08).toFixed(2) + 's both;' + (orc ? ' outline: 1px dashed #C9A8FFaa; outline-offset: -5px;' : ''), dot: 'flex: none; width: 10px; height: 10px; transform: rotate(45deg); background: linear-gradient(135deg, #FFFFFF, ' + C[el] + ' 50%); box-shadow: 0 0 10px ' + C[el] + '; animation: gemPulse 2.4s ease-in-out ' + (n * 0.3).toFixed(1) + 's infinite;', elStyle: 'font-size: 10.5px; letter-spacing: 0.08em; color: ' + C[el] + '; text-shadow: 0 0 8px ' + C[el] + '66;' }; };
     const counts = { WOOD: 1, FIRE: 5, EARTH: 2, METAL: 0, WATER: 0 };
     return {
       hourUnknown: HU,
-      eightNote: HU ? '✦ hour seats set by the Oracle · game only' : 'they never change',
+      eightNote: HU ? '✦ hour seats you chose from your chart · game only' : 'they never change',
       eightNoteColor: HU ? '#E8DCFF' : '#A097C4',
       rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: ' + (i === 1 ? '#EE86E2' : '#A097C4') + '; background: ' + (i === 1 ? '#E54BD31a' : 'transparent') + ';' + (i === 1 ? ' box-shadow: inset 0 0 0 1px #E54BD355;' : '') })),
       tabs: [['Chart', 'CardChart.dc.html'], ['Inventory', 'Pro.dc.html'], ['Stadium', 'CardDuel.dc.html'], ['Workshop', 'CubeWorkshop.dc.html']].map(([label, href], i) => ({ label, href, style: 'display: flex; align-items: center; min-height: 38px; padding: 0 18px; border-radius: 8px; text-decoration: none; font-size: 14px; border: 1px solid ' + (i === TAB ? '#E54BD3' : '#B79CFF3d') + '; background: ' + (i === TAB ? '#E54BD31f' : '#15102F') + '; color: ' + (i === TAB ? '#F4B5EE' : '#D4CCEE') + ';' + (i === TAB ? ' font-weight: 600;' : '') })),
