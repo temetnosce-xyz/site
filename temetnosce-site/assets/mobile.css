@@ -44,8 +44,8 @@
   [style*="left: calc((100% - 28px)"] { display: none !important; }
 
   /* stone grades: a strip you can swipe */
-  #stones [style="display: flex; align-items: center; gap: 10px"] { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
-  #stones [style="display: flex; align-items: center; gap: 10px"] > div { flex: 0 0 132px !important; scroll-snap-align: start; }
+  .playWide [style="display: flex; align-items: center; gap: 10px"] { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -16px; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+  .playWide [style="display: flex; align-items: center; gap: 10px"] > div { flex: 0 0 132px !important; scroll-snap-align: start; }
 
   /* FAQ answers: less indent */
   .faqI > div { padding: 0 6px 20px 16px !important; }
@@ -67,10 +67,11 @@
   section[aria-label="Begin"] [style*="bottom: 5%; z-index: 10"] > span:last-child:not(:nth-child(2)) { display: none !important; }
   section[aria-label="Begin"] [style*="bottom: 5%; z-index: 10"] span { text-align: center; }
 
+  .playWide > div[style*="grid-template-columns: repeat(2"] { grid-template-columns: minmax(0, 1fr) !important; }
   /* strength duel: readable size, swipe sideways */
-  .tnS-fit { overflow-x: auto !important; scrollbar-width: none; margin: 0 -16px; padding: 0 16px; width: auto !important; }
+  .tnS-fit { overflow-x: auto !important; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; width: auto !important; }
   .tnS-fit::-webkit-scrollbar { display: none; }
-  #strength::after { content: '← swipe to see the whole duel →'; display: block; margin-top: -6px; text-align: center; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #A097C4; }
+  .playWide:has(.tnS-fit) > figcaption::before { content: '← swipe to see the whole duel →'; display: block; margin-bottom: 6px; text-align: center; font: 500 11px 'JetBrains Mono', monospace; letter-spacing: .1em; color: #A097C4; }
 
   /* Docs: the chapter list becomes a row of chips, figures shrink to fit, wide tables scroll */
   aside[style*="position: sticky; top: 96px"] { position: static !important; padding-top: 0 !important; gap: 12px !important; }
