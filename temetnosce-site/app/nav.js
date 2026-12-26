@@ -392,3 +392,40 @@
 
 /* AddHour on phones */
 (function(){if(!/AddHour/.test(location.pathname))return;var st=document.createElement('style');st.textContent='@media (max-width:760px){#dc-root input{min-width:0;width:100%}}';document.head.appendChild(st);})();
+
+/* Reveal: the name field types itself once, like someone trying to write "테멧" with the keyboard still in English */
+(function () {
+  if (!/Reveal/.test(location.pathname)) return;
+  var st = document.createElement('style');
+  st.textContent = '.k-caret{position:absolute;top:50%;width:2px;height:24px;margin-top:-12px;background:#FFC93C;box-shadow:0 0 6px #FFC93C;animation:kCaret 1s steps(1) infinite;pointer-events:none}@keyframes kCaret{50%{opacity:0}}';
+  document.head.appendChild(st);
+  function run() {
+    var inp = document.querySelector('.k-nameIn'); if (!inp) return setTimeout(run, 200);
+    try { if (localStorage.getItem('tn_name')) return; } catch (e) {}
+    var pill = inp.closest('label'), stop = false, timer;
+    var caret = document.createElement('span'); caret.className = 'k-caret'; caret.setAttribute('aria-hidden', 'true');
+    var cv = document.createElement('canvas').getContext('2d');
+    function place() {
+      var cs = getComputedStyle(inp); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+      caret.style.left = (inp.offsetLeft + Math.min(cv.measureText(inp.value).width, inp.clientWidth) + 2) + 'px';
+    }
+    function end() { stop = true; clearTimeout(timer); if (caret.parentNode) caret.parentNode.removeChild(caret); }
+    ['focus', 'pointerdown', 'keydown'].forEach(function (ev) { inp.addEventListener(ev, end, { once: true }); });
+    // each step: [value, wait ms]
+    var start = inp.value, steps = [], i;
+    for (i = start.length - 1; i >= 0; i--) steps.push([start.slice(0, i), 70]);
+    steps.push(['', 380]);
+    'xpapt'.split('').forEach(function (c, k, a) { steps.push(['xpapt'.slice(0, k + 1), k === a.length - 1 ? 900 : 150]); });
+    for (i = 4; i >= 0; i--) steps.push(['xpapt'.slice(0, i), 90]);
+    steps.push(['', 420]);
+    ['ㅌ', '테', '테ㅁ', '테메', '테멧'].forEach(function (v, k, a) { steps.push([v, k === a.length - 1 ? 1600 : 170]); });
+    var n = 0;
+    function tick() {
+      if (stop) return;
+      if (n >= steps.length) return;
+      inp.value = steps[n][0]; place(); timer = setTimeout(tick, steps[n][1]); n++;
+    }
+    timer = setTimeout(function () { if (stop) return; pill.appendChild(caret); place(); timer = setTimeout(tick, 700); }, 5200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 120); }); else setTimeout(run, 120);
+})();
