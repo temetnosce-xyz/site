@@ -374,7 +374,7 @@
   var CHIP = 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px';
   var RIGHT = '<span style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
     '<span style="' + CHIP + ';font-family:\'JetBrains Mono\',monospace">1,240 <span style="color:#A097C4">AETHER</span></span>' +
-    '<span data-go="r:me" style="cursor:pointer;' + CHIP + '">Juno89 <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
+    '<span data-go="r:me" style="cursor:pointer;' + CHIP + '">' + ((function () { try { return localStorage.getItem('tn_name') || 'Juno89'; } catch (e) { return 'Juno89'; } })()) + ' <span style="font-family:\'JetBrains Mono\',monospace;color:#A097C4">Lv 15</span></span>' +
     '<a href="#" data-go="r:stadium" style="display:flex;align-items:center;min-height:38px;padding:0 16px;border-radius:10px;background:linear-gradient(135deg,#E54BD3,#8B5CFF);color:#fff;text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 0 16px #E54BD355">Fight now →</a></span>';
   var TITLE = { GymSouls: 'Gym', LevelUp: 'Level up', AddHour: 'Your card' }[here];
   var ONBOARD = here === 'LoginFlow';
@@ -383,7 +383,7 @@
     if (document.getElementById('tn-top')) return;
     if (!/EB\+Garamond/.test(document.head.innerHTML)) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap'; document.head.appendChild(l); }
     var h = document.createElement('header'); h.id = 'tn-top';
-    h.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:' + (ONBOARD ? '14px 32px' : '12px 24px') + ';border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;color:#F7F3FF;background:#0B0820');
+    h.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:' + (ONBOARD ? '14px 32px' : '12px 24px') + ';border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;color:#F7F3FF;background:transparent;position:relative;z-index:5');
     h.innerHTML = ONBOARD ? '<a href="/" style="color:inherit;text-decoration:none">' + LOGO + '</a>'
       : LOGO + '<span style="font-weight:600;font-size:16px">' + TITLE + '</span>' + RIGHT;
     document.body.insertBefore(h, document.body.firstChild);
