@@ -78,6 +78,14 @@ button:active,a:active{transform:scale(.96)}
 </div>
 </section>
 
+<section aria-label="Saved readings" style="padding: 22px 24px; border-radius: 18px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2)">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 14px"><span style="font-size: 20px; font-weight: 700">Saved readings</span><span style="font-size: 13px; color: #A097C4">{{savedCount}}</span></div>
+<p style="{{emptyStyle}}">Nothing kept yet. On the Oracle’s Today tab, tap “Keep this reading” to keep a day here.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px">
+<sc-for list="{{saved}}" as="r" hint-placeholder-count="0"><div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; border: 1px solid #E54BD333; background: radial-gradient(circle at 0% 0%, #E54BD314, #0D0A1Fcc 60%)"><span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; color: #EE86E2">{{r.day}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: #FFE7A3">{{r.score}}</span></span><span style="font-size: 16px; font-weight: 600; color: #F7F3FF">{{r.line}}</span><span style="font-size: 13.5px; font-style: italic; color: #B9AEDB">{{r.q}}</span></div></sc-for>
+</div>
+</section>
+
 <section aria-label="Settings" style="display: flex; flex-wrap: wrap; gap: 12px; padding: 18px 24px; border-radius: 18px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2)">
 <span style="font-weight: 600; font-size: 15px; margin-right: auto; align-self: center">Settings</span>
 <button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #B79CFF3d; background: #15102F; color: #D4CCEE; font-size: 13.5px; cursor: pointer">Language · English</button>
@@ -114,7 +122,11 @@ class Component extends DCLogic {
     while (cal.length % 7) cal.push({ n: '', el: '', box: 'min-height: 74px;', numStyle: '', elStyle: '', starStyle: 'display: none;' });
     const box = 'display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; border: 1px solid #B79CFF29; background: linear-gradient(180deg, #221A47a6, #140F2Ec2);';
     const vs = (c) => "font-family: 'JetBrains Mono', monospace; font-size: 26px; font-weight: 700; color: " + c;
+    let SV = []; try { SV = JSON.parse(localStorage.getItem('tn_saved_readings') || '[]'); } catch (e) {}
     return {
+      saved: SV.map(r => ({ day: r.day, score: r.score + ' luck', line: r.line, q: r.q })),
+      savedCount: SV.length ? SV.length + ' kept' : '',
+      emptyStyle: 'margin: 0; font-size: 14px; color: #A097C4;' + (SV.length ? ' display: none;' : ''),
       rail: R.map(([label, k], i) => ({ label, go: 'r:' + k, d: ICON[k], style: 'width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #A097C4; background: transparent; border: 1px solid transparent;' })),
       stats: [['AETHER', '1,240', '#2FE6FF', 'counts toward the $TEMET airdrop'], ['SEASON RANK', '#1,180', '#FFC93C', 'Season 1 · 41 days left'], ['VS PLAYERS', '38 W · 21 L', '#EE86E2', 'wins pay double AETHER'], ['VS BOTS', '54 W · 9 L', '#D4CCEE', 'practice · always someone to fight']].map(([k, v, c, d]) => ({ k, v, d, box, vStyle: vs(c) })),
       dow: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],

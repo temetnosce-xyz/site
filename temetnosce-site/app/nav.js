@@ -25,7 +25,7 @@
   // links found by their words
   var BY_TEXT = [
     [/^read your whole chart/i, 'CardChart'], [/^fight now/i, 'CardDuel'],
-    [/^read today/i, 'Reading'], [/^set stones in their seats/i, 'Pro'], [/^merge$/i, 'CubeWorkshop'],
+    [/^read today/i, 'Reading?tab=today'], [/^set stones in their seats/i, 'Pro'], [/^merge$/i, 'CubeWorkshop'],
     [/^add my birth hour/i, 'AddHour'], [/^open my hour pillar/i, 'Reveal'], [/^inventory$/i, 'Pro'], [/^chart$/i, 'CardChart'],
     [/^know\s*thyself/i, 'Reveal'], [/^temet nosce$/i, '/']
   ];
