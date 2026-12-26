@@ -15,6 +15,7 @@
     ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es',
     HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', GQ: 'es'
   };
+  var ASIAN = /^(ko|ja|zh|th)/;
   var KEY = 'tn_lang', LOCAL = 'tn_lang_local', dicts = {}, lang = 'en', local = null, busy = false;
   var CSS = '#tn-lang{position:relative;display:inline-flex;align-items:center;flex:none;height:40px;padding:3px;box-sizing:border-box;border-radius:12px;border:1px solid #B79CFF3d;background:#140F2Ee6;margin-left:auto;margin-right:-14px}' +
     '#tn-lang .cr{margin-left:5px;font-size:9px;opacity:.8}' +
@@ -23,6 +24,7 @@
     '#tn-lang .mn button:hover{background:#E54BD31f;color:#F7F3FF}#tn-lang .mn button.cur{color:#F4B5EE;background:#E54BD32e}#tn-lang .mn button.cur:after{content:"✓"}' +
     '#tn-lang button{height:32px;padding:0 10px;border:0;border-radius:9px;background:transparent;color:#A097C4;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}' +
     '#tn-lang button.on{background:#E54BD3;color:#fff;box-shadow:0 0 12px #E54BD355}#tn-lang button:not(.on):hover{color:#F7F3FF}' +
+    '.tnL{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important;font-style:normal!important}' +
     '@media (max-width:760px){#tn-lang{height:34px}#tn-lang button{height:26px;padding:0 8px;font-size:11px}}';
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -61,6 +63,7 @@
       var src = n.__en, key = src.replace(/\s+/g, ' ').trim(), next = src;
       if (d && Object.prototype.hasOwnProperty.call(d, key)) { var m = src.match(/^(\s*)[\s\S]*?(\s*)$/); next = m[1] + d[key] + m[2]; }
       if (n.nodeValue !== next) n.nodeValue = next;
+      var pe = n.parentElement; if (pe) { if (next !== src && ASIAN.test(lang)) pe.classList.add('tnL'); else if (next === src) pe.classList.remove('tnL'); }
     });
     document.documentElement.lang = lang;
     busy = false;
