@@ -473,3 +473,16 @@
   st.textContent = '@media (max-width:900px){.tn-right{flex-wrap:wrap;justify-content:flex-end}.tn-right>span:first-child{display:none!important}}@media (max-width:560px){.tn-right>span:nth-child(2){display:none!important}}';
   document.head.appendChild(st);
 })();
+
+/* One content column on every screen: the top bar, the tab row and the page all share the same left and right edge */
+(function () {
+  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  if (/^(Birthday|Reveal|LoginFlow)$/.test(here)) return;
+  var G = 'max(24px, calc((100% - 1320px) / 2))';
+  var st = document.createElement('style');
+  st.textContent =
+    'header, nav[aria-label="Oracle"], nav[aria-label="Reading"], nav[aria-label="Stones"], nav[aria-label="Stadium"], nav[aria-label="Your card"]{padding-left:' + G + '!important;padding-right:' + G + '!important;box-sizing:border-box!important}' +
+    'main{max-width:none!important;width:100%!important;margin-left:0!important;margin-right:0!important;padding-left:' + G + '!important;padding-right:' + G + '!important;box-sizing:border-box!important}' +
+    'main > section, main > div{max-width:100%!important}';
+  document.head.appendChild(st);
+})();
