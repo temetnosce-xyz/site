@@ -84,3 +84,8 @@
 }
 
 @media (max-width: 760px) { .howA, .howB { grid-template-columns: minmax(0, 1fr) !important; } .howA > *, .howB > * { grid-column: auto !important; } .slogan { font-size: 16px !important; } }
+
+/* Top bar and footer share the page's content edges on wider screens */
+@media (min-width: 761px) {
+  header#top, footer { padding-left: calc(max(0px, (100% - 1400px) / 2) + clamp(32px, 3.4vw, 56px)) !important; padding-right: calc(max(0px, (100% - 1400px) / 2) + clamp(32px, 3.4vw, 56px)) !important; box-sizing: border-box; }
+}
