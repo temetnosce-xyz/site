@@ -387,7 +387,7 @@
     var h = document.createElement('header'); h.id = 'tn-top';
     h.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:' + (ONBOARD ? '14px 32px' : '12px 24px') + ';border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;color:#F7F3FF;background:transparent;position:relative;z-index:5');
     h.innerHTML = ONBOARD ? '<a href="/" style="color:inherit;text-decoration:none">' + LOGO + '</a>'
-      : LOGO + '<span style="font-weight:600;font-size:16px">' + TITLE + '</span>' + RIGHT;
+      : LOGO + '<span style="font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.08em">' + TITLE + '</span>' + RIGHT;
     document.body.insertBefore(h, document.body.firstChild);
     if (here === 'LevelUp') { var sl = document.createElement('nav'); sl.setAttribute('aria-label', 'Stones'); sl.setAttribute('style', 'display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid #B79CFF1f;font-family:Inter,system-ui,sans-serif;position:relative;z-index:5');
       sl.innerHTML = '<a href="Pro.dc.html" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #B79CFF3d;background:#15102F;color:#D4CCEE;">Inventory</a><a href="CubeWorkshop.dc.html" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #B79CFF3d;background:#15102F;color:#D4CCEE;">Workshop</a><a href="LevelUp.dc.html" style="display:flex;align-items:center;min-height:38px;padding:0 18px;border-radius:8px;text-decoration:none;font-size:14px;border:1px solid #E54BD3;background:#E54BD31f;color:#F4B5EE;font-weight:600;">Level up</a>';
