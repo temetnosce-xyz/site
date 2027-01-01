@@ -177,7 +177,7 @@
     body.querySelector('[data-a=sign]').onclick = verify;
   }
   function verify() {
-    var nm = (window.tnName ? window.tnName() : 'Earth89'); var steps = ['Signature checked by the sign-in canister', 'Your ID on the Internet Computer is ready', '“' + nm + '” is free, and your character is saved'];
+    var nm = (window.tnName ? window.tnName() : 'Earth89'); var steps = ['Signature checked by the sign-in canister', 'Your ID on the Internet Computer is ready', 'The name “' + nm + '” is yours, and your character is saved'];
     body.innerHTML = '<span class="k">SIGN IN · STEP 3 OF 3</span><h3>Getting your ID</h3><p>The same wallet always gets the same ID.</p><div class="st">' +
       steps.map(function (t) { return '<span class="s"><i></i>' + t + '</span>'; }).join('') + '</div><div class="pid" style="display:none"><b></b>' + SHORT + '</div>' +
       '<div class="row" style="display:none"><button class="b p" type="button" data-a="go">Go to the map →</button></div>';
