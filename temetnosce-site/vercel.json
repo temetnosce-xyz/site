@@ -1,4 +1,78 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/app/birthday",
+      "destination": "/app/Birthday.html"
+    },
+    {
+      "source": "/app/reveal",
+      "destination": "/app/Reveal.html"
+    },
+    {
+      "source": "/app/sign-in",
+      "destination": "/app/LoginFlow.html"
+    },
+    {
+      "source": "/app/lobby",
+      "destination": "/app/Home.html"
+    },
+    {
+      "source": "/app/oracle/temple",
+      "destination": "/app/Reading.html"
+    },
+    {
+      "source": "/app/oracle/today",
+      "destination": "/app/Reading.html"
+    },
+    {
+      "source": "/app/oracle/chart",
+      "destination": "/app/CardChart.html"
+    },
+    {
+      "source": "/app/oracle/add-hour",
+      "destination": "/app/AddHour.html"
+    },
+    {
+      "source": "/app/stones/inventory",
+      "destination": "/app/Pro.html"
+    },
+    {
+      "source": "/app/stones/workshop",
+      "destination": "/app/CubeWorkshop.html"
+    },
+    {
+      "source": "/app/stones/level-up",
+      "destination": "/app/LevelUp.html"
+    },
+    {
+      "source": "/app/stadium/duels",
+      "destination": "/app/CardDuel.html"
+    },
+    {
+      "source": "/app/stadium/mist",
+      "destination": "/app/GymSouls.html"
+    },
+    {
+      "source": "/app/shop",
+      "destination": "/app/Shop.html"
+    },
+    {
+      "source": "/app/me",
+      "destination": "/app/Me.html"
+    },
+    {
+      "source": "/app/oracle",
+      "destination": "/app/Reading.html"
+    },
+    {
+      "source": "/app/stones",
+      "destination": "/app/Pro.html"
+    },
+    {
+      "source": "/app/stadium",
+      "destination": "/app/CardDuel.html"
+    }
+  ]
 }

@@ -1,3 +1,30 @@
+// Clean addresses: every screen has a path that matches its menu and tab names
+(function () {
+  var P = {
+    Birthday: '/app/birthday', Reveal: '/app/reveal', LoginFlow: '/app/sign-in', AddHour: '/app/oracle/add-hour',
+    Home: '/app/lobby', Reading: '/app/oracle/temple', 'Reading?tab=today': '/app/oracle/today', CardChart: '/app/oracle/chart',
+    Pro: '/app/stones/inventory', CubeWorkshop: '/app/stones/workshop', LevelUp: '/app/stones/level-up',
+    CardDuel: '/app/stadium/duels', GymSouls: '/app/stadium/mist', Shop: '/app/shop', Me: '/app/me'
+  };
+  var BACK = {};
+  for (var k in P) BACK[P[k]] = k.split('?')[0];
+  BACK['/app/oracle'] = 'Reading'; BACK['/app/stones'] = 'Pro'; BACK['/app/stadium'] = 'CardDuel';
+  var path = location.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
+  var last = path.split('/').pop();
+  window.TN_PAGE = BACK[path] || last || 'Birthday';
+  window.TN_URL = function (name) {
+    if (name.charAt(0) === '/') return name;
+    if (P[name]) return P[name];
+    var base = name.split('?')[0], q = name.indexOf('?') > -1 ? name.slice(name.indexOf('?')) : '';
+    return P[base] ? P[base] + q : '/app/' + name;
+  };
+  // an old address (/app/Reading) or a bare section (/app/oracle) moves to the clean one
+  var want = null;
+  if (/^\/app\/(oracle|stones|stadium)$/.test(path)) want = P[BACK[path]];
+  else if (!BACK[path] && P[last]) want = /tab=today/.test(location.search) && last === 'Reading' ? P['Reading?tab=today'] : P[last];
+  if (want && want !== path) location.replace(want + location.hash);
+})();
+
 // Temet Nosce prototype: links between the screens, and a small screen menu.
 (function () {
   var PAGES = [
@@ -29,8 +56,8 @@
     [/^add my birth hour/i, 'AddHour'], [/^open my hour pillar/i, 'Reveal'], [/^inventory$/i, 'Pro'], [/^chart$/i, 'CardChart'],
     [/^know\s*thyself/i, 'Reveal'], [/^temet nosce$/i, '/']
   ];
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '') || 'Birthday';
-  function url(name) { return name.charAt(0) === '/' ? name : '/app/' + name; }
+  var here = window.TN_PAGE;
+  function url(name) { return window.TN_URL(name); }
 
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented && !e.target.closest('[data-go]')) return;
@@ -90,14 +117,14 @@
   }
   if (here === 'LevelUp') {
     document.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('button'); if (b && /^confirm$/i.test(b.textContent.trim())) setTimeout(function () { location.href = '/app/CardChart'; }, 600);
+      var b = e.target.closest && e.target.closest('button'); if (b && /^confirm$/i.test(b.textContent.trim())) setTimeout(function () { location.href = window.TN_URL('CardChart'); }, 600);
     });
   }
 })();
 
 // ---- Birthday: the form works (digits only, HH : MM, "I don't know" toggles the hour)
 (function () {
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '') || 'Birthday';
+  var here = window.TN_PAGE;
   if (here !== 'Birthday') return;
   function init() {
     var hour = document.querySelector('input[aria-label="Time of birth"]');
@@ -189,14 +216,14 @@
     timers.push(setTimeout(function () {
       try { localStorage.setItem('tn_wallet', PID); } catch (e) {}
       var r = body.querySelector('.row'); r.style.display = 'flex';
-      r.querySelector('[data-a=go]').onclick = function () { location.href = '/app/Home'; };
+      r.querySelector('[data-a=go]').onclick = function () { location.href = window.TN_URL('Home'); };
     }, 750 + steps.length * 750));
   }
   function connected() {
     body.innerHTML = '<span class="k">SIGNED IN</span><h3>Your wallet</h3><p>This ID keeps your card, stones and AETHER.</p><div class="pid"><b></b>' + SHORT + '</div>' +
       '<div class="row"><button class="b" type="button" data-a="out">Sign out</button><button class="b p" type="button" data-a="ok">Done</button></div>';
     body.querySelector('[data-a=ok]').onclick = close;
-    body.querySelector('[data-a=out]').onclick = function () { try { localStorage.removeItem('tn_wallet'); } catch (e) {} location.href = '/app/Birthday'; };
+    body.querySelector('[data-a=out]').onclick = function () { try { localStorage.removeItem('tn_wallet'); } catch (e) {} location.href = window.TN_URL('Birthday'); };
   }
   function open(mode) { clear(); (mode === 'manage' ? connected : pick)(); w.classList.add('on'); }
   window.tnWallet = open;
@@ -301,7 +328,7 @@
 
 /* Pages drawn as a full screen (Gym, Level up) get the same left rail as the rest of the app */
 (function () {
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var here = window.TN_PAGE;
   var ACTIVE = { GymSouls: 'stadium', LevelUp: 'card', AddHour: 'reading' }[here];
   if (!ACTIVE) return;
   var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M6 3h12l4 6-10 12L2 9z M2 9h20 M9 3l3 6 3-6 M12 9v12', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
@@ -328,7 +355,7 @@
 
 /* Gym is drawn at a fixed 1240px width: shrink it on laptops, reflow it on phones */
 (function () {
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var here = window.TN_PAGE;
   if (here !== 'GymSouls') return;
   var BOX = '#dc-root [style*="width: 1240px; display: flex"]';
   var st = document.createElement('style');
@@ -352,7 +379,7 @@
 
 /* Level up on phones: stat rows stack their controls under the label */
 (function () {
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var here = window.TN_PAGE;
   if (here !== 'LevelUp') return;
   var ROW = '#dc-root [style*="grid-template-columns: minmax(0, 1fr) 96px auto"]';
   var st = document.createElement('style');
@@ -369,7 +396,7 @@
 
 /* Screens drawn without the app's top bar get the same one as every other screen */
 (function () {
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var here = window.TN_PAGE;
   var LOGO = '<span style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3A1670,#160E36);box-shadow:0 0 0 1.5px #E54BD388,0 0 14px #E54BD344;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="/app/blob/990fee631ce3d72b3ed2e53cf80c0672.png" alt="" style="width:32px;height:32px;object-fit:contain;filter:drop-shadow(0 0 4px #A47CFF)"></span><span style="font-family:\'EB Garamond\',serif;font-weight:600;font-size:18px;letter-spacing:.18em;line-height:1;color:#F7F3FF;white-space:nowrap">TEMET NOSCE</span></span>';
   var CHIP = 'display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #B79CFF3d;font-size:13px';
   var NM = (function () { try { return localStorage.getItem('tn_name') || 'Juno89'; } catch (e) { return 'Juno89'; } })();
@@ -400,12 +427,12 @@
 })();
 
 /* AddHour on phones */
-(function(){if(!/AddHour/.test(location.pathname))return;var st=document.createElement('style');st.textContent='@media (max-width:760px){#dc-root input{min-width:0;width:100%}}';document.head.appendChild(st);})();
+(function(){if(window.TN_PAGE!=='AddHour')return;var st=document.createElement('style');st.textContent='@media (max-width:760px){#dc-root input{min-width:0;width:100%}}';document.head.appendChild(st);})();
 
 /* Reveal: the name field types itself once, in the visitor's language.
    Language: the one picked on the site, else the country from /api/geo, else the browser, else English. */
 (function () {
-  if (!/Reveal/.test(location.pathname)) return;
+  if (window.TN_PAGE !== 'Reveal') return;
   var st = document.createElement('style');
   st.textContent = '.k-caret{position:absolute;top:50%;width:2px;height:24px;margin-top:-12px;background:#FFC93C;box-shadow:0 0 6px #FFC93C;animation:kCaret 1s steps(1) infinite;pointer-events:none}@keyframes kCaret{50%{opacity:0}}';
   document.head.appendChild(st);
@@ -476,7 +503,7 @@
 
 /* One content column on every screen: the top bar, the tab row and the page all share the same left and right edge */
 (function () {
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var here = window.TN_PAGE;
   if (/^(Birthday|Reveal|LoginFlow)$/.test(here)) return;
   var G = 'max(24px, calc((100% - 1320px) / 2))';
   var st = document.createElement('style');
@@ -502,6 +529,6 @@
     'html.tn-oracle-on ' + A + '[aria-label="Oracle"]::before,' + A + '[aria-label="Oracle"][aria-current="page"]::before,' + A + '[aria-label="Oracle"].on::before{opacity:1;filter:hue-rotate(-48deg) saturate(.95) brightness(1.1) drop-shadow(0 0 10px #E54BD3)}' +
     '@media (max-width:760px){' + A + '{width:46px!important;height:46px!important}' + A + ' svg{width:23px!important;height:23px!important}}';
   (document.head || document.documentElement).appendChild(st);
-  var here = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var here = window.TN_PAGE;
   if (/^(Reading|CardChart|AddHour)$/.test(here)) document.documentElement.classList.add('tn-oracle-on');
 })();

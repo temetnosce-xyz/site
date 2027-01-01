@@ -93,7 +93,7 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('open'); });
     }
     // left of the music button (which then drops its own auto margin), else left of Open dApp
-    var bgm = document.getElementById('bgm-btn'), dapp = header.querySelector('a[href="/app/Birthday"]');
+    var bgm = document.getElementById('bgm-btn'), dapp = header.querySelector('a[href="/app/birthday"]');
     var anchor = bgm && bgm.parentNode === header ? bgm : dapp;
     if (anchor && box.nextElementSibling !== anchor) header.insertBefore(box, anchor); else if (!anchor && box.parentNode !== header) header.appendChild(box);
     if (bgm) bgm.style.marginLeft = '0';
