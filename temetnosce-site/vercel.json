@@ -7,11 +7,11 @@
       "destination": "/app/Birthday"
     },
     {
-      "source": "/app/reveal",
+      "source": "/app/born",
       "destination": "/app/Reveal"
     },
     {
-      "source": "/app/sign-in",
+      "source": "/app/connect",
       "destination": "/app/LoginFlow"
     },
     {
@@ -31,7 +31,7 @@
       "destination": "/app/CardChart"
     },
     {
-      "source": "/app/oracle/add-hour",
+      "source": "/app/oracle/hour",
       "destination": "/app/AddHour"
     },
     {
@@ -43,7 +43,7 @@
       "destination": "/app/CubeWorkshop"
     },
     {
-      "source": "/app/stones/level-up",
+      "source": "/app/stones/levelup",
       "destination": "/app/LevelUp"
     },
     {
