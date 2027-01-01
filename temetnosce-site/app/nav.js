@@ -5,7 +5,7 @@
     ['Your card is born', 'Reveal', 'Start'],
     ['Add your birth hour', 'AddHour', 'Start'],
     ['Sign in', 'LoginFlow', 'Start'],
-    ['The map', 'Home', 'Play'],
+    ['Lobby', 'Home', 'Play'],
     ['Your chart', 'CardChart', 'Oracle'],
     ['Inventory', 'Pro', 'Stones'],
     ['Level up', 'LevelUp', 'Stones'],
@@ -84,7 +84,7 @@
   // the sign-in explainer has no button of its own: give it one
   if (here === 'LoginFlow') {
     var go = document.createElement('a'); go.href = '/app/Home';
-    go.textContent = 'Signed in · go to the map →';
+    go.textContent = 'Signed in · start playing →';
     go.setAttribute('style', 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9997;display:flex;align-items:center;height:48px;padding:0 24px;border-radius:12px;background:linear-gradient(100deg,#DD45CC,#A657DF);color:#fff;text-decoration:none;font:600 14px Inter,system-ui,sans-serif;box-shadow:0 8px 24px #E54BD355');
     if (document.body) document.body.appendChild(go); else document.addEventListener('DOMContentLoaded', function () { document.body.appendChild(go); });
   }
@@ -180,7 +180,7 @@
     var nm = (window.tnName ? window.tnName() : 'Earth89'); var steps = ['Signature checked by the sign-in canister', 'Your ID on the Internet Computer is ready', 'The name “' + nm + '” is yours, and your character is saved'];
     body.innerHTML = '<span class="k">SIGN IN · STEP 3 OF 3</span><h3>Getting your ID</h3><p>The same wallet always gets the same ID.</p><div class="st">' +
       steps.map(function (t) { return '<span class="s"><i></i>' + t + '</span>'; }).join('') + '</div><div class="pid" style="display:none"><b></b>' + SHORT + '</div>' +
-      '<div class="row" style="display:none"><button class="b p" type="button" data-a="go">Go to the map →</button></div>';
+      '<div class="row" style="display:none"><button class="b p" type="button" data-a="go">Start playing →</button></div>';
     var ss = body.querySelectorAll('.s');
     ss.forEach(function (el, i) {
       timers.push(setTimeout(function () { el.className = 's go'; }, 150 + i * 750));
@@ -305,7 +305,7 @@
   var ACTIVE = { GymSouls: 'stadium', LevelUp: 'card', AddHour: 'reading' }[here];
   if (!ACTIVE) return;
   var ICON = { map: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15', card: 'M6 3h12l4 6-10 12L2 9z M2 9h20 M9 3l3 6 3-6 M12 9v12', stadium: 'M4 20l6-6 M14 4l6 6-9 9-6-6z', gym: 'M12 2v4 M12 18v4 M2 12h4 M18 12h4 M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', reading: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z M4 19V5', shop: 'M5 8h14l-1 12H6z M9 8V6a3 3 0 0 1 6 0v2' };
-  var R = [['Map', 'map'], ['Oracle', 'reading'], ['Stones', 'card'], ['Stadium', 'stadium'], ['Shop', 'shop']];
+  var R = [['Lobby', 'map'], ['Oracle', 'reading'], ['Stones', 'card'], ['Stadium', 'stadium'], ['Shop', 'shop']];
   function build() {
     if (document.getElementById('tn-rail') || document.querySelector('nav[aria-label="Main"]')) return;
     var st = document.createElement('style');
