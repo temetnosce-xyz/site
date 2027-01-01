@@ -4,75 +4,75 @@
   "rewrites": [
     {
       "source": "/app/birthday",
-      "destination": "/app/Birthday.html"
+      "destination": "/app/Birthday"
     },
     {
       "source": "/app/reveal",
-      "destination": "/app/Reveal.html"
+      "destination": "/app/Reveal"
     },
     {
       "source": "/app/sign-in",
-      "destination": "/app/LoginFlow.html"
+      "destination": "/app/LoginFlow"
     },
     {
       "source": "/app/lobby",
-      "destination": "/app/Home.html"
+      "destination": "/app/Home"
     },
     {
       "source": "/app/oracle/temple",
-      "destination": "/app/Reading.html"
+      "destination": "/app/Reading"
     },
     {
       "source": "/app/oracle/today",
-      "destination": "/app/Reading.html"
+      "destination": "/app/Reading"
     },
     {
       "source": "/app/oracle/chart",
-      "destination": "/app/CardChart.html"
+      "destination": "/app/CardChart"
     },
     {
       "source": "/app/oracle/add-hour",
-      "destination": "/app/AddHour.html"
+      "destination": "/app/AddHour"
     },
     {
       "source": "/app/stones/inventory",
-      "destination": "/app/Pro.html"
+      "destination": "/app/Pro"
     },
     {
       "source": "/app/stones/workshop",
-      "destination": "/app/CubeWorkshop.html"
+      "destination": "/app/CubeWorkshop"
     },
     {
       "source": "/app/stones/level-up",
-      "destination": "/app/LevelUp.html"
+      "destination": "/app/LevelUp"
     },
     {
       "source": "/app/stadium/duels",
-      "destination": "/app/CardDuel.html"
+      "destination": "/app/CardDuel"
     },
     {
       "source": "/app/stadium/mist",
-      "destination": "/app/GymSouls.html"
+      "destination": "/app/GymSouls"
     },
     {
       "source": "/app/shop",
-      "destination": "/app/Shop.html"
+      "destination": "/app/Shop"
     },
     {
       "source": "/app/me",
-      "destination": "/app/Me.html"
+      "destination": "/app/Me"
     },
     {
       "source": "/app/oracle",
-      "destination": "/app/Reading.html"
+      "destination": "/app/Reading"
     },
     {
       "source": "/app/stones",
-      "destination": "/app/Pro.html"
+      "destination": "/app/Pro"
     },
     {
       "source": "/app/stadium",
-      "destination": "/app/CardDuel.html"
+      "destination": "/app/CardDuel"
     }
   ]
 }
