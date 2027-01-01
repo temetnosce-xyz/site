@@ -88,7 +88,7 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
 .ms-panel{padding:16px;border-radius:16px;border:1px solid #E54BD355;background:#120D2A}
 .ms-panel h3{margin:0 0 12px;font:600 12px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8E86B0}
 .ms-path{display:flex;flex-direction:column;gap:7px}
-.ms-path .fl{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;font:600 12px 'JetBrains Mono',monospace;color:#8E86B0}
+.ms-path .fl{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;font:600 12px 'JetBrains Mono',monospace;color:#8E86B0}
 .ms-path .fl.on{color:#F7F3FF}
 .ms-path .dots{display:flex;gap:6px}
 .ms-path .dots i{width:12px;height:12px;border-radius:4px;border:1px solid #4A4170;background:#1A1538}
@@ -112,10 +112,19 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
 .ms-stats b{font:700 20px 'JetBrains Mono',monospace}
 .ms-drops{display:flex;gap:6px;justify-content:center}
 .ms-drops img{width:34px;height:34px;object-fit:contain}
+.ms-map{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;cursor:pointer;touch-action:none}
+.ms-maphint{position:absolute;left:16px;bottom:14px;z-index:5;padding:6px 10px;border-radius:8px;background:#0D0A1Fc0;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#A097C4;pointer-events:none}
+.ms-veil{position:absolute;inset:0;z-index:30;pointer-events:none}
+.ms-flash{position:absolute;inset:0;z-index:31;background:#fff;pointer-events:none;opacity:0;animation:flash2 .44s linear forwards}
+@keyframes flash2{0%{opacity:0}10%{opacity:.9}24%{opacity:0}42%{opacity:.9}58%{opacity:0}100%{opacity:0}}
+.wake{animation:wake 1.05s ease-out}
+@keyframes wake{0%{opacity:0;filter:blur(14px) brightness(.3);transform:scale(.82) translateY(6%)}55%{opacity:1;filter:blur(2px) brightness(1.7)}100%{opacity:1;filter:none;transform:none}}
+.ms-floorTag{text-shadow:0 1px 8px #000}
 .ms-note{font:500 11px 'JetBrains Mono',monospace;color:#6E6590;letter-spacing:.04em}
 @media (max-width:1240px){.ms-tray{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:1100px){.ms-grid{grid-template-columns:minmax(0,1fr)}.ms-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
 @media (max-width:760px){
+  .ms-maphint{left:10px;right:10px;bottom:10px;font-size:10px}
   .ms h1{font-size:24px}
   .ms-stage{aspect-ratio:auto;min-height:440px}
   .ms-tray{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -192,32 +201,105 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
   function newRun() {
     var seed = (crypto.getRandomValues(new Uint32Array(1))[0]) >>> 0;
     R = rng(seed);
-    S = { screen: 'doors', seed: seed, floor: 1, room: 0, hp: ME.hp, focus: 0, haul: { xp: 0, ae: 0, stones: [] }, log: [], kills: 0, fel: pick(ELS) };
-    resetUses();
-    S.doors = makeDoors();
+    S = { screen: 'map', seed: seed, floor: 1, hp: ME.hp, focus: 0, haul: { xp: 0, ae: 0, stones: [] }, log: [], kills: 0, steps: 0, since: 0 };
+    resetUses(); buildFloor();
     META.runs--; save();
-    say('You step into the Mist. Floor 1 feels like ' + S.fel + '.', 'o');
+    say('You step into the Mist: ' + ZONES[0].name + '. Souls sleep in the thick fog. The stone paths are safe.', 'o');
   }
   function resetUses() { S.uses = SEATS.map(function (s) { return GRADE[s[1]][1]; }); }
   function say(t, k) { S.log.unshift({ t: t, k: k || '' }); S.log = S.log.slice(0, 40); }
   function scale() { return 1 + 0.2 * (S.floor - 1); }
-  function soulEl() { return R() < 0.4 ? S.fel : pick(ELS); }
   function canCounter(el) { return SEATS.some(function (s, i) { return BEATS[s[2]] === el && S.uses[i] > 0; }) || BEATS[ME.soul] === el; }
-  function makeDoors() {
-    if (S.floor === FLOORS && S.room === ROOMS - 1) return [{ type: 'boss', el: pick(ELS) }];
-    var out = [];
-    for (var i = 0; i < 2; i++) {
-      var r = R(), d;
-      if (r < 0.5) d = { type: R() < 0.07 ? 'golden' : R() < 0.5 ? 'sleeper' : 'dreamer' };
-      else if (r < 0.7) d = { type: 'nightmare' };
-      else if (r < 0.85) d = { type: 'altar' };
-      else d = { type: 'chest' };
-      d.el = d.type === 'golden' ? 'EARTH' : soulEl();
-      out.push(d);
-    }
-    if (!out.some(function (d) { return /sleeper|dreamer|nightmare|golden/.test(d.type); })) out[0] = { type: 'sleeper', el: soulEl() };
-    return out;
+
+  // ---------- the five fog maps ----------
+  // # blocked · ~ water (blocked) · . stone path (safe) · , thick mist (souls hide here)
+  // S start · c chest/altar spots · x stair spots · B The Forgotten
+  var ZONES = [
+    { name: 'Moonlit Shore', el: 'WATER', ground: '#1E2852', path: '#4C5688', wall: 'rock', water: 'sea', mist: '#A9C8FF', map: [
+      '~~~~~~~~~~~~~~~~~~~~~~~~',
+      '~~~~,,,~~~~~~~~,,,,~~~~~',
+      '~~,,,,,,,~~~~,,,,,,,,~~~',
+      '~,,,c,,,,,..,,,,#,,,x,~~',
+      '~,,#,,,,,,..,,,,,,,,,,,~',
+      'S.....,,##..,,,,c,,,,,,~',
+      '~,,.,,,,,,........,,,,,~',
+      '~,,.,,,#,,,,,,,,,.,,#,,~',
+      '~,,.,,,,,,,,c,,,,.,,,,x~',
+      '~~,.....,,,,,,,,,.....,~',
+      '~~~,,,,.,,#,,,,,,,,,,,~~',
+      '~~~~,,,.......,,,,x,~~~~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~'] },
+    { name: 'Drowned Forest', el: 'WOOD', ground: '#173438', path: '#44605F', wall: 'tree', water: 'bog', mist: '#A8FFDC', map: [
+      '########################',
+      '#,,,,,#,,,,,,,#,,,,,,,x#',
+      '#,#,,,,,,#,,c,,,,,#,,,,#',
+      '#,,,,#,,,,,,,#,,,,,,#,,#',
+      '#..........,,,,,,#,,,,,#',
+      'S.,,#,,,,,.,,#,,,,,,,,,#',
+      '#.,,,,,#,,.,,,,,~~~,,#,#',
+      '#.,#,,c,,,.......~~,,,,#',
+      '#.,,,,,,#,,,,#,,.,,,#,,#',
+      '#...,,#,,,,,,,,,.,,c,,x#',
+      '#,,.....,,,#,,,,.......#',
+      '#,#,,,,,,,,,,,#,,,,,x,,#',
+      '########################'] },
+    { name: 'Ruined Colonnade', el: 'METAL', ground: '#27244A', path: '#5A5480', wall: 'pillar', water: 'sea', mist: '#E6EBFF', map: [
+      '########################',
+      '#,,,,,,,,,,,,,,,,,,,,,x#',
+      '#,#,,#,,#,,#,,#,,#,,#,,#',
+      '#,,,,,,,,,,,,,,,,,,,,,,#',
+      '#,#,,#,,#..#,,#,,#,,#,,#',
+      'S........c.....,,,,,,,,#',
+      '#,#,,#,,#..#,,#,,#,,#,,#',
+      '#,,,,,,,,..,,,,,,,,,,c,#',
+      '#,#,,#,,#..#,,#,,#,,#,,#',
+      '#,,,c,,,,.........,,,,x#',
+      '#,#,,#,,#,,#,,#,,#.,#,,#',
+      '#,,,,,,,,,,,,,,,,,.,,,x#',
+      '########################'] },
+    { name: 'Ember Hollow', el: 'FIRE', ground: '#311824', path: '#5E3844', wall: 'ember', water: 'lava', mist: '#FFB9A6', map: [
+      '########################',
+      '#,,,,~~,,,,,,,,~~~,,,,x#',
+      '#,,,,~~,,#,,,,,,~~,,#,,#',
+      '#,#,,,,,,,,,c,,,,,,,,,,#',
+      '#,,,,,.........,,,#,,~~#',
+      'S.....,,,#,,,,.,,,,,,~~#',
+      '#,,~~,,,,,,,#,.,,#,,,,,#',
+      '#,,~~~,,c,,,,,.......,,#',
+      '#,,,~~,,,,#,,,,,,,,,.,,#',
+      '#,#,,,,,,,,,~~,,#,,,.,x#',
+      '#,,,,#,,,,,,~~,,,,c,.,,#',
+      '#,,,,,,,,#,,,,,,,,,,..x#',
+      '########################'] },
+    { name: 'The Still Sky', el: 'EARTH', ground: '#1C1740', path: '#463D72', wall: 'isle', water: 'stars', mist: '#FFE6A8', map: [
+      '~~~~~~~~~~~~~~~~~~~~~~~~',
+      '~~~,,,,,~~~~~~,,,,,~~~~~',
+      '~~,,,,,,,,~~,,,,,,,,,~~~',
+      '~,,,c,,,,,,,,,#,,,,,,,~~',
+      '~,,,,,,#,,,,,,,,,,,,,,,~',
+      'S.......,,,,,,,,,,,,,,,B',
+      '~,,,,,,,,,,#,,,,,,,,,,,~',
+      '~,,#,,,,,,,,,,c,,,,,,,~~',
+      '~~,,,,,,,,~~,,,,,#,,,~~~',
+      '~~~,,,,,,~~~~,,,,,,,~~~~',
+      '~~~~,,,,~~~~~~,,,,,~~~~~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~',
+      '~~~~~~~~~~~~~~~~~~~~~~~~'] }
+  ];
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function buildFloor() {
+    var z = ZONES[S.floor - 1], g = z.map.map(function (r) { return r.split(''); }), cs = [], xs = [], sx = 0, sy = 0;
+    g.forEach(function (row, y) { row.forEach(function (ch, x) { if (ch === 'c') cs.push([x, y]); if (ch === 'x') xs.push([x, y]); if (ch === 'S') { sx = x; sy = y; } }); });
+    shuffle(cs); shuffle(xs);
+    cs.forEach(function (p, i) { g[p[1]][p[0]] = i === 0 ? 'C' : i === 1 ? 'A' : ','; });
+    xs.forEach(function (p, i) { g[p[1]][p[0]] = i === 0 ? 'X' : ','; });
+    g[sy][sx] = '.';
+    S.fel = z.el; S.since = 0;
+    S.map = { z: z, g: g, cols: g[0].length, rows: g.length, px: sx, py: sy, seen: {}, fx: sx, fy: sy };
+    reveal();
   }
+  function reveal() { var m = S.map; for (var y = m.py - 5; y <= m.py + 5; y++) for (var x = m.px - 5; x <= m.px + 5; x++) if (Math.hypot(x - m.px, y - m.py) <= 4.2) m.seen[x + ',' + y] = 1; }
+  function walkable(x, y) { var m = S.map; if (y < 0 || y >= m.rows || x < 0 || x >= m.cols) return false; var c = m.g[y][x]; return c !== '#' && c !== '~'; }
 
   // ---------- battle ----------
   function startBattle(d) {
@@ -286,7 +368,7 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
     S.guard = false;
     if (S.hp <= 0) { await wait(300); return fall(); }
     if (f.hp <= 0) { anim('.ms-f.e .body', 'die', 900); await wait(850); return win(); }
-    if (f.gone) { busy = false; return roomDone(); }
+    if (f.gone) { busy = false; return backToMap(); }
     nextIntent(); busy = false; draw();
   }
   async function playerTurn(kind, i) {
@@ -331,12 +413,7 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
     say(f.name + ' wakes and fades into light. +' + f.xp + ' XP, +' + f.ae + ' AETHER' + (drop ? ', and a ' + (f.type === 'boss' ? 'Flawed ' : 'Chipped ') + STONE_NAME[f.el] + ' drops' : '') + '.', 'g');
     busy = false;
     if (f.type === 'boss') return finish('cleared');
-    roomDone();
-  }
-  function roomDone() {
-    S.foe = null; S.room++;
-    if (S.room >= ROOMS) { S.screen = 'floor'; draw(); return; }
-    S.doors = makeDoors(); S.screen = 'doors'; draw();
+    backToMap();
   }
   function fall() {
     busy = false;
@@ -355,29 +432,232 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
   }
 
   // ---------- choices ----------
-  function choose(n) {
-    var d = S.doors[n]; if (!d) return;
-    if (d.type === 'altar') { S.screen = 'altar'; S.altarEl = d.el; say('An old altar glows in the fog.', 'o'); return draw(); }
-    if (d.type === 'chest') {
-      var ae = 3 + Math.floor(R() * 4), st = R() < 0.3 + ME.luck;
-      S.haul.ae += ae; if (st) S.haul.stones.push({ el: d.el, g: 'Chipped' });
-      S.chest = { ae: ae, st: st ? d.el : null }; S.screen = 'chest';
-      say('A sunken chest: +' + ae + ' AETHER' + (st ? ' and a Chipped ' + STONE_NAME[d.el] : '') + '.', 'g'); return draw();
-    }
-    startBattle(d); draw();
+  function openChest() {
+    var el = R() < 0.55 ? S.fel : pick(ELS), ae = 3 + Math.floor(R() * 4), st = R() < 0.3 + ME.luck;
+    S.haul.ae += ae; if (st) S.haul.stones.push({ el: el, g: 'Chipped' });
+    S.chest = { ae: ae, st: st ? el : null }; S.screen = 'chest';
+    say('A sunken chest: +' + ae + ' AETHER' + (st ? ' and a Chipped ' + STONE_NAME[el] : '') + '.', 'g'); draw();
   }
   function altar(k) {
     if (k === 'heal') { var h = Math.round(ME.hp * 0.4); S.hp = Math.min(ME.hp, S.hp + h); say('The altar mends you. +' + h + ' Health.', 'g'); }
     if (k === 'stones') { resetUses(); say('Your stones glow again. All uses restored.', 'g'); }
     if (k === 'focus') { S.focus = Math.min(100, S.focus + 60); say('Your soul burns brighter. Focus +60.', 'g'); }
-    roomDone();
+    backToMap(true);
   }
   function descend() {
-    S.floor++; S.room = 0; S.fel = pick(ELS); resetUses();
+    S.floor++; resetUses(); buildFloor();
     var h = Math.round(ME.hp * 0.2); S.hp = Math.min(ME.hp, S.hp + h);
-    S.doors = makeDoors(); S.screen = 'doors';
-    say('Down to floor ' + S.floor + '. The fog thickens and feels like ' + S.fel + '. +' + h + ' Health, stones restored.', 'o');
+    S.screen = 'map';
+    say('Down to floor ' + S.floor + ': ' + S.map.z.name + '. ' + S.fel + ' souls sleep here. +' + h + ' Health, stones restored.', 'o');
     draw();
+  }
+
+  // ---------- walking the fog ----------
+  var STEP = 150, RATE = 0.12, SAFE_STEPS = 4;
+  var MV = { dirs: [], path: [], tap: null, moving: null, lock: false, alert: 0, puffs: [], raf: 0, t: 0 };
+  var IMG = {};
+  function img(src) { if (!IMG[src]) { IMG[src] = new Image(); IMG[src].src = src; } return IMG[src]; }
+  var BLOB = {};
+  function blob(col) {
+    if (BLOB[col]) return BLOB[col];
+    var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d');
+    var g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    x.fillStyle = g; x.fillRect(0, 0, 64, 64); return (BLOB[col] = c);
+  }
+  function hash(x, y) { var h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+  function hexA(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  var DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0] };
+  document.addEventListener('keydown', function (e) {
+    if (S.screen !== 'map' || !DIRS[e.key] || e.target.closest && e.target.closest('input,textarea')) return;
+    e.preventDefault(); MV.path = []; MV.tap = e.key;
+    if (MV.dirs.indexOf(e.key) < 0) MV.dirs.push(e.key);
+  });
+  document.addEventListener('keyup', function (e) { var i = MV.dirs.indexOf(e.key); if (i > -1) MV.dirs.splice(i, 1); });
+  window.addEventListener('blur', function () { MV.dirs = []; });
+
+  function view(cv) {
+    var m = S.map, cw = cv.clientWidth, ch = cv.clientHeight;
+    var T = Math.floor(Math.min(cw / m.cols, ch / m.rows)); if (cw < 640) T = Math.max(T, 30);
+    var W = m.cols * T, H = m.rows * T, fx = m.fx * T + T / 2, fy = m.fy * T + T / 2;
+    var ox = W <= cw ? -(cw - W) / 2 : Math.max(0, Math.min(W - cw, fx - cw / 2));
+    var oy = H <= ch ? -(ch - H) / 2 : Math.max(0, Math.min(H - ch, fy - ch / 2));
+    return { T: T, ox: ox, oy: oy, cw: cw, ch: ch };
+  }
+  function pathTo(tx, ty) {
+    var m = S.map; if (!walkable(tx, ty)) return [];
+    var prev = {}, qq = [[m.px, m.py]], k0 = m.px + ',' + m.py; prev[k0] = null;
+    while (qq.length) {
+      var c = qq.shift(); if (c[0] === tx && c[1] === ty) break;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var nx = c[0] + d[0], ny = c[1] + d[1], k = nx + ',' + ny; if (!(k in prev) && walkable(nx, ny)) { prev[k] = c; qq.push([nx, ny]); } });
+    }
+    var out = [], k = tx + ',' + ty; if (!(k in prev)) return [];
+    var cur = [tx, ty]; while (cur && (cur[0] !== m.px || cur[1] !== m.py)) { out.unshift(cur); cur = prev[cur[0] + ',' + cur[1]]; }
+    return out;
+  }
+  function mapClick(e) {
+    if (MV.lock || S.screen !== 'map') return;
+    var cv = e.currentTarget, r = cv.getBoundingClientRect(), v = view(cv);
+    var tx = Math.floor((e.clientX - r.left + v.ox) / v.T), ty = Math.floor((e.clientY - r.top + v.oy) / v.T);
+    MV.path = pathTo(tx, ty); MV.dirs = [];
+  }
+  function mapStart() {
+    cancelAnimationFrame(MV.raf); MV.moving = null; MV.path = []; MV.dirs = []; MV.tap = null;
+    var cv = q('.ms-map'); if (!cv) return;
+    cv.addEventListener('pointerdown', mapClick);
+    var tick = function (ts) { if (S.screen !== 'map' || !document.body.contains(cv)) return; MV.t = ts; update(ts); render(cv, ts); MV.raf = requestAnimationFrame(tick); };
+    MV.raf = requestAnimationFrame(tick);
+  }
+  function update(ts) {
+    var m = S.map;
+    if (MV.moving) {
+      var p = Math.min(1, (ts - MV.moving.t0) / STEP);
+      m.fx = MV.moving.x0 + (MV.moving.x1 - MV.moving.x0) * p; m.fy = MV.moving.y0 + (MV.moving.y1 - MV.moving.y0) * p;
+      if (p >= 1) { var mv = MV.moving; MV.moving = null; arrive(mv.x1, mv.y1, ts); }
+      return;
+    }
+    if (MV.lock) return;
+    var nx = null, ny = null;
+    var key = MV.dirs.length ? MV.dirs[MV.dirs.length - 1] : MV.tap; MV.tap = null;
+    if (key) { var d = DIRS[key]; nx = m.px + d[0]; ny = m.py + d[1]; }
+    else if (MV.path.length) { var st = MV.path.shift(); nx = st[0]; ny = st[1]; }
+    if (nx === null || !walkable(nx, ny)) { if (nx !== null) MV.path = []; return; }
+    MV.moving = { x0: m.px, y0: m.py, x1: nx, y1: ny, t0: ts };
+  }
+  function arrive(x, y, ts) {
+    var m = S.map; m.px = m.fx = x; m.py = m.fy = y; reveal(); S.steps++; S.since++;
+    var c = m.g[y][x];
+    if (c === ',' && MV.puffs.length < 40) for (var i = 0; i < 3; i++) MV.puffs.push({ x: x + 0.5 + (R() - 0.5) * 0.4, y: y + 0.8, t0: ts, vx: (R() - 0.5) * 0.6 });
+    if (c === 'C') { m.g[y][x] = '.'; MV.path = []; MV.dirs = []; return openChest(); }
+    if (c === 'A') { m.g[y][x] = '.'; MV.path = []; MV.dirs = []; S.screen = 'altar'; say('An old altar glows in the fog.', 'o'); return draw(); }
+    if (c === 'X') { MV.path = []; MV.dirs = []; S.screen = 'floor'; say('You find the stairs down.', 'o'); return draw(); }
+    if (c === 'B') { MV.path = []; return encounter({ type: 'boss', el: pick(ELS) }, ts); }
+    if (c === ',' && S.since > SAFE_STEPS && R() < RATE) {
+      var r = R(), type = r < 0.05 ? 'golden' : r < 0.5 ? 'sleeper' : r < 0.8 ? 'dreamer' : 'nightmare';
+      encounter({ type: type, el: type === 'golden' ? 'EARTH' : (R() < 0.55 ? S.fel : pick(ELS)) }, ts);
+    }
+  }
+
+  // ---------- the moment a soul finds you ----------
+  function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function playerScreenPos() {
+    var cv = q('.ms-map'), st = q('.ms-stage'); if (!cv || !st || !S.map) return [50, 50];
+    var v = view(cv); return [100 * (S.map.fx * v.T + v.T / 2 - v.ox) / st.clientWidth, 100 * (S.map.fy * v.T + v.T / 2 - v.oy) / st.clientHeight];
+  }
+  function veil(open, pos, ms) {
+    return new Promise(function (res) {
+      var st = q('.ms-stage'); if (!st) return res();
+      var v = document.createElement('div'); v.className = 'ms-veil'; st.appendChild(v);
+      var max = Math.hypot(st.clientWidth, st.clientHeight), t0 = performance.now(), dur = reduced() ? 1 : ms;
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / dur), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        var r = (open ? e : 1 - e) * max;
+        v.style.background = 'radial-gradient(circle at ' + pos[0] + '% ' + pos[1] + '%, rgba(11,7,22,0) ' + r + 'px, rgba(200,190,255,.35) ' + (r + 18) + 'px, #0B0716 ' + (r + 70) + 'px)';
+        if (p < 1) requestAnimationFrame(step); else { if (open) v.remove(); res(v); }
+      })(t0);
+    });
+  }
+  async function encounter(d, ts) {
+    MV.lock = true; MV.path = []; MV.dirs = []; MV.alert = performance.now(); S.since = 0;
+    var boss = d.type === 'boss';
+    say(boss ? 'The water goes still. Something very old opens its eyes.' : 'The fog thickens around you…', boss ? 'o' : '');
+    await wait(reduced() ? 10 : boss ? 900 : 520);
+    var st = q('.ms-stage');
+    if (st && !reduced()) { var f = document.createElement('div'); f.className = 'ms-flash'; st.appendChild(f); }
+    await wait(reduced() ? 10 : 440);
+    var pos = playerScreenPos();
+    await veil(false, pos, boss ? 700 : 480);
+    MV.lock = false;
+    startBattle(d); draw();
+    var b = q('.ms-f.e .body'); if (b && !reduced()) { b.classList.add('wake'); setTimeout(function () { b.classList.remove('wake'); }, 1100); }
+    veil(true, [72, 55], 650);
+  }
+  async function backToMap(quiet) {
+    S.foe = null; S.screen = 'map'; draw();
+    if (!quiet) await veil(true, playerScreenPos(), 520);
+  }
+
+  // ---------- painting the map ----------
+  function render(cv, ts) {
+    var dpr = window.devicePixelRatio || 1, cw = cv.clientWidth, chh = cv.clientHeight;
+    if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(chh * dpr)) { cv.width = Math.round(cw * dpr); cv.height = Math.round(chh * dpr); }
+    var x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var m = S.map, z = m.z, v = view(cv), T = v.T, t = ts / 1000;
+    x.fillStyle = '#07051A'; x.fillRect(0, 0, cw, chh);
+    x.save(); x.translate(-v.ox, -v.oy);
+    var y0 = Math.max(0, Math.floor(v.oy / T)), y1 = Math.min(m.rows - 1, Math.ceil((v.oy + chh) / T)), x0 = Math.max(0, Math.floor(v.ox / T)), x1 = Math.min(m.cols - 1, Math.ceil((v.ox + cw) / T));
+    for (var ty = y0; ty <= y1; ty++) for (var tx = x0; tx <= x1; tx++) tile(x, z, m.g[ty][tx], tx, ty, T, t);
+    // mist drifting over the thick fog
+    var bl = blob(hexA(z.mist, 0.42));
+    for (ty = y0; ty <= y1; ty++) for (tx = x0; tx <= x1; tx++) {
+      if (m.g[ty][tx] !== ',') continue;
+      var h = hash(tx, ty), dx = Math.sin(t * 0.35 + h * 6.28) * T * 0.22, dy = Math.cos(t * 0.27 + h * 9) * T * 0.12, s = T * (1.5 + h * 0.5);
+      x.globalAlpha = 0.55 + 0.25 * Math.sin(t * 0.6 + h * 12); x.drawImage(bl, tx * T + T / 2 - s / 2 + dx, ty * T + T / 2 - s / 2 + dy, s, s);
+    }
+    x.globalAlpha = 1;
+    // footstep puffs
+    MV.puffs = MV.puffs.filter(function (p) { return ts - p.t0 < 700; });
+    MV.puffs.forEach(function (p) { var a = (ts - p.t0) / 700; x.globalAlpha = 0.5 * (1 - a); x.drawImage(blob('rgba(255,255,255,0.6)'), (p.x + p.vx * a) * T - T * 0.3 * (1 + a), (p.y - a * 0.3) * T - T * 0.3 * (1 + a), T * 0.6 * (1 + a), T * 0.6 * (1 + a)); });
+    x.globalAlpha = 1;
+    // Juno89
+    var moving = !!MV.moving, bob = moving ? Math.abs(Math.sin(ts / STEP * Math.PI)) * T * 0.18 : Math.sin(t * 2.2) * T * 0.05;
+    var cx = m.fx * T + T / 2, cy = m.fy * T + T / 2, size = T * 1.45;
+    x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.ellipse(cx, cy + T * 0.42, T * 0.42 * (1 - bob / T), T * 0.13, 0, 0, 7); x.fill();
+    x.strokeStyle = hexA(C.EARTH, 0.7); x.lineWidth = 1.5; x.beginPath(); x.ellipse(cx, cy + T * 0.42, T * 0.5, T * 0.16, 0, 0, 7); x.stroke();
+    var ji = img(JUNO); if (ji.complete && ji.naturalWidth) { var sq = moving ? 1 + Math.sin(ts / STEP * Math.PI * 2) * 0.05 : 1; x.drawImage(ji, cx - size * sq / 2, cy - size * 0.78 - bob, size * sq, size / sq); }
+    // the moment before a battle
+    if (MV.alert && ts - MV.alert < 1600 && (MV.lock || S.screen === 'map')) {
+      var a2 = Math.min(1, (ts - MV.alert) / 160), by = cy - size * 0.95 - bob - 8;
+      x.globalAlpha = a2; x.fillStyle = '#0D0A1F'; x.strokeStyle = '#EE86E2'; x.lineWidth = 2;
+      x.beginPath(); x.arc(cx + T * 0.55, by, T * 0.36, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = '#FFFFFF'; x.font = '800 ' + Math.round(T * 0.5) + 'px Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('!', cx + T * 0.55, by + 1);
+      x.globalAlpha = Math.min(0.6, (ts - MV.alert) / 900); x.drawImage(blob('rgba(210,200,255,0.9)'), cx - T * 3, cy - T * 3, T * 6, T * 6); x.globalAlpha = 1;
+    }
+    // fog of the unknown
+    fog(x, m, T, t);
+    x.restore();
+    var vg = x.createRadialGradient(cw / 2, chh / 2, Math.min(cw, chh) * 0.35, cw / 2, chh / 2, Math.max(cw, chh) * 0.75);
+    vg.addColorStop(0, 'rgba(7,5,26,0)'); vg.addColorStop(1, 'rgba(7,5,26,.45)'); x.fillStyle = vg; x.fillRect(0, 0, cw, chh);
+  }
+  var FOG = document.createElement('canvas');
+  function fog(x, m, T, t) {
+    FOG.width = m.cols + 2; FOG.height = m.rows + 2; var f = FOG.getContext('2d'), d = f.createImageData(m.cols + 2, m.rows + 2);
+    for (var y = -1; y <= m.rows; y++) for (var xx = -1; xx <= m.cols; xx++) {
+      var dist = Math.hypot(xx - m.fx, y - m.fy), a;
+      if (dist < 2.8) a = 0; else if (dist < 4.8) a = (dist - 2.8) / 2; else a = 1;
+      var seen = m.seen[xx + ',' + y], base = seen ? 0.3 : 0.8; a = a * base;
+      var i = ((y + 1) * (m.cols + 2) + (xx + 1)) * 4; d.data[i] = 9; d.data[i + 1] = 6; d.data[i + 2] = 24; d.data[i + 3] = Math.round(a * 255);
+    }
+    f.putImageData(d, 0, 0); x.imageSmoothingEnabled = true; x.drawImage(FOG, -T, -T, (m.cols + 2) * T, (m.rows + 2) * T);
+  }
+  function tile(x, z, c, tx, ty, T, t) {
+    var X = tx * T, Y = ty * T, h = hash(tx, ty);
+    if (c === '~') return water(x, z.water, X, Y, T, t, h, tx, ty);
+    x.fillStyle = c === '.' || c === 'X' ? z.path : z.ground; x.fillRect(X, Y, T + 0.5, T + 0.5);
+    if (c === '.' || c === 'X') { x.fillStyle = 'rgba(0,0,0,.28)'; x.fillRect(X, Y, T + 0.5, T + 0.5); x.fillStyle = 'rgba(255,255,255,.10)'; rr(x, X + T * 0.07, Y + T * 0.07, T * 0.86, T * 0.86, T * 0.14); x.fill(); x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(X + T * 0.14, Y + T * 0.12, T * 0.5, T * 0.06); x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(X + T * (0.25 + h * 0.35), Y + T * (0.4 + h * 0.3), T * 0.16, T * 0.1); }
+    else { x.fillStyle = 'rgba(255,255,255,' + (0.02 + h * 0.03) + ')'; x.fillRect(X + T * h * 0.6, Y + T * (1 - h) * 0.6, T * 0.08, T * 0.08); }
+    if (c === '#') wall(x, z.wall, X, Y, T, t, h);
+    if (c === 'C') { glow(x, X, Y, T, '#FFC93C', 0.5 + 0.2 * Math.sin(t * 3)); x.fillStyle = '#8A5A12'; rr(x, X + T * 0.2, Y + T * 0.3, T * 0.6, T * 0.45, 4); x.fill(); x.fillStyle = '#FFC93C'; rr(x, X + T * 0.2, Y + T * 0.3, T * 0.6, T * 0.16, 4); x.fill(); x.fillRect(X + T * 0.46, Y + T * 0.42, T * 0.08, T * 0.12); }
+    if (c === 'A') { glow(x, X, Y, T, '#E54BD3', 0.55 + 0.25 * Math.sin(t * 2.4)); x.fillStyle = '#EE86E2'; x.beginPath(); x.moveTo(X + T / 2, Y + T * 0.12); x.lineTo(X + T * 0.78, Y + T / 2); x.lineTo(X + T / 2, Y + T * 0.88); x.lineTo(X + T * 0.22, Y + T / 2); x.closePath(); x.fill(); x.fillStyle = 'rgba(255,255,255,.7)'; x.fillRect(X + T * 0.46, Y + T * 0.3, T * 0.08, T * 0.3); }
+    if (c === 'X') { glow(x, X, Y, T, '#B79CFF', 0.5 + 0.2 * Math.sin(t * 2)); x.fillStyle = '#05030F'; rr(x, X + T * 0.12, Y + T * 0.12, T * 0.76, T * 0.76, 5); x.fill(); for (var k = 0; k < 3; k++) { x.fillStyle = 'rgba(183,156,255,' + (0.55 - k * 0.15) + ')'; x.fillRect(X + T * (0.2 + k * 0.08), Y + T * (0.26 + k * 0.18), T * (0.6 - k * 0.16), T * 0.08); } }
+    if (c === 'B') { var p = 0.6 + 0.3 * Math.sin(t * 1.6); glow(x, X - T, Y - T, T * 3, '#E54BD3', p); x.fillStyle = '#05030F'; x.beginPath(); x.arc(X + T / 2, Y + T / 2, T * 0.42, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,201,60,' + p + ')'; x.lineWidth = 2; x.stroke(); }
+  }
+  function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function glow(x, X, Y, T, col, a) { x.globalAlpha = a; x.drawImage(blob(hexA(col, 0.8)), X - T * 0.4, Y - T * 0.4, T * 1.8, T * 1.8); x.globalAlpha = 1; }
+  function wall(x, kind, X, Y, T, t, h) {
+    var cx = X + T / 2, cy = Y + T / 2;
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.beginPath(); x.ellipse(cx + T * 0.06, cy + T * 0.3, T * 0.42, T * 0.16, 0, 0, 7); x.fill();
+    if (kind === 'rock') { x.fillStyle = '#2E3760'; x.beginPath(); x.ellipse(cx, cy, T * (0.38 + h * 0.08), T * 0.34, h, 0, 7); x.fill(); x.fillStyle = '#4A5690'; x.beginPath(); x.ellipse(cx - T * 0.08, cy - T * 0.1, T * 0.18, T * 0.12, h, 0, 7); x.fill(); }
+    if (kind === 'tree') { x.fillStyle = '#0A1712'; x.beginPath(); x.arc(cx, cy + T * 0.1, T * 0.16, 0, 7); x.fill(); var g = x.createRadialGradient(cx - T * 0.1, cy - T * 0.15, 2, cx, cy - T * 0.05, T * 0.5); g.addColorStop(0, '#2E6B52'); g.addColorStop(1, '#0C2A20'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy - T * 0.05, T * (0.44 + h * 0.08), 0, 7); x.fill(); x.fillStyle = hexA('#2BF5A6', 0.35 + 0.3 * Math.sin(t * 2 + h * 9)); x.fillRect(cx + T * (h - 0.5) * 0.5, cy - T * 0.2, 2, 2); }
+    if (kind === 'pillar') { x.fillStyle = '#2A2748'; x.fillRect(X + T * 0.14, Y + T * 0.14, T * 0.72, T * 0.72); x.fillStyle = '#CFCBEA'; x.beginPath(); x.arc(cx, cy, T * 0.3, 0, 7); x.fill(); x.strokeStyle = '#8F8AB8'; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, T * 0.2, 0, 7); x.stroke(); if (h > 0.7) { x.fillStyle = '#1A1834'; x.beginPath(); x.moveTo(cx, cy - T * 0.3); x.lineTo(cx + T * 0.3, cy); x.lineTo(cx, cy); x.fill(); } }
+    if (kind === 'ember') { x.fillStyle = '#2B1218'; x.beginPath(); x.ellipse(cx, cy, T * 0.4, T * 0.36, h, 0, 7); x.fill(); x.strokeStyle = 'rgba(255,' + Math.round(90 + 60 * Math.sin(t * 3 + h * 7)) + ',40,.85)'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx - T * 0.2, cy - T * 0.1); x.lineTo(cx, cy + T * 0.05); x.lineTo(cx + T * 0.15, cy - T * 0.15); x.moveTo(cx, cy + T * 0.05); x.lineTo(cx + T * 0.05, cy + T * 0.22); x.stroke(); }
+    if (kind === 'isle') { x.fillStyle = '#261E48'; x.beginPath(); x.ellipse(cx, cy, T * 0.4, T * 0.32, h, 0, 7); x.fill(); x.fillStyle = 'rgba(255,230,168,' + (0.4 + 0.4 * Math.sin(t * 2.5 + h * 11)) + ')'; x.fillRect(cx + T * (h - 0.5) * 0.4, cy - T * 0.08, 2, 2); }
+  }
+  function water(x, kind, X, Y, T, t, h, tx, ty) {
+    var base = { sea: '#0B1F45', bog: '#0B2622', lava: '#4A0F0A', stars: '#06041A' }[kind];
+    x.fillStyle = base; x.fillRect(X, Y, T + 0.5, T + 0.5);
+    if (kind === 'sea' || kind === 'bog') { x.strokeStyle = kind === 'sea' ? 'rgba(120,170,255,.22)' : 'rgba(120,255,210,.14)'; x.lineWidth = 1; x.beginPath(); var yy = Y + T * (0.35 + 0.15 * Math.sin(t * 1.2 + tx * 0.7 + ty)); x.moveTo(X + T * 0.15, yy); x.quadraticCurveTo(X + T / 2, yy - T * 0.08, X + T * 0.85, yy); x.stroke(); }
+    if (kind === 'lava') { x.globalAlpha = 0.45 + 0.3 * Math.sin(t * 1.5 + h * 8); x.drawImage(blob('rgba(255,90,30,0.9)'), X - T * 0.2, Y - T * 0.2, T * 1.4, T * 1.4); x.globalAlpha = 1; }
+    if (kind === 'stars') { for (var k = 0; k < 2; k++) { var hh = hash(tx * 3 + k, ty * 5 - k); x.fillStyle = 'rgba(255,240,210,' + (0.25 + 0.5 * Math.abs(Math.sin(t * 1.3 + hh * 20))) + ')'; x.fillRect(X + T * hh, Y + T * hash(ty + k, tx), 1.6, 1.6); } }
   }
 
   // ---------- drawing ----------
@@ -396,38 +676,30 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
   function top() {
     var pct = 100 * META.xp / XP_NEXT;
     return '<div class="ms-top"><div><div class="ms-eye">STADIUM · THE MIST</div><h1>Descend into the Mist</h1>' +
-      '<p class="ms-lead">Turn-based hunting, and where your experience comes from. Pick a door, fight with the stones in your own seats, and decide after every floor: go deeper, or take your haul home.</p></div>' +
+      '<p class="ms-lead">Turn-based hunting, and where your experience comes from. Walk the fog: souls hide in the thick mist and wake when you pass. Fight with the stones in your own seats, then take the stairs down or take your haul home.</p></div>' +
       '<div class="ms-chips"><div class="ms-chip"><small>RUNS TODAY</small><b>' + META.runs + ' <span style="color:#8E86B0;font-size:13px">/ ' + RUNS_PER_DAY + '</span></b><div class="ms-bar"><i style="width:' + (100 * META.runs / RUNS_PER_DAY) + '%;background:#B79CFF"></i></div></div>' +
       '<div class="ms-chip" style="min-width:220px"><small>LEVEL ' + META.lv + ' · EXPERIENCE</small><b>' + META.xp.toLocaleString() + ' <span style="color:#8E86B0;font-size:13px">/ ' + XP_NEXT.toLocaleString() + '</span></b><div class="ms-bar"><i style="width:' + pct + '%;background:linear-gradient(90deg,#8B5CFF,#E54BD3)"></i></div></div></div></div>';
   }
   function stage(inner, label) {
     return '<div class="ms-card"><div class="ms-stage"><div class="ms-fog"></div>' + (label ? '<div class="ms-floorTag">' + label + '</div>' : '') + inner + '</div>';
   }
-  function floorLabel(extra) { return 'FLOOR ' + S.floor + ' OF ' + FLOORS + ' · ' + tagInline(S.fel) + '<span>' + extra + '</span>'; }
-  function tagInline(el) { return '<b style="color:' + C[el] + '">' + el + ' FOG</b>'; }
+  function floorLabel(extra) { return 'FLOOR ' + S.floor + ' OF ' + FLOORS + ' · ' + S.map.z.name.toUpperCase() + ' · ' + tagInline(S.fel) + '<span>' + extra + '</span>'; }
+  function tagInline(el) { return '<b style="color:' + C[el] + '">' + el + '</b>'; }
 
   function vEntrance() {
     var can = META.runs > 0;
     return stage('<div class="ms-center"><img src="' + JUNO + '" alt="Juno89 at the edge of the Mist" style="width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 0 24px #FFC93C88)">' +
       '<div class="ms-eye">FLOORS 1 – ' + FLOORS + ' · THE FORGOTTEN WAITS ON FLOOR ' + FLOORS + '</div>' +
       '<h2 style="margin:0;font-size:26px;font-weight:800">The fog is waiting, ' + ME.name + '</h2>' +
-      '<p style="margin:0;max-width:520px;color:#C9C1E6;line-height:1.55">Each run uses one of today\'s ' + RUNS_PER_DAY + ' runs. Leave after any floor to keep everything. Fall, and you keep half.</p>' +
+      '<p style="margin:0;max-width:520px;color:#C9C1E6;line-height:1.55">Five fog maps, one below the other. Souls hide in the thick mist; stone paths are safe. Each run uses one of today\'s ' + RUNS_PER_DAY + ' runs. Leave at any stairs to keep everything. Fall, and you keep half.</p>' +
       '<button class="ms-btn" data-a="enter"' + (can ? '' : ' disabled') + '>' + (can ? 'Enter the Mist' : 'No runs left today') + '</button>' +
       (can ? '' : '<div class="ms-note">RUNS COME BACK AT 00:00 KST · THEY ARE NOT SOLD</div>') +
       '</div>') + '</div>';
   }
-  function vDoors() {
-    var boss = S.doors.length === 1;
-    var cards = S.doors.map(function (d, n) {
-      var fight = /sleeper|dreamer|nightmare|golden|boss/.test(d.type), img, t, s;
-      if (fight) { img = '<img src="' + soulImg(d.type, d.el) + '" alt="" style="--c:' + C[d.el] + ';' + soulFilter(d.type) + '">'; t = KIND[d.type].name; s = { sleeper: 'Slow. An easy wake.', dreamer: 'Quick. Sometimes fades so your hit passes through.', nightmare: 'Hits back hard and gathers force.', golden: 'Rare. Runs away in 3 turns. Big reward.', boss: 'Changes its element as it fights.' }[d.type]; }
-      else if (d.type === 'altar') { img = '<div class="ms-glyph" style="background:radial-gradient(circle,#E54BD333,transparent 70%);color:#EE86E2">✧</div>'; t = 'Altar'; s = 'Heal, restore your stones, or gather focus.'; }
-      else { img = '<div class="ms-glyph" style="background:radial-gradient(circle,#FFC93C2e,transparent 70%);color:#FFC93C">◈</div>'; t = 'Sunken chest'; s = 'AETHER, and maybe a stone.'; }
-      var b = fight && d.type !== 'golden' ? '<span class="ms-tag" style="color:' + (canCounter(d.el) ? '#2BF5A6' : '#A097C4') + ';border-color:#B79CFF33">' + bonusLine(d.el) + '</span>' : '';
-      return '<button class="ms-door" data-a="door" data-n="' + n + '" style="--c:' + (fight ? C[d.el] : '#E54BD3') + '">' + img + '<div class="t">' + t + '</div>' + (fight ? tag(d.el) : '') + '<div class="s">' + s + '</div>' + b + '</button>';
-    }).join('');
-    return stage('<div class="ms-center"><div class="ms-eye">' + (boss ? 'THE LAST ROOM' : 'ROOM ' + (S.room + 1) + ' OF ' + ROOMS) + '</div><h2 style="margin:0;font-size:24px;font-weight:800">' + (boss ? 'Something old stirs' : 'Choose a door') + '</h2>' +
-      '<div class="ms-doors"' + (boss ? ' style="grid-template-columns:minmax(0,280px)"' : '') + '>' + cards + '</div></div>', floorLabel('Health ' + S.hp + ' / ' + ME.hp)) + '</div>';
+  function vMap() {
+    var z = S.map.z;
+    return stage('<canvas class="ms-map" aria-label="Map of ' + z.name + '. Use the arrow keys or click a spot to walk."></canvas>' +
+      '<div class="ms-maphint">ARROWS / WASD OR CLICK TO WALK · <b style="color:#EE86E2">THICK MIST</b> HIDES SOULS · STONE PATHS ARE SAFE</div>', floorLabel('Health ' + S.hp + ' / ' + ME.hp)) + '</div>';
   }
   function vBattle() {
     var f = S.foe, ii = intentInfo();
@@ -465,10 +737,10 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
   }
   function vFloor() {
     var last = S.floor >= FLOORS;
-    return stage('<div class="ms-center"><div class="ms-eye">FLOOR ' + S.floor + ' CLEARED</div><h2 style="margin:0;font-size:26px;font-weight:800">Deeper, or home?</h2>' +
+    return stage('<div class="ms-center"><div class="ms-eye">THE STAIRS DOWN · FLOOR ' + S.floor + '</div><h2 style="margin:0;font-size:26px;font-weight:800">Deeper, or home?</h2>' +
       '<div class="ms-stats"><div><small>HEALTH</small><b style="color:' + (S.hp < ME.hp * 0.35 ? '#FF6B6B' : '#2BF5A6') + '">' + S.hp + '</b></div><div><small>HAUL · XP</small><b>+' + S.haul.xp + '</b></div><div><small>AETHER</small><b>+' + S.haul.ae + '</b></div><div><small>STONES</small><b>' + S.haul.stones.length + '</b></div></div>' +
-      '<p style="margin:0;max-width:520px;color:#C9C1E6;line-height:1.55">Floor ' + (S.floor + 1) + ' hits about 20% harder and gives 25% more experience' + (S.floor + 1 === FLOORS ? ', and The Forgotten waits at the end' : '') + '. You get +20% Health and your stones back on the way down. If you fall, you keep half.</p>' +
-      '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="ms-btn" data-a="down">Descend to floor ' + (S.floor + 1) + '</button><button class="ms-btn ghost" data-a="home">Return with your haul</button></div></div>', floorLabel('')) + '</div>';
+      '<p style="margin:0;max-width:520px;color:#C9C1E6;line-height:1.55">Next: ' + ZONES[S.floor].name + ', where ' + ZONES[S.floor].el + ' souls sleep. It hits about 20% harder and gives 25% more experience' + (S.floor + 1 === FLOORS ? ', and The Forgotten waits at the end' : '') + '. You get +20% Health and your stones back on the way down. If you fall, you keep half.</p>' +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><button class="ms-btn" data-a="down">Descend to floor ' + (S.floor + 1) + '</button><button class="ms-btn ghost" data-a="home">Return with your haul</button><button class="ms-btn ghost" data-a="stay">Keep exploring</button></div></div>', floorLabel('')) + '</div>';
   }
   function vResult() {
     var h = S.how, t = { returned: 'Home safe', fallen: 'You fell in the Mist', cleared: 'The Forgotten wakes' }[h];
@@ -483,18 +755,12 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
   }
   function side() {
     var inRun = S.screen !== 'entrance';
-    var path = '';
-    for (var fl = 1; fl <= FLOORS; fl++) {
-      var dots = '';
-      for (var r = 0; r < ROOMS; r++) {
-        var done = inRun && (fl < S.floor || (fl === S.floor && (r < S.room || S.screen === 'floor' || (S.screen === 'result' && S.how !== 'fallen' && r < S.room))));
-        var cur = inRun && fl === S.floor && r === S.room && /doors|battle|altar|chest/.test(S.screen);
-        dots += '<i class="' + (done ? 'done ' : '') + (cur ? 'cur ' : '') + (fl === FLOORS && r === ROOMS - 1 ? 'boss' : '') + '"></i>';
-      }
-      path += '<div class="fl' + (inRun && fl === S.floor ? ' on' : '') + '"><span>F' + fl + '</span><span class="dots">' + dots + '</span><span>' + (fl === FLOORS ? 'BOSS' : '+' + Math.round(25 * (fl - 1)) + '% XP') + '</span></div>';
-    }
+    var path = ZONES.map(function (z, n) {
+      var fl = n + 1, done = inRun && (fl < S.floor || (S.screen === 'result' && S.how === 'cleared')), on = inRun && fl === S.floor && S.screen !== 'result';
+      return '<div class="fl' + (on ? ' on' : '') + '"><span>F' + fl + '</span><span>' + z.name + ' <b style="color:' + C[z.el] + ';font-weight:600">' + z.el + '</b></span><span>' + (done ? '✓' : fl === FLOORS ? 'BOSS' : on ? '●' : '+' + 25 * n + '%') + '</span></div>';
+    }).join('');
     var haul = inRun ? S.haul : { xp: 0, ae: 0, stones: [] };
-    var log = (S.log.length ? S.log : [{ t: 'Pick a door. Read what the soul is about to do, then choose a stone, guard, or wait for focus.', k: 'o' }]).map(function (l) { return '<div class="' + l.k + '">' + esc(l.t) + '</div>'; }).join('');
+    var log = (S.log.length ? S.log : [{ t: 'Walk into the thick mist to meet souls. In battle, read what the soul is about to do, then choose a stone, guard, or wait for focus.', k: 'o' }]).map(function (l) { return '<div class="' + l.k + '">' + esc(l.t) + '</div>'; }).join('');
     return '<aside class="ms-side">' +
       '<div class="ms-panel"><h3>THIS RUN' + (inRun ? ' · <span style="color:#6E6590">SEED ' + S.seed.toString(16).toUpperCase().padStart(8, '0') + '</span>' : '') + '</h3><div class="ms-path">' + path + '</div></div>' +
       '<div class="ms-panel"><h3>' + (S.screen === 'result' ? 'HAUL · TAKEN HOME' : 'HAUL · KEPT IF YOU RETURN') + '</h3><div class="ms-kv"><span>Experience</span><b style="color:#EE86E2">+' + haul.xp + '</b><span>AETHER</span><b>+' + haul.ae + '</b><span>Stones</span><b>' + haul.stones.length + '</b><span>Health</span><b>' + (inRun ? S.hp : ME.hp) + ' / ' + ME.hp + '</b></div></div>' +
@@ -502,26 +768,27 @@ body{margin:0;background:#0B0716;color:#F7F3FF;font-family:Inter,system-ui,sans-
   }
   function legend() {
     return '<div class="ms-legend"><span><b>ELEMENTS</b>Wood ▸ Earth ▸ Water ▸ Fire ▸ Metal ▸ Wood. The right stone hits ×1.5. Nothing ever hits you harder.</span>' +
-      '<span><b>STONES</b>Each stone has uses per floor. Higher grades hit harder and last longer.</span>' +
+      '<span><b>MIST</b>Souls are never seen. Each step in thick mist may wake one.</span><span><b>STONES</b>Each stone has uses per floor. Higher grades hit harder and last longer.</span>' +
       '<span><b>FAIR PLAY</b>Every run is seeded by the canister and checked when you leave. No auto battle.</span></div>';
   }
   function draw() {
     var root = document.getElementById('mist'); if (!root) return;
-    var v = { entrance: vEntrance, doors: vDoors, battle: vBattle, altar: vAltar, chest: vChest, floor: vFloor, result: vResult }[S.screen]();
+    var v = { entrance: vEntrance, map: vMap, battle: vBattle, altar: vAltar, chest: vChest, floor: vFloor, result: vResult }[S.screen]();
     root.innerHTML = top() + '<div class="ms-grid"><div>' + v + '</div>' + side() + '</div>' + legend();
+    if (S.screen === 'map') mapStart();
   }
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#mist [data-a]'); if (!b || b.disabled) return;
     var a = b.getAttribute('data-a');
     if (a === 'enter' || a === 'again') { if (META.runs <= 0) return; newRun(); draw(); }
-    else if (a === 'door') choose(+b.getAttribute('data-n'));
     else if (a === 'stone') act('stone', +b.getAttribute('data-i'));
     else if (a === 'plain') act('plain');
     else if (a === 'guard') act('guard');
     else if (a === 'burst') act('burst');
     else if (a === 'altar') altar(b.getAttribute('data-k'));
-    else if (a === 'next') roomDone();
+    else if (a === 'next') backToMap(true);
+    else if (a === 'stay') { say('You turn away from the stairs.', ''); backToMap(true); }
     else if (a === 'down') descend();
     else if (a === 'home') { say('You turn back and walk out of the fog.', 'o'); finish('returned'); }
     else if (a === 'out') { S = { screen: 'entrance', log: [] }; draw(); }
