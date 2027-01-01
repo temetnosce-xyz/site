@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/app/birthday",
+      "source": "/app/birth",
       "destination": "/app/Birthday"
     },
     {
@@ -59,7 +59,7 @@
       "destination": "/app/Shop"
     },
     {
-      "source": "/app/me",
+      "source": "/app/mypage",
       "destination": "/app/Me"
     },
     {

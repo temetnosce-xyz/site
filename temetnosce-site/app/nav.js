@@ -1,10 +1,10 @@
 // Clean addresses: every screen has a path that matches its menu and tab names
 (function () {
   var P = {
-    Birthday: '/app/birthday', Reveal: '/app/reveal', LoginFlow: '/app/sign-in', AddHour: '/app/oracle/add-hour',
+    Birthday: '/app/birth', Reveal: '/app/reveal', LoginFlow: '/app/sign-in', AddHour: '/app/oracle/add-hour',
     Home: '/app/lobby', Reading: '/app/oracle/temple', 'Reading?tab=today': '/app/oracle/today', CardChart: '/app/oracle/chart',
     Pro: '/app/stones/inventory', CubeWorkshop: '/app/stones/workshop', LevelUp: '/app/stones/level-up',
-    CardDuel: '/app/stadium/duels', GymSouls: '/app/stadium/mist', Shop: '/app/shop', Me: '/app/me'
+    CardDuel: '/app/stadium/duels', GymSouls: '/app/stadium/mist', Shop: '/app/shop', Me: '/app/mypage'
   };
   var BACK = {};
   for (var k in P) BACK[P[k]] = k.split('?')[0];
