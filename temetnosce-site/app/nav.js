@@ -559,7 +559,7 @@
   if (/^(Reading|CardChart|AddHour)$/.test(here)) document.documentElement.classList.add('tn-oracle-on');
 })();
 
-/* Left rail: picture icons for Stones (your eight seats), Stadium (two souls face off) and Shop (the cat your chart lacks) */
+/* Left rail: picture icons for the Lobby (a quiet sky), Stones (your eight seats), Stadium (two souls face off) and Shop (the cat your chart lacks) */
 (function () {
   var A = 'nav[aria-label="Main"] a';
   // the day's element from the day stem (1989-02-27 is 戊, Earth)
@@ -573,7 +573,12 @@
   var el = dayEl();
   var st = document.createElement('style');
   st.textContent =
-    A + '[aria-label="Stones"] svg,' + A + '[aria-label="Stadium"] svg,' + A + '[aria-label="Shop"] svg{display:none}' +
+    A + '[aria-label="Lobby"] svg,' + A + '[aria-label="Stones"] svg,' + A + '[aria-label="Stadium"] svg,' + A + '[aria-label="Shop"] svg{display:none}' +
+    // the Lobby: a window onto a quiet, endless sky; a few bright stars breathe, nothing turns
+    '.tn-cos{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:url(/assets/lobby_cosmos.webp) center/cover;-webkit-mask:radial-gradient(circle,#000 56%,transparent 72%);mask:radial-gradient(circle,#000 56%,transparent 72%);filter:brightness(1.45) saturate(1.25) contrast(1.05)}' +
+    '.tn-tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px #fff,0 0 8px #B9D4FF;animation:tnTw 3.6s ease-in-out infinite}' +
+    '@keyframes tnTw{0%,100%{opacity:.25}50%{opacity:1}}' +
+    '@media (prefers-reduced-motion:reduce){.tn-tw{animation:none;opacity:.8}}' +
     '.tn-ico{position:relative;display:block;width:40px;height:40px;pointer-events:none;transition:transform .2s,filter .2s}' +
     A + ':hover .tn-ico{transform:scale(1.07)}' +
     '.tn-ico img{position:absolute;object-fit:contain}' +
@@ -590,6 +595,9 @@
   (document.head || document.documentElement).appendChild(st);
 
   var ICONS = {
+    Lobby: function () {
+      return '<span class="tn-ico" aria-hidden="true"><span class="tn-cos"></span><i class="tn-tw" style="left:12px;top:11px"></i><i class="tn-tw" style="left:27px;top:19px;animation-delay:1.3s"></i><i class="tn-tw" style="left:17px;top:28px;width:2px;height:2px;animation-delay:2.4s"></i></span>';
+    },
     Stones: function () {
       // the player's own eight seats; later this comes from the character canister, for now tn_seats or Juno89's
       var seats = null; try { seats = JSON.parse(localStorage.getItem('tn_seats') || 'null'); } catch (e) {}
