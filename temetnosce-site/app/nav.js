@@ -155,7 +155,7 @@
         mark(inp, false); if (err) err.style.display = 'none';
       });
     });
-    // a real date only: 1900 up to today, a real month and day, a real hour
+    // a real date only: no older than the longest human life (122 years) and not after today, a real month and day, a real hour
     var form = hour.closest('form'), yI = document.querySelector('input[aria-label="Year of birth"]'), mI = document.querySelector('input[aria-label="Month of birth"]'), dI = document.querySelector('input[aria-label="Day of birth"]');
     var err = document.createElement('div');
     err.setAttribute('role', 'alert');
@@ -168,7 +168,8 @@
       var now = new Date(Date.now() + 9 * 3600e3), Y = now.getUTCFullYear();
       var y = +yI.value, m = +mI.value, d = +dI.value;
       var bad = null;
-      if (yI.value.length !== 4 || y < 1900 || y > Y) bad = [yI, 'Enter a year between 1900 and ' + Y + '.'];
+      var MIN = Y - 122; // the longest verified human life is 122 years (Jeanne Calment, 1875-1997)
+      if (yI.value.length !== 4 || y < MIN || y > Y) bad = [yI, 'Enter a year between ' + MIN + ' and ' + Y + '.'];
       else if (!m || m < 1 || m > 12) bad = [mI, 'Enter a month from 01 to 12.'];
       else { var last = new Date(Date.UTC(y, m, 0)).getUTCDate(); if (!d || d < 1 || d > last) bad = [dI, 'That month has ' + last + ' days. Enter a day from 01 to ' + last + '.']; }
       if (!bad && Date.UTC(y, m - 1, d) > Date.UTC(Y, now.getUTCMonth(), now.getUTCDate())) bad = [dI, 'That date has not happened yet.'];
