@@ -578,6 +578,15 @@
     '.tn-cos{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:url(/assets/lobby_cosmos.webp) center/cover;-webkit-mask:radial-gradient(circle,#000 56%,transparent 72%);mask:radial-gradient(circle,#000 56%,transparent 72%);filter:brightness(2) saturate(1.25) contrast(1.05)}' +
     '.tn-tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px #fff,0 0 8px #B9D4FF;animation:tnTw 2.8s ease-in-out infinite}' +
     '@keyframes tnTw{0%,100%{opacity:.25}50%{opacity:1}}' +
+    // every picture icon sits on its own small window of sky, tinted to match it
+    A + '{position:relative}' +
+    '.tn-disc{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:url(/assets/lobby_cosmos.webp) center/cover;-webkit-mask:radial-gradient(circle,#000 52%,transparent 71%);mask:radial-gradient(circle,#000 52%,transparent 71%);pointer-events:none;z-index:0}' +
+    A + ' .tn-ico{z-index:1}' +
+    A + '[aria-label="Oracle"]::before{z-index:1}' +
+    '.tn-disc.o{filter:sepia(.55) saturate(1.5) hue-rotate(-18deg) brightness(1.25)}' +
+    '.tn-disc.s{filter:brightness(1.35) saturate(1.2)}' +
+    '.tn-disc.d{filter:hue-rotate(48deg) brightness(1.3) saturate(1.3)}' +
+    '.tn-disc.c{filter:hue-rotate(-38deg) brightness(1.35) saturate(1.3)}' +
     '@media (prefers-reduced-motion:reduce){.tn-tw{animation:none;opacity:.8}}' +
     '.tn-ico{position:relative;display:block;width:40px;height:40px;pointer-events:none;transition:transform .2s,filter .2s}' +
     A + ':hover .tn-ico{transform:scale(1.07)}' +
@@ -625,6 +634,8 @@
     links.forEach(function (a) {
       var k = a.getAttribute('aria-label');
       if (ICONS[k] && !a.querySelector('.tn-ico')) a.insertAdjacentHTML('beforeend', ICONS[k]());
+      var tint = { Oracle: 'o', Stones: 's', Stadium: 'd', Shop: 'c' }[k];
+      if (tint && !a.querySelector('.tn-disc')) a.insertAdjacentHTML('afterbegin', '<span class="tn-disc ' + tint + '" aria-hidden="true"></span>');
     });
     return true;
   }
