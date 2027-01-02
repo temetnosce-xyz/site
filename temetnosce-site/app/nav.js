@@ -575,8 +575,8 @@
   st.textContent =
     A + '[aria-label="Lobby"] svg,' + A + '[aria-label="Stones"] svg,' + A + '[aria-label="Stadium"] svg,' + A + '[aria-label="Shop"] svg{display:none}' +
     // the Lobby: a window onto a quiet, endless sky; a few bright stars breathe, nothing turns
-    '.tn-cos{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:url(/assets/lobby_cosmos.webp) center/cover;-webkit-mask:radial-gradient(circle,#000 56%,transparent 72%);mask:radial-gradient(circle,#000 56%,transparent 72%);filter:brightness(1.74) saturate(1.25) contrast(1.05)}' +
-    '.tn-tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px #fff,0 0 8px #B9D4FF;animation:tnTw 3.6s ease-in-out infinite}' +
+    '.tn-cos{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:url(/assets/lobby_cosmos.webp) center/cover;-webkit-mask:radial-gradient(circle,#000 56%,transparent 72%);mask:radial-gradient(circle,#000 56%,transparent 72%);filter:brightness(2) saturate(1.25) contrast(1.05)}' +
+    '.tn-tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 4px 1px #fff,0 0 8px #B9D4FF;animation:tnTw 2.8s ease-in-out infinite}' +
     '@keyframes tnTw{0%,100%{opacity:.25}50%{opacity:1}}' +
     '@media (prefers-reduced-motion:reduce){.tn-tw{animation:none;opacity:.8}}' +
     '.tn-ico{position:relative;display:block;width:40px;height:40px;pointer-events:none;transition:transform .2s,filter .2s}' +
@@ -596,7 +596,7 @@
 
   var ICONS = {
     Lobby: function () {
-      return '<span class="tn-ico" aria-hidden="true"><span class="tn-cos"></span><i class="tn-tw" style="left:12px;top:11px"></i><i class="tn-tw" style="left:27px;top:19px;animation-delay:1.3s"></i><i class="tn-tw" style="left:17px;top:28px;width:2px;height:2px;animation-delay:2.4s"></i></span>';
+      return '<span class="tn-ico" aria-hidden="true"><span class="tn-cos"></span><i class="tn-tw" style="left:12px;top:11px"></i><i class="tn-tw" style="left:27px;top:19px;animation-delay:1s"></i><i class="tn-tw" style="left:17px;top:28px;width:2px;height:2px;animation-delay:1.85s"></i></span>';
     },
     Stones: function () {
       // the player's own eight seats; later this comes from the character canister, for now tn_seats or Juno89's
