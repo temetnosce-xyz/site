@@ -550,9 +550,9 @@
     A + '[aria-label="Oracle"]{position:relative;background:none!important;box-shadow:none!important}' +
     A + '[aria-label="Oracle"] svg{display:none}' +
     A + '[aria-label="Oracle"]::before{content:"";position:absolute;inset:-8px;background:url(/app/blob/66fb81ad327318383171b31612cf67de.png) center/contain no-repeat;' +
-      'filter:hue-rotate(-48deg) saturate(.8) brightness(.95) drop-shadow(0 0 5px #E54BD366);opacity:.85;transition:filter .2s,opacity .2s,transform .2s}' +
+      'filter:sepia(.9) saturate(1.8) hue-rotate(-20deg) brightness(1.65) drop-shadow(0 0 8px #FFCF7Acc) drop-shadow(0 0 2px #FFE6A8);opacity:.92;transition:filter .2s,opacity .2s,transform .2s}' +
     A + '[aria-label="Oracle"]:hover::before{opacity:1;transform:scale(1.06)}' +
-    'html.tn-oracle-on ' + A + '[aria-label="Oracle"]::before,' + A + '[aria-label="Oracle"][aria-current="page"]::before,' + A + '[aria-label="Oracle"].on::before{opacity:1;filter:hue-rotate(-48deg) saturate(.95) brightness(1.1) drop-shadow(0 0 10px #E54BD3)}' +
+    'html.tn-oracle-on ' + A + '[aria-label="Oracle"]::before,' + A + '[aria-label="Oracle"][aria-current="page"]::before,' + A + '[aria-label="Oracle"].on::before{opacity:1;filter:sepia(.9) saturate(1.8) hue-rotate(-20deg) brightness(1.9) drop-shadow(0 0 12px #FFCF7A) drop-shadow(0 0 3px #FFE6A8)}' +
     '@media (max-width:760px){' + A + '{width:46px!important;height:46px!important}' + A + ' svg{width:23px!important;height:23px!important}}';
   (document.head || document.documentElement).appendChild(st);
   var here = window.TN_PAGE;
