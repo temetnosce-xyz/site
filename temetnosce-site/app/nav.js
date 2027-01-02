@@ -558,3 +558,59 @@
   var here = window.TN_PAGE;
   if (/^(Reading|CardChart|AddHour)$/.test(here)) document.documentElement.classList.add('tn-oracle-on');
 })();
+
+/* Left rail: picture icons for Stones (the Delphic cube), Stadium (two souls face off) and Shop (the cat your chart lacks) */
+(function () {
+  var A = 'nav[aria-label="Main"] a';
+  // the day's element from the day stem (1989-02-27 is 戊, Earth)
+  var STEM_EL = ['WOOD', 'WOOD', 'FIRE', 'FIRE', 'EARTH', 'EARTH', 'METAL', 'METAL', 'WATER', 'WATER'];
+  var GEM = { WOOD: 'emerald', FIRE: 'ruby', EARTH: 'citrine', METAL: 'moonstone', WATER: 'sapphire' };
+  var GLOW = { WOOD: '#2BF5A6', FIRE: '#FF3B3B', EARTH: '#FFC93C', METAL: '#D9E4FF', WATER: '#3D8BFF' };
+  function dayEl() {
+    var now = new Date(Date.now() + 9 * 3600e3), d0 = Date.UTC(1989, 1, 27), d1 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    var n = Math.round((d1 - d0) / 864e5); return STEM_EL[((4 + n) % 10 + 10) % 10];
+  }
+  var el = dayEl();
+  var st = document.createElement('style');
+  st.textContent =
+    A + '[aria-label="Stones"] svg,' + A + '[aria-label="Stadium"] svg,' + A + '[aria-label="Shop"] svg{display:none}' +
+    '.tn-ico{position:relative;display:block;width:40px;height:40px;pointer-events:none;transition:transform .2s,filter .2s}' +
+    A + ':hover .tn-ico{transform:scale(1.07)}' +
+    '.tn-ico img{position:absolute;object-fit:contain}' +
+    // the Delphic cube: three glass faces in the element colours, today's gem glowing inside
+    '.tn-cube{position:absolute;left:4px;top:1px;width:32px;height:36px;filter:drop-shadow(0 0 6px #E54BD377)}' +
+    '.tn-cube i{position:absolute;display:block}' +
+    '.tn-cube .t{left:0;top:0;width:32px;height:18px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(120deg,#2BF5A6d0,#3D8BFFc0 55%,#8B5CFFb0)}' +
+    '.tn-cube .l{left:0;top:9px;width:16px;height:27px;clip-path:polygon(0 0,100% 33%,100% 100%,0 67%);background:linear-gradient(180deg,#FF3B3Bb0,#E54BD3a0 60%,#5A1A6Ed0)}' +
+    '.tn-cube .r{left:16px;top:9px;width:16px;height:27px;clip-path:polygon(0 33%,100% 0,100% 67%,0 100%);background:linear-gradient(180deg,#FFC93Cb0,#D9E4FF90 55%,#3A2A6Ed0)}' +
+    '.tn-cube .e{left:15.5px;top:18px;width:1px;height:18px;background:#FFFFFF66}' +
+    '.tn-cube .g{left:9px;top:10px;width:14px;height:14px;opacity:.9}' +
+    '@media (max-width:760px){.tn-ico{transform:scale(.88)}}';
+  (document.head || document.documentElement).appendChild(st);
+
+  var ICONS = {
+    Stones: function () {
+      return '<span class="tn-ico" aria-hidden="true"><span class="tn-cube"><i class="l"></i><i class="r"></i><i class="t"></i><i class="e"></i></span>' +
+        '<img src="/assets/stones/' + GEM[el] + '_perfect.webp" alt="" style="left:12px;top:12px;width:16px;height:16px;filter:drop-shadow(0 0 5px ' + GLOW[el] + ')"></span>';
+    },
+    Stadium: function () {
+      return '<span class="tn-ico" aria-hidden="true"><img src="/assets/temet_earth_v2.png" alt="" style="left:-2px;top:9px;width:25px;height:25px;filter:drop-shadow(0 0 4px #FFC93C99)">' +
+        '<img src="/assets/temet_water_v2.png" alt="" style="right:-2px;top:13px;width:25px;height:25px;transform:scaleX(-1);filter:drop-shadow(0 0 4px #3D8BFF99)">' +
+        '<span style="position:absolute;left:50%;top:1px;transform:translateX(-50%);font:800 8px \'JetBrains Mono\',monospace;color:#EE86E2;text-shadow:0 0 4px #E54BD3">VS</span></span>';
+    },
+    Shop: function () {
+      return '<span class="tn-ico" aria-hidden="true"><img src="/assets/pet_cat_water.webp" alt="" style="left:5px;top:0;width:30px;height:40px;filter:drop-shadow(0 0 6px #3D8BFFaa)"></span>';
+    }
+  };
+  function put() {
+    var links = document.querySelectorAll(A);
+    if (!links.length) return false;
+    links.forEach(function (a) {
+      var k = a.getAttribute('aria-label');
+      if (ICONS[k] && !a.querySelector('.tn-ico')) a.insertAdjacentHTML('beforeend', ICONS[k]());
+    });
+    return true;
+  }
+  function boot(n) { if (!put() && n < 80) setTimeout(function () { boot(n + 1); }, 60); else setTimeout(put, 400); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot(0); }); else boot(0);
+})();
