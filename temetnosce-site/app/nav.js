@@ -559,7 +559,7 @@
   if (/^(Reading|CardChart|AddHour)$/.test(here)) document.documentElement.classList.add('tn-oracle-on');
 })();
 
-/* Left rail: picture icons for Stones (the Delphic cube), Stadium (two souls face off) and Shop (the cat your chart lacks) */
+/* Left rail: picture icons for Stones (your eight seats), Stadium (two souls face off) and Shop (the cat your chart lacks) */
 (function () {
   var A = 'nav[aria-label="Main"] a';
   // the day's element from the day stem (1989-02-27 is 戊, Earth)
@@ -577,21 +577,30 @@
     '.tn-ico{position:relative;display:block;width:40px;height:40px;pointer-events:none;transition:transform .2s,filter .2s}' +
     A + ':hover .tn-ico{transform:scale(1.07)}' +
     '.tn-ico img{position:absolute;object-fit:contain}' +
-    // the Delphic cube: three glass faces in the element colours, today's gem glowing inside
-    '.tn-cube{position:absolute;left:4px;top:1px;width:32px;height:36px;filter:drop-shadow(0 0 6px #E54BD377)}' +
-    '.tn-cube i{position:absolute;display:block}' +
-    '.tn-cube .t{left:0;top:0;width:32px;height:18px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:linear-gradient(120deg,#2BF5A6d0,#3D8BFFc0 55%,#8B5CFFb0)}' +
-    '.tn-cube .l{left:0;top:9px;width:16px;height:27px;clip-path:polygon(0 0,100% 33%,100% 100%,0 67%);background:linear-gradient(180deg,#FF3B3Bb0,#E54BD3a0 60%,#5A1A6Ed0)}' +
-    '.tn-cube .r{left:16px;top:9px;width:16px;height:27px;clip-path:polygon(0 33%,100% 0,100% 67%,0 100%);background:linear-gradient(180deg,#FFC93Cb0,#D9E4FF90 55%,#3A2A6Ed0)}' +
-    '.tn-cube .e{left:15.5px;top:18px;width:1px;height:18px;background:#FFFFFF66}' +
-    '.tn-cube .g{left:9px;top:10px;width:14px;height:14px;opacity:.9}' +
+    // the eight seats: the player's own stones, 4 on top and 4 below, an empty seat as a dashed box
+    '.tn-seats .g8{position:absolute;left:-2px;top:3px;width:44px;height:34px;display:grid;grid-template-columns:repeat(4,10px);grid-template-rows:repeat(2,14px);gap:4px 1.3px;justify-content:center;align-content:center}' +
+    '.tn-seats .g8>span{width:10px;height:14px;display:flex;align-items:center;justify-content:center}' +
+    '.tn-seats .g8 img{position:static;width:12px;height:12px;object-fit:contain;flex:none}' +
+    '.tn-seats .g8 .e:after{content:"";width:8px;height:8px;border-radius:3px;border:1px dashed #B79CFF88;box-sizing:border-box}' +
+    '.tn-seats .g8 .pf img{filter:drop-shadow(0 0 3px #fff)}' +
+    '.tn-seats .d8{display:none;position:absolute;inset:0;grid-template-columns:repeat(4,7px);gap:4px;justify-content:center;align-content:center}' +
+    '.tn-seats .d8 i{width:7px;height:7px;border-radius:50%}.tn-seats .d8 i.e{border:1px dashed #B79CFF99;box-sizing:border-box}' +
+    '@media (max-width:760px){.tn-seats .g8{display:none}.tn-seats .d8{display:grid}}' +
     '@media (max-width:760px){.tn-ico{transform:scale(.88)}}';
   (document.head || document.documentElement).appendChild(st);
 
   var ICONS = {
     Stones: function () {
-      return '<span class="tn-ico" aria-hidden="true"><span class="tn-cube"><i class="l"></i><i class="r"></i><i class="t"></i><i class="e"></i></span>' +
-        '<img src="/assets/stones/' + GEM[el] + '_perfect.webp" alt="" style="left:12px;top:12px;width:16px;height:16px;filter:drop-shadow(0 0 5px ' + GLOW[el] + ')"></span>';
+      // the player's own eight seats; later this comes from the character canister, for now tn_seats or Juno89's
+      var seats = null; try { seats = JSON.parse(localStorage.getItem('tn_seats') || 'null'); } catch (e) {}
+      if (!seats || seats.length !== 8) seats = [['EARTH', 'flawless'], ['FIRE', 'flawless'], ['EARTH', 'flawless'], ['FIRE', 'flawless'], ['FIRE', 'normal'], ['WOOD', 'flawless'], ['FIRE', 'normal'], null];
+      var gems = '', dots = '';
+      seats.forEach(function (x) {
+        if (!x) { gems += '<span class="e"></span>'; dots += '<i class="e"></i>'; return; }
+        gems += '<span' + (x[1] === 'perfect' ? ' class="pf"' : '') + '><img src="/assets/stones/' + GEM[x[0]] + '_' + x[1] + '.webp" alt=""></span>';
+        dots += '<i style="background:' + GLOW[x[0]] + '"></i>';
+      });
+      return '<span class="tn-ico tn-seats" aria-hidden="true"><span class="g8">' + gems + '</span><span class="d8">' + dots + '</span></span>';
     },
     Stadium: function () {
       return '<span class="tn-ico" aria-hidden="true"><img src="/assets/temet_earth_v2.png" alt="" style="left:-2px;top:9px;width:25px;height:25px;filter:drop-shadow(0 0 4px #FFC93C99)">' +
