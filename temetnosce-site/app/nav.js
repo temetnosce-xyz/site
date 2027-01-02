@@ -584,6 +584,7 @@
     A + ':hover .tn-ico{filter:brightness(.95) saturate(.95);opacity:1}' +
     A + '.tn-on .tn-ico{filter:brightness(1.22) saturate(1.15) drop-shadow(0 0 6px #FFFFFF55);opacity:1}' +
     A + ':focus-visible{outline:2px solid #F4B5EE!important;outline-offset:2px}' +
+    A + '[aria-label="Lobby"].tn-on .tn-ico{filter:brightness(1.6) saturate(1.15) drop-shadow(0 0 7px #B9A8FF88)}' +
     '@media (prefers-reduced-motion:reduce){.tn-tw{animation:none;opacity:.8}}' +
     '.tn-ico{position:relative;display:block;width:40px;height:40px;pointer-events:none;transition:transform .2s,filter .2s}' +
     A + ':hover .tn-ico{transform:scale(1.07)}' +
