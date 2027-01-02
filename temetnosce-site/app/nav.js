@@ -63,6 +63,7 @@
     if (e.defaultPrevented && !e.target.closest('[data-go]')) return;
     var a = e.target.closest && e.target.closest('a, button, [data-go]'); if (!a) return;
     if (a.closest('#tn-menu')) return;
+    if (a.tagName === 'BUTTON' && a.type === 'submit' && a.form && here === 'Birthday') return; // the birthday form checks the date first
     if (/^start playing/i.test((a.textContent || '').replace(/\s+/g, ' ').trim()) || a.closest('#tn-w')) return;
     var dest = null, go = a.getAttribute('data-go');
     if (go && GO[go]) dest = GO[go];
@@ -151,8 +152,32 @@
         var d = inp.value.replace(/\D/g, '');
         if (inp === hour) { d = d.slice(0, 4); inp.value = d.length > 2 ? d.slice(0, 2) + ' : ' + d.slice(2) : d; }
         else inp.value = d.slice(0, +inp.maxLength || 4);
+        mark(inp, false); if (err) err.style.display = 'none';
       });
     });
+    // a real date only: 1900 up to today, a real month and day, a real hour
+    var form = hour.closest('form'), yI = document.querySelector('input[aria-label="Year of birth"]'), mI = document.querySelector('input[aria-label="Month of birth"]'), dI = document.querySelector('input[aria-label="Day of birth"]');
+    var err = document.createElement('div');
+    err.setAttribute('role', 'alert');
+    err.style.cssText = 'display:none;margin-top:-12px;padding:10px 14px;border-radius:10px;border:1px solid #FF6B8A66;background:#FF3B5C14;color:#FFB3C1;font-size:13px;line-height:1.5';
+    var grid = yI && yI.closest('label') && yI.closest('label').parentNode; if (grid) grid.after(err);
+    function mark(inp, bad) { if (inp) inp.style.borderColor = bad ? '#FF6B8A' : '#B79CFF52'; }
+    function fail(inp, msg) { mark(inp, true); err.textContent = msg; err.style.display = ''; if (inp) inp.focus(); }
+    if (form) form.addEventListener('submit', function (e) {
+      [yI, mI, dI, hour].forEach(function (i) { mark(i, false); });
+      var now = new Date(Date.now() + 9 * 3600e3), Y = now.getUTCFullYear();
+      var y = +yI.value, m = +mI.value, d = +dI.value;
+      var bad = null;
+      if (yI.value.length !== 4 || y < 1900 || y > Y) bad = [yI, 'Enter a year between 1900 and ' + Y + '.'];
+      else if (!m || m < 1 || m > 12) bad = [mI, 'Enter a month from 01 to 12.'];
+      else { var last = new Date(Date.UTC(y, m, 0)).getUTCDate(); if (!d || d < 1 || d > last) bad = [dI, 'That month has ' + last + ' days. Enter a day from 01 to ' + last + '.']; }
+      if (!bad && Date.UTC(y, m - 1, d) > Date.UTC(Y, now.getUTCMonth(), now.getUTCDate())) bad = [dI, 'That date has not happened yet.'];
+      if (!bad && !hour.disabled && hour.value) { var hm = hour.value.replace(/\D/g, ''); if (hm.length !== 4 || +hm.slice(0, 2) > 23 || +hm.slice(2) > 59) bad = [hour, 'Enter the hour as HH : MM, from 00 : 00 to 23 : 59.']; }
+      if (!bad && !hour.disabled && !hour.value) bad = [hour, 'Enter your birth hour, or tick “I don’t know”.'];
+      if (bad) { e.preventDefault(); e.stopImmediatePropagation(); fail(bad[0], bad[1]); return; }
+      try { localStorage.setItem('tn_birth', JSON.stringify({ y: y, m: m, d: d, h: hour.disabled ? null : hour.value })); } catch (x) {}
+      e.preventDefault(); location.href = window.TN_URL('Reveal');
+    }, true);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 50); }); else setTimeout(init, 50);
 })();
